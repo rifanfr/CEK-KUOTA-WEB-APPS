@@ -7928,7 +7928,7 @@ const INDONESIA_REGIONS = {
           const requestId = generateRequestId();
           const newLogId = generateSecureTxId('LOG');
           const now = new Date();
-          const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+          const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           const nowISO = now.toISOString();
           const memberId = customer.member_id || getCustomerFormattedId(customer) || generateNextMemberId(customer.no_kk);
 
@@ -7968,7 +7968,7 @@ const INDONESIA_REGIONS = {
                 operator_email: serverLog.operator_email || opMeta.operator_email,
                 operator_role: serverLog.operator_role || opMeta.operator_role,
                 date: serverLog.date || txDateStr,
-                time: timeStr,
+                time: resolveDisplayLogTime(serverLog.time, serverLog.created_at || nowISO),
                 no_kk: serverLog.no_kk || customer.no_kk,
                 nama: serverLog.nama || customer.nama,
                 member_id: serverLog.member_id || memberId,
@@ -14987,6 +14987,18 @@ const INDONESIA_REGIONS = {
       };
     }
 
+    function resolveDisplayLogTime(rawTime, createdAt) {
+      const clean = String(rawTime || '').trim();
+      if (clean && clean !== '12:00') return clean;
+      if (createdAt) {
+        const d = new Date(createdAt);
+        if (!Number.isNaN(d.getTime())) {
+          return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+      }
+      return clean || '12:00';
+    }
+
     function normalizeLogRow(l) {
       return {
         id: l.id,
@@ -14995,7 +15007,7 @@ const INDONESIA_REGIONS = {
         operator_email: l.operator_email || null,
         operator_role: l.operator_role || null,
         date: l.date,
-        time: l.time,
+        time: resolveDisplayLogTime(l.time, l.created_at),
         member_id: l.member_id || null,
         no_kk: l.no_kk,
         nama: l.nama,
