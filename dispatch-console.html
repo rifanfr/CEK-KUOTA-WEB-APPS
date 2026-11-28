@@ -9,6 +9,7 @@
   <script src="vendor/tailwind.cdn.js"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -72,6 +73,68 @@
     })();
   </script>
 
+  <script>
+    (function () {
+      var THEME_KEY = 'catat_kuota_theme_mode_v1';
+      function getSavedMode() {
+        try {
+          var v = localStorage.getItem(THEME_KEY);
+          return (v === 'light' || v === 'dark' || v === 'system') ? v : 'system';
+        } catch (e) {
+          return 'system';
+        }
+      }
+      function resolveIsDark(mode) {
+        if (mode === 'dark') return true;
+        if (mode === 'light') return false;
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+      function updateThemeOptionUI() {
+        var mode = getSavedMode();
+        var btns = document.querySelectorAll('[data-theme-opt]');
+        for (var i = 0; i < btns.length; i++) {
+          var btn = btns[i];
+          var isActive = btn.getAttribute('data-theme-opt') === mode;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.className = 'theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-extrabold bg-white text-ink shadow-2xs border border-slate-200/80 transition cursor-pointer';
+          } else {
+            btn.className = 'theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-semibold text-ink-muted hover:text-ink transition cursor-pointer';
+          }
+        }
+      }
+      function applyThemeMode(mode) {
+        var validMode = (mode === 'light' || mode === 'dark' || mode === 'system') ? mode : 'system';
+        try { localStorage.setItem(THEME_KEY, validMode); } catch (e) {}
+        document.documentElement.classList.toggle('dark', resolveIsDark(validMode));
+        document.documentElement.setAttribute('data-theme-mode', validMode);
+        updateThemeOptionUI();
+      }
+      window.getAppThemeMode = getSavedMode;
+      window.setAppThemeMode = applyThemeMode;
+      window.cycleAppThemeMode = function () {
+        var cur = getSavedMode();
+        var next = cur === 'system' ? 'light' : (cur === 'light' ? 'dark' : 'system');
+        applyThemeMode(next);
+      };
+      window.updateThemeOptionUI = updateThemeOptionUI;
+
+      document.documentElement.classList.toggle('dark', resolveIsDark(getSavedMode()));
+      document.documentElement.setAttribute('data-theme-mode', getSavedMode());
+
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSystemChange = function () {
+          if (getSavedMode() === 'system') {
+            document.documentElement.classList.toggle('dark', mq.matches);
+          }
+        };
+        if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSystemChange);
+        else if (typeof mq.addListener === 'function') mq.addListener(onSystemChange);
+      }
+    })();
+  </script>
+
   <style>
     :root {
       --color-brand: #059669;
@@ -85,12 +148,113 @@
       background-color: #f1f5f9;
       color: #0f172a;
       letter-spacing: -0.005em;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .saas-card {
       border-radius: 0.75rem;
       border: 1px solid rgba(226, 232, 240, 0.9);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    @media screen {
+      html.dark { color-scheme: dark; }
+      html.dark body { background-color: #090d16 !important; color: #f1f5f9 !important; }
+      html.dark .bg-surface { background-color: #090d16 !important; }
+      html.dark .bg-white,
+      html.dark .saas-card,
+      html.dark header,
+      html.dark nav#desktop-top-nav { background-color: #111827 !important; }
+      html.dark .bg-white\/95 { background-color: rgba(17, 24, 39, 0.95) !important; }
+      html.dark .bg-white\/70 { background-color: rgba(15, 23, 42, 0.7) !important; }
+      html.dark .bg-slate-50,
+      html.dark .bg-slate-50\/90,
+      html.dark .bg-slate-100,
+      html.dark .bg-surface-muted,
+      html.dark .bg-surface-inset { background-color: #1e293b !important; }
+      html.dark .bg-slate-200 { background-color: #273549 !important; }
+      html.dark .bg-slate-900 { background-color: #1e293b !important; border-color: #475569 !important; }
+      html.dark .hover\:bg-slate-50:hover,
+      html.dark .hover\:bg-slate-100:hover,
+      html.dark .hover\:bg-slate-100\/80:hover,
+      html.dark .hover\:bg-slate-200:hover,
+      html.dark .hover\:bg-slate-200\/80:hover { background-color: #29384e !important; }
+
+      html.dark .text-ink,
+      html.dark .text-slate-900,
+      html.dark .text-slate-800 { color: #f1f5f9 !important; }
+      html.dark .text-ink-secondary,
+      html.dark .text-slate-700,
+      html.dark .text-slate-600 { color: #cbd5e1 !important; }
+      html.dark .text-ink-muted,
+      html.dark .text-slate-500,
+      html.dark .text-slate-400 { color: #94a3b8 !important; }
+
+      html.dark .border-slate-100,
+      html.dark .border-slate-200,
+      html.dark .border-slate-200\/80,
+      html.dark .border-slate-200\/90,
+      html.dark .saas-card { border-color: rgba(51, 65, 85, 0.85) !important; }
+      html.dark .border-slate-300,
+      html.dark .border-slate-300\/80 { border-color: rgba(71, 85, 105, 0.85) !important; }
+      html.dark .divide-slate-200\/80 > :not([hidden]) ~ :not([hidden]),
+      html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(51, 65, 85, 0.7) !important; }
+
+      html.dark input:not([type="checkbox"]):not([type="radio"]),
+      html.dark select,
+      html.dark textarea {
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+        border-color: #334155 !important;
+      }
+      html.dark input::placeholder,
+      html.dark textarea::placeholder { color: #64748b !important; }
+
+      html.dark .bg-status-ok-bg,
+      html.dark .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.45) !important; }
+      html.dark .text-status-ok-text,
+      html.dark .text-emerald-800,
+      html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+      html.dark .border-status-ok-border,
+      html.dark .border-emerald-200,
+      html.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.4) !important; }
+
+      html.dark .bg-status-warn-bg,
+      html.dark .bg-amber-50 { background-color: rgba(120, 53, 15, 0.45) !important; }
+      html.dark .text-status-warn-text,
+      html.dark .text-amber-800 { color: #fcd34d !important; }
+      html.dark .border-status-warn-border,
+      html.dark .border-amber-200,
+      html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.4) !important; }
+
+      html.dark .bg-status-danger-bg,
+      html.dark .bg-rose-50 { background-color: rgba(136, 19, 55, 0.45) !important; }
+      html.dark .text-status-danger-text,
+      html.dark .text-rose-700,
+      html.dark .text-rose-600 { color: #fda4af !important; }
+      html.dark .border-status-danger-border,
+      html.dark .border-rose-200,
+      html.dark .border-rose-300 { border-color: rgba(244, 63, 94, 0.4) !important; }
+
+      html.dark .bg-status-info-bg,
+      html.dark .bg-sky-50,
+      html.dark .bg-blue-50 { background-color: rgba(12, 74, 110, 0.45) !important; }
+      html.dark .text-status-info-text,
+      html.dark .text-sky-800,
+      html.dark .text-blue-800 { color: #7dd3fc !important; }
+      html.dark .border-status-info-border,
+      html.dark .border-sky-300,
+      html.dark .border-blue-200 { border-color: rgba(56, 189, 248, 0.4) !important; }
+
+      html.dark .bg-purple-50 { background-color: rgba(88, 28, 135, 0.45) !important; }
+      html.dark .text-purple-800 { color: #d8b4fe !important; }
+      html.dark .border-purple-200 { border-color: rgba(168, 85, 247, 0.4) !important; }
+
+      html.dark [data-theme-opt][aria-pressed="true"] {
+        background-color: #090d16 !important;
+        color: #f8fafc !important;
+        border-color: #475569 !important;
+      }
     }
 
     button:not(:disabled),
@@ -14186,6 +14350,14 @@ const INDONESIA_REGIONS = {
               </div>
               <button
                 type="button"
+                onclick="cycleAppThemeMode()"
+                title="Ganti Tema (Auto / Light / Dark)"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300/80 shadow-2xs transition cursor-pointer"
+              >
+                <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i>
+              </button>
+              <button
+                type="button"
                 id="btn-header-change-password"
                 onclick="openChangePasswordModal()"
                 title="Ubah Kata Sandi Akun (${escapeHtml(session.email)})"
@@ -14207,7 +14379,7 @@ const INDONESIA_REGIONS = {
 
         if (sidebarContainer) {
           sidebarContainer.innerHTML = `
-            <div class="rounded-xl bg-slate-50/90 hover:bg-slate-100/80 border border-slate-200/90 p-2.5 transition">
+            <div class="rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-300/80 p-2.5 transition">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-8 h-8 rounded-lg border ${colorCls} flex items-center justify-center shrink-0" title="${escapeHtml(session.email)} (${escapeHtml(session.role || 'Tanpa Role Operasional')})">
                   <i data-lucide="${session.role ? 'user-check' : 'user-x'}" class="w-4 h-4"></i>
@@ -14223,10 +14395,10 @@ const INDONESIA_REGIONS = {
                   <button
                     type="button"
                     id="btn-sidebar-account-menu"
-                    onclick="event.stopPropagation(); document.getElementById('sidebar-account-popover')?.classList.toggle('hidden');"
-                    title="Opsi Akun (Sandi & Logout)"
-                    aria-label="Opsi Akun"
-                    class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-ink hover:bg-slate-200/80 transition cursor-pointer"
+                    onclick="event.stopPropagation(); document.getElementById('sidebar-account-popover')?.classList.toggle('hidden'); if (typeof updateThemeOptionUI === 'function') updateThemeOptionUI();"
+                    title="Opsi Akun & Tampilan"
+                    aria-label="Opsi Akun & Tampilan"
+                    class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-600 hover:text-ink hover:bg-slate-200 transition cursor-pointer"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <circle cx="12" cy="5" r="2" />
@@ -14236,8 +14408,26 @@ const INDONESIA_REGIONS = {
                   </button>
                   <div
                     id="sidebar-account-popover"
-                    class="hidden absolute bottom-full right-0 mb-2 w-44 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50"
+                    class="hidden absolute bottom-full right-0 mb-2 w-52 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50"
                   >
+                    <div class="px-3 py-1.5">
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">Tampilan</p>
+                      <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200/80" role="group" aria-label="Pilih Tema Tampilan">
+                        <button type="button" data-theme-opt="system" onclick="setAppThemeMode('system')" title="Ikuti Pengaturan Sistem" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-bold transition cursor-pointer">
+                          <i data-lucide="monitor" class="w-3 h-3 shrink-0"></i>
+                          <span>Auto</span>
+                        </button>
+                        <button type="button" data-theme-opt="light" onclick="setAppThemeMode('light')" title="Mode Terang" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-bold transition cursor-pointer">
+                          <i data-lucide="sun" class="w-3 h-3 shrink-0"></i>
+                          <span>Light</span>
+                        </button>
+                        <button type="button" data-theme-opt="dark" onclick="setAppThemeMode('dark')" title="Mode Gelap" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-bold transition cursor-pointer">
+                          <i data-lucide="moon" class="w-3 h-3 shrink-0"></i>
+                          <span>Dark</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="my-1 border-t border-slate-100"></div>
                     <button
                       type="button"
                       id="btn-sidebar-change-password"
@@ -14280,20 +14470,57 @@ const INDONESIA_REGIONS = {
         }
       } else {
         const loginBtnHtml = `
-          <button
-            type="button"
-            onclick="openLoginModal()"
-            title="Masuk dengan Akun Petugas Supabase Auth"
-            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer"
-          >
-            <i data-lucide="log-in" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>Login Petugas</span>
-          </button>
+          <div class="space-y-2">
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-300/80" role="group" aria-label="Pilih Tema Tampilan">
+              <button type="button" data-theme-opt="system" onclick="setAppThemeMode('system')" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                <i data-lucide="monitor" class="w-3 h-3 shrink-0"></i>
+                <span>Auto</span>
+              </button>
+              <button type="button" data-theme-opt="light" onclick="setAppThemeMode('light')" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                <i data-lucide="sun" class="w-3 h-3 shrink-0"></i>
+                <span>Light</span>
+              </button>
+              <button type="button" data-theme-opt="dark" onclick="setAppThemeMode('dark')" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                <i data-lucide="moon" class="w-3 h-3 shrink-0"></i>
+                <span>Dark</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              onclick="openLoginModal()"
+              title="Masuk dengan Akun Petugas Supabase Auth"
+              class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer"
+            >
+              <i data-lucide="log-in" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Login Petugas</span>
+            </button>
+          </div>
         `;
-        if (container) container.innerHTML = loginBtnHtml;
+        if (container) container.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="cycleAppThemeMode()"
+              title="Ganti Tema (Auto / Light / Dark)"
+              class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300/80 shadow-2xs transition cursor-pointer"
+            >
+              <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i>
+            </button>
+            <button
+              type="button"
+              onclick="openLoginModal()"
+              title="Masuk dengan Akun Petugas Supabase Auth"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer"
+            >
+              <i data-lucide="log-in" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Login Petugas</span>
+            </button>
+          </div>
+        `;
         if (sidebarContainer) sidebarContainer.innerHTML = loginBtnHtml;
       }
       safeCreateIcons();
+      if (typeof updateThemeOptionUI === 'function') updateThemeOptionUI();
     }
 
     function updateCloudStatusUI(status, message) {
