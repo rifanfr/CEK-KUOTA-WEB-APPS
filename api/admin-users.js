@@ -2,11 +2,36 @@ const ALLOWED_ROLES = new Set(['admin', 'warehouse_admin', 'cashier']);
 const UPSTREAM_TIMEOUT_MS = 10000;
 const MAX_LIST_PAGES = 5;
 const USERS_PER_PAGE = 200;
+const MAX_JSON_BODY_BYTES = 16384;
+const RATE_WINDOW_MS = 60000;
+const MAX_REQ_PER_WINDOW = 30;
+const rateBuckets = new Map();
+
+function checkAdminRateLimit(key, limit = MAX_REQ_PER_WINDOW) {
+  const now = Date.now();
+  if (rateBuckets.size > 500) {
+    for (const [k, v] of rateBuckets.entries()) {
+      if (now - v.start >= RATE_WINDOW_MS) rateBuckets.delete(k);
+    }
+  }
+  const entry = rateBuckets.get(key);
+  if (!entry || now - entry.start >= RATE_WINDOW_MS) {
+    rateBuckets.set(key, { start: now, count: 1 });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  entry.count += 1;
+  if (entry.count > limit) {
+    return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((RATE_WINDOW_MS - (now - entry.start)) / 1000)) };
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
 
 function sendJson(res, status, payload) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
   res.end(JSON.stringify(payload));
 }
 
@@ -69,20 +94,28 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = UPSTREAM_TIMEOUT_
 }
 
 async function parseJsonBody(req) {
+  const tooLargeErr = () => Object.assign(new Error('Ukuran payload melebihi batas 16 KB.'), { code: 'PAYLOAD_TOO_LARGE' });
   if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    if (Buffer.byteLength(JSON.stringify(req.body), 'utf8') > MAX_JSON_BODY_BYTES) throw tooLargeErr();
     return req.body;
   }
   if (typeof req.body === 'string') {
+    if (Buffer.byteLength(req.body, 'utf8') > MAX_JSON_BODY_BYTES) throw tooLargeErr();
     return req.body.trim() ? JSON.parse(req.body) : {};
   }
   if (Buffer.isBuffer(req.body)) {
+    if (req.body.length > MAX_JSON_BODY_BYTES) throw tooLargeErr();
     const text = req.body.toString('utf8').trim();
     return text ? JSON.parse(text) : {};
   }
 
   const chunks = [];
+  let totalBytes = 0;
   for await (const chunk of req) {
-    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+    const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+    totalBytes += buf.length;
+    if (totalBytes > MAX_JSON_BODY_BYTES) throw tooLargeErr();
+    chunks.push(buf);
   }
   const raw = Buffer.concat(chunks).toString('utf8').trim();
   if (!raw) return {};
@@ -493,6 +526,13 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 500, { error: 'Konfigurasi server Supabase belum lengkap.' });
     }
 
+    const clientIp = String((req.headers && (req.headers['x-real-ip'] || req.headers['x-forwarded-for'])) || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+    const ipLimit = checkAdminRateLimit(`ip:${clientIp}`, MAX_REQ_PER_WINDOW);
+    if (!ipLimit.allowed) {
+      res.setHeader('Retry-After', String(ipLimit.retryAfterSec));
+      return sendJson(res, 429, { error: `Terlalu banyak permintaan. Coba lagi dalam ${ipLimit.retryAfterSec} detik.` });
+    }
+
     const callerToken = extractBearerToken(req);
     if (!callerToken) {
       return sendJson(res, 401, { error: 'Unauthorized: Header Authorization Bearer wajib disertakan.' });
@@ -503,6 +543,14 @@ module.exports = async function handler(req, res) {
       return sendJson(res, authCheck.status, { error: authCheck.error });
     }
 
+    if (method !== 'GET') {
+      const adminMutLimit = checkAdminRateLimit(`admin:${authCheck.user.id}`, 15);
+      if (!adminMutLimit.allowed) {
+        res.setHeader('Retry-After', String(adminMutLimit.retryAfterSec));
+        return sendJson(res, 429, { error: `Batas mutasi akun tercapai. Tunggu ${adminMutLimit.retryAfterSec} detik.` });
+      }
+    }
+
     if (method === 'GET') {
       return await handleListUsers(res, supabaseUrl, serviceRoleKey);
     }
@@ -511,6 +559,12 @@ module.exports = async function handler(req, res) {
     }
     return await handleDeleteUser(req, res, supabaseUrl, serviceRoleKey, authCheck.user);
   } catch (err) {
+    if (err && err.code === 'PAYLOAD_TOO_LARGE') {
+      return sendJson(res, 413, { error: 'Ukuran payload melebihi batas maksimal 16 KB.' });
+    }
+    if (err instanceof SyntaxError) {
+      return sendJson(res, 400, { error: 'Format body JSON tidak valid.' });
+    }
     const isTimeout = err && err.name === 'AbortError';
     return sendJson(res, isTimeout ? 504 : 500, {
       error: isTimeout

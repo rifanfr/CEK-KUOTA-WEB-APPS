@@ -8,6 +8,7 @@
   <meta property="og:title" content="Kartu Cek Kuota Mandiri Pelanggan">
   <meta property="og:description" content="Informasi Pengecekan Mandiri Kuota Beras & Gas Pelanggan">
   <meta property="og:type" content="website">
+  <meta name="referrer" content="no-referrer">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -230,20 +231,28 @@
 
     function getTokenFromURL() {
       const params = new URLSearchParams(window.location.search);
-      const val = params.get('t') || params.get('token') || params.get('id') || params.get('cek') || params.get('scan') || params.get('kk');
-      if (val && val.trim()) return val.trim();
-
-      const path = window.location.pathname;
-      const m = path.match(/\/(?:k|c|kuota)\/([^\/\?#]+)/i);
-      if (m && m[1]) {
-        return decodeURIComponent(m[1]).trim();
+      let rawVal = params.get('t') || params.get('token') || params.get('id') || params.get('cek') || params.get('scan') || params.get('kk');
+      if (!rawVal) {
+        const m = window.location.pathname.match(/\/(?:k|c|kuota)\/([^\/\?#]+)/i);
+        if (m && m[1]) rawVal = decodeURIComponent(m[1]);
       }
-      return '';
+      if (rawVal && rawVal.trim()) {
+        const clean = rawVal.trim();
+        try {
+          sessionStorage.setItem('kiosk_active_token', clean);
+          window.history.replaceState(null, '', '/kuota');
+        } catch (e) {}
+        return clean;
+      }
+      try { return (sessionStorage.getItem('kiosk_active_token') || '').trim(); } catch (e) { return ''; }
     }
 
     async function fetchPublicKioskQuota(token) {
       const cleanToken = String(token || '').trim();
       if (!cleanToken) return null;
+      if (!/^ktk_[0-9a-f]{32}$/.test(cleanToken)) {
+        return { status: 'ERR_INVALID_OR_UNAVAILABLE', message: 'Token kartu kuota tidak valid atau tidak tersedia.' };
+      }
 
       const { url, key } = getKioskSupabaseConfig();
       if (!url || !key) {

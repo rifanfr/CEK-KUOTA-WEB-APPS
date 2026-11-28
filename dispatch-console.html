@@ -4366,11 +4366,10 @@ const INDONESIA_REGIONS = {
     let failedPinAttempts = 0;
     let pinLockoutUntil = 0;
 
-    function handleLoginGateSubmit(e) {
+    async function handleLoginGateSubmit(e) {
       if (e) e.preventDefault();
       const pinInp = document.getElementById('gate-pin-input');
       const pin = (pinInp?.value || '').trim();
-      const remember = document.getElementById('gate-remember-me')?.checked;
 
       const now = Date.now();
       if (now < pinLockoutUntil) {
@@ -4378,49 +4377,43 @@ const INDONESIA_REGIONS = {
         showToast('Terlalu banyak percobaan salah. Tunggu ' + remainingSec + ' detik lagi demi keamanan.', 'error');
         return;
       }
+      if (!pin) { showToast('Masukkan PIN Supervisor terlebih dahulu.', 'error'); return; }
 
-      const configuredPin = String(state.settings?.adminPin || '').trim();
-      const validAdminPin = configuredPin;
-
-      if (!validAdminPin) {
-        showToast('PIN gerai belum diatur. Buka Pengaturan untuk menetapkan PIN.', 'error');
-        return;
-      }
-
-      if (pin === validAdminPin) {
-        failedPinAttempts = 0;
-        pinLockoutUntil = 0;
-        sessionStorage.setItem(AUTH_STORAGE_KEY, 'unlocked');
-        if (remember) {
-          localStorage.setItem(AUTH_STORAGE_KEY, 'unlocked');
-        } else {
+      try {
+        const res = await callSupervisorPinRpc('verify_supervisor_pin', { p_pin: pin });
+        if (res && res.ok) {
+          failedPinAttempts = 0; pinLockoutUntil = 0;
+          if (state.settings) state.settings.serverPinConfigured = true;
+          sessionStorage.setItem(AUTH_STORAGE_KEY, 'unlocked');
           localStorage.removeItem(AUTH_STORAGE_KEY);
+          showToast('PIN Benar. Selamat bertugas!', 'success');
+          checkAuthGate();
+          if (typeof CatatKuotaIDB !== 'undefined' && CatatKuotaIDB._ready && CatatKuotaIDB.reloadFromIdbIntoMemory) {
+            CatatKuotaIDB.reloadFromIdbIntoMemory().then(() => refreshAllUI()).catch(() => { loadState(); refreshAllUI(); });
+          } else { loadState(); refreshAllUI(); }
+          return;
         }
-        showToast('PIN Benar. Selamat bertugas!', 'success');
-        checkAuthGate();
-        if (typeof CatatKuotaIDB !== 'undefined' && CatatKuotaIDB._ready && CatatKuotaIDB.reloadFromIdbIntoMemory) {
-          CatatKuotaIDB.reloadFromIdbIntoMemory()
-            .then(() => refreshAllUI())
-            .catch(() => { loadState(); refreshAllUI(); });
+        if (res && res.code === 'RATE_LIMITED') {
+          pinLockoutUntil = Date.now() + ((res.retry_after_seconds || 60) * 1000);
+          showToast(res.message || 'Terlalu banyak percobaan PIN salah. Tunggu 60 detik.', 'error');
+        } else if (res && res.code === 'PIN_NOT_CONFIGURED') {
+          showToast(res.message || 'PIN Supervisor belum diatur di server oleh Admin.', 'error');
         } else {
-          loadState();
-          refreshAllUI();
+          failedPinAttempts++;
+          if (failedPinAttempts >= 5) {
+            pinLockoutUntil = Date.now() + 30000; failedPinAttempts = 0;
+            showToast('PIN salah 5x. Akses terkunci selama 30 detik demi keamanan.', 'error');
+          } else {
+            showToast((res && res.message) || ('PIN Akses salah (' + failedPinAttempts + '/5)!'), 'error');
+          }
         }
-      } else {
-        failedPinAttempts++;
-        if (failedPinAttempts >= 5) {
-          pinLockoutUntil = Date.now() + 30000;
-          failedPinAttempts = 0;
-          showToast('PIN salah 5x. Akses terkunci selama 30 detik demi keamanan.', 'error');
-        } else {
-          showToast('PIN Akses salah (' + failedPinAttempts + '/5)! Periksa kembali PIN gerai Anda.', 'error');
-        }
-        if (pinInp) {
-          pinInp.value = '';
-          pinInp.classList.add('ring-2', 'ring-rose-500');
-          setTimeout(() => pinInp.classList.remove('ring-2', 'ring-rose-500'), 1500);
-          pinInp.focus();
-        }
+      } catch (err) { showToast(err.message || 'Gagal memverifikasi PIN ke server.', 'error'); }
+
+      if (pinInp) {
+        pinInp.value = '';
+        pinInp.classList.add('ring-2', 'ring-rose-500');
+        setTimeout(() => pinInp.classList.remove('ring-2', 'ring-rose-500'), 1500);
+        pinInp.focus();
       }
     }
 
@@ -4469,7 +4462,7 @@ const INDONESIA_REGIONS = {
         !isAppUnlocked() &&
         typeof state !== 'undefined' &&
         state.settings &&
-        String(state.settings.adminPin || '').trim()
+        (state.settings.serverPinConfigured || String(state.settings.adminPin || '').trim())
       ) {
         return false;
       }
@@ -6993,7 +6986,7 @@ const INDONESIA_REGIONS = {
               <!-- Tombol QR Khusus Tampilan Ponsel / Mobile -->
               <button
                 type="button"
-                onclick="openQRCardModal('${escapeHtml(existingCustomer.no_kk)}')"
+                data-kk="${escapeHtml(existingCustomer.no_kk)}" onclick="openQRCardModal(this.dataset.kk)"
                 class="inline-flex lg:hidden items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold transition shrink-0"
               >
                 <i data-lucide="qr-code" class="w-4 h-4 text-brand"></i>
@@ -7038,7 +7031,7 @@ const INDONESIA_REGIONS = {
             <div class="hidden lg:flex items-center justify-end shrink-0 pl-1">
               <button
                 type="button"
-                onclick="openQRCardModal('${escapeHtml(existingCustomer.no_kk)}')"
+                data-kk="${escapeHtml(existingCustomer.no_kk)}" onclick="openQRCardModal(this.dataset.kk)"
                 class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold shadow-sm transition shrink-0"
               >
                 <i data-lucide="qr-code" class="w-4 h-4 text-brand"></i>
@@ -7961,7 +7954,7 @@ const INDONESIA_REGIONS = {
       toast.innerHTML = `
         <div class="flex items-center gap-2.5 min-w-0">
           <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-          <span class="leading-snug truncate">${message}</span>
+          <span class="leading-snug truncate">${escapeHtml(message)}</span>
         </div>
         <button
           type="button"
@@ -8289,7 +8282,7 @@ const INDONESIA_REGIONS = {
                 <td class="py-3 px-3">
                   <button
                     type="button"
-                    onclick="openPrivacyDetailModal('${escapeHtml(c.no_kk)}')"
+                    data-kk="${escapeHtml(c.no_kk)}" onclick="openPrivacyDetailModal(this.dataset.kk)"
                     title="Klik untuk melihat & menyalin alamat lengkap"
                     class="text-left group flex items-center gap-1.5 w-full overflow-hidden"
                   >
@@ -8412,7 +8405,7 @@ const INDONESIA_REGIONS = {
                     <h4 class="text-sm font-extrabold text-ink mt-0.5 truncate">${escapeHtml(c.nama)}</h4>
                     <button
                       type="button"
-                      onclick="openPrivacyDetailModal('${escapeHtml(c.no_kk)}')"
+                      data-kk="${escapeHtml(c.no_kk)}" onclick="openPrivacyDetailModal(this.dataset.kk)"
                       class="text-left font-mono text-xs text-ink-secondary hover:text-brand-dark truncate block w-full mt-0.5"
                       title="Klik untuk melihat alamat lengkap"
                     >
@@ -8420,7 +8413,7 @@ const INDONESIA_REGIONS = {
                     </button>
                   </div>
                   <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-bold shrink-0">
-                    ${c.member_id || ''}
+                    ${escapeHtml(c.member_id || '')}
                   </span>
                 </div>
 
@@ -8748,22 +8741,24 @@ const INDONESIA_REGIONS = {
         return;
       }
       const promptMsg = typeof titleOrCallback === 'string'
-        ? `Otorisasi Diperlukan: ${titleOrCallback}\nMasukkan PIN Admin:`
-        : 'Otorisasi Diperlukan. Masukkan PIN Admin:';
+        ? `Otorisasi Diperlukan: ${titleOrCallback}\nMasukkan PIN Supervisor:`
+        : 'Otorisasi Diperlukan. Masukkan PIN Supervisor:';
       const pin = prompt(promptMsg);
-      if (!pin) return;
-      const configuredPin = String(state.settings?.adminPin || '').trim();
-      if (!configuredPin) {
-        showToast('PIN Admin belum diatur. Buka Pengaturan terlebih dahulu.', 'error');
-        return;
-      }
-      if (pin === configuredPin) {
-        state.isAdminUnlocked = true;
-        resetAdminInactivityTimer();
-        cb();
-      } else {
-        showToast('PIN Admin salah. Aksi dibatalkan.', 'error');
-      }
+      if (!pin || !pin.trim()) return;
+
+      (async () => {
+        try {
+          const res = await callSupervisorPinRpc('verify_supervisor_pin', { p_pin: pin.trim() });
+          if (res && res.ok) {
+            state.isAdminUnlocked = true;
+            if (state.settings) state.settings.serverPinConfigured = true;
+            resetAdminInactivityTimer();
+            cb();
+          } else {
+            showToast((res && res.message) || 'PIN Supervisor salah. Aksi dibatalkan.', 'error');
+          }
+        } catch (err) { showToast(err.message || 'Gagal memverifikasi PIN ke server.', 'error'); }
+      })();
     }
 
     function confirmDeleteCustomer(noKK) {
@@ -10534,39 +10529,10 @@ const INDONESIA_REGIONS = {
       return [0x1111, 0x2222, 0x3333, 0x4444].map(mix).join('');
     }
 
-    async function hashPinSHA256(pin) {
-      const clean = String(pin ?? '').trim();
-      try {
-        if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
-          const enc = new TextEncoder().encode(clean);
-          const digest = await crypto.subtle.digest('SHA-256', enc);
-          const bytes = new Uint8Array(digest);
-          return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-        }
-      } catch (e) {
-        // Jatuh ke fallback deterministik jika crypto.subtle tidak tersedia
-      }
-      return fallbackSha256Hex(clean);
-    }
 
-    async function verifyPinAgainstStored(inputPin, storedPin) {
-      const cleanInput = String(inputPin ?? '').trim();
-      const cleanStored = String(storedPin ?? '').trim();
-      if (!cleanInput || !cleanStored) return { ok: false, needsMigration: false };
+    let whPinVerifying = false;
 
-      if (isSha256Hex(cleanStored)) {
-        const inputHash = await hashPinSHA256(cleanInput);
-        return { ok: inputHash.toLowerCase() === cleanStored.toLowerCase(), needsMigration: false };
-      }
-
-      // Kompatibilitas PIN plain lama: jika cocok, tandai untuk dimigrasi ke hash SHA-256
-      if (cleanInput === cleanStored) {
-        return { ok: true, needsMigration: true };
-      }
-      return { ok: false, needsMigration: false };
-    }
-
-    function handlePinInput(el) {
+    function handlePinInput(el, forceSubmit = false) {
       if (!el) return;
       el.value = el.value.replace(/\D/g, '');
       const errEl = document.getElementById('wh-pin-error');
@@ -10579,55 +10545,58 @@ const INDONESIA_REGIONS = {
         return;
       }
 
-      const configuredPin = String(state.settings?.adminPin || '').trim();
-      if (!configuredPin) {
-        showToast('PIN gudang belum diatur. Atur PIN di menu Pengaturan.', 'error');
-        return;
-      }
-      const expectedLength = isSha256Hex(configuredPin) ? 4 : (configuredPin.length || 4);
-
-      if (el.value.length >= expectedLength) {
+      const targetLen = Number(state.settings?.serverPinLength) || 4;
+      const shouldSubmit = forceSubmit ? el.value.length >= 4 : el.value.length >= targetLen;
+      if (shouldSubmit && !whPinVerifying) {
+        whPinVerifying = true;
         const candidatePin = el.value;
-        verifyPinAgainstStored(candidatePin, configuredPin).then((res) => {
-          if (res.ok) {
+        callSupervisorPinRpc('verify_supervisor_pin', { p_pin: candidatePin }).then((res) => {
+          if (res && res.ok) {
             failedWhPinAttempts = 0;
             whPinLockoutUntil = 0;
             state.isAdminUnlocked = true;
+            if (state.settings) state.settings.serverPinConfigured = true;
             resetAdminInactivityTimer();
             if (el) el.value = '';
-
-            if (res.needsMigration) {
-              hashPinSHA256(candidatePin).then((hex) => {
-                if (state.settings) {
-                  state.settings.adminPin = hex;
-                  if (typeof persistState === 'function') persistState();
-                }
-              });
-            }
-
             updateWarehouseAlertBadges();
             renderWarehouseTab();
             showToast('Akses Stok Gudang dibuka.', 'success');
-          } else {
-            failedWhPinAttempts = (failedWhPinAttempts || 0) + 1;
-            const gate = document.getElementById('warehouse-pin-gate');
-            if (gate) {
-              gate.classList.add('animate-shake');
-              setTimeout(() => gate.classList.remove('animate-shake'), 600);
-            }
-            if (errEl) {
-              errEl.textContent = 'PIN Salah! Coba lagi.';
-              errEl.classList.remove('hidden');
-            }
-            if (failedWhPinAttempts >= 5) {
-              whPinLockoutUntil = Date.now() + 30000;
-              failedWhPinAttempts = 0;
-              showToast('PIN salah 5x. Terkunci 30 detik demi keamanan.', 'error');
-            } else {
-              showToast('PIN tidak sesuai (' + failedWhPinAttempts + '/5). Silakan coba lagi.', 'error');
-            }
-            setTimeout(() => { if (el) el.value = ''; }, 300);
+            return;
           }
+          if (res && res.code === 'RATE_LIMITED') {
+            whPinLockoutUntil = Date.now() + ((res.retry_after_seconds || 60) * 1000);
+            showToast(res.message || 'Terlalu banyak percobaan PIN salah. Tunggu 60 detik.', 'error');
+            if (el) el.value = '';
+            return;
+          }
+          if (res && res.code === 'PIN_NOT_CONFIGURED') {
+            showToast(res.message || 'PIN Supervisor belum diatur di server oleh Admin.', 'error');
+            if (el) el.value = '';
+            return;
+          }
+          failedWhPinAttempts = (failedWhPinAttempts || 0) + 1;
+          const gate = document.getElementById('warehouse-pin-gate');
+          if (gate) {
+            gate.classList.add('animate-shake');
+            setTimeout(() => gate.classList.remove('animate-shake'), 600);
+          }
+          if (errEl) {
+            errEl.textContent = (res && res.message) || 'PIN Salah! Coba lagi.';
+            errEl.classList.remove('hidden');
+          }
+          if (failedWhPinAttempts >= 5) {
+            whPinLockoutUntil = Date.now() + 30000;
+            failedWhPinAttempts = 0;
+            showToast('PIN salah 5x. Terkunci 30 detik demi keamanan.', 'error');
+          } else {
+            showToast('PIN tidak sesuai (' + failedWhPinAttempts + '/5). Silakan coba lagi.', 'error');
+          }
+          setTimeout(() => { if (el) el.value = ''; }, 300);
+        }).catch((err) => {
+          showToast(err.message || 'Gagal memverifikasi PIN gudang ke server.', 'error');
+          setTimeout(() => { if (el) el.value = ''; }, 300);
+        }).finally(() => {
+          whPinVerifying = false;
         });
       }
     }
@@ -10636,14 +10605,14 @@ const INDONESIA_REGIONS = {
       if (e.key === 'Enter') {
         e.preventDefault();
         const el = document.getElementById('wh-pin-input') || document.getElementById('warehouse-pin-input');
-        if (el) handlePinInput(el);
+        if (el) handlePinInput(el, true);
       }
     }
 
     function unlockWarehouseAdmin(e) {
       if (e && e.preventDefault) e.preventDefault();
       const el = document.getElementById('wh-pin-input') || document.getElementById('warehouse-pin-input');
-      if (el) handlePinInput(el);
+      if (el) handlePinInput(el, true);
     }
 
     function lockWarehouseAdmin() {
@@ -11045,7 +11014,7 @@ const INDONESIA_REGIONS = {
                       ? `<span class="text-[11px] text-slate-400 italic">Otomatis dari Riwayat</span>`
                       : `<button
                           type="button"
-                          onclick="confirmDeleteWarehouseMutation('${escapeHtml(m.id)}')"
+                          data-mutation-id="${escapeHtml(m.id)}" onclick="confirmDeleteWarehouseMutation(this.dataset.mutationId)"
                           class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition"
                         >
                           <i data-lucide="trash-2" class="w-3 h-3"></i>
@@ -11093,7 +11062,7 @@ const INDONESIA_REGIONS = {
                       ? ''
                       : `<button
                           type="button"
-                          onclick="confirmDeleteWarehouseMutation('${escapeHtml(m.id)}')"
+                          data-mutation-id="${escapeHtml(m.id)}" onclick="confirmDeleteWarehouseMutation(this.dataset.mutationId)"
                           class="p-1 rounded-lg bg-rose-50 text-rose-700 shrink-0"
                         >
                           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -12589,7 +12558,12 @@ const INDONESIA_REGIONS = {
       const pinInput = document.getElementById('set-admin-pin');
       if (pinInput) {
         pinInput.value = '';
-        pinInput.placeholder = state.settings.adminPin ? 'Kosongkan jika PIN tetap' : 'Buat PIN (min. 4 digit)';
+        pinInput.placeholder = state.settings.serverPinConfigured
+          ? 'Kosongkan jika PIN tetap (4-8 digit)'
+          : 'Buat PIN Supervisor (4-8 digit)';
+      }
+      if (typeof refreshServerSupervisorPinStatus === 'function') {
+        refreshServerSupervisorPinStatus();
       }
       document.getElementById('set-low-stock').value = state.settings.lowStockThreshold || 20;
 
@@ -12662,38 +12636,56 @@ const INDONESIA_REGIONS = {
       const defaultKab = document.getElementById('set-default-kab').value;
       const { url: supabaseUrl, key: supabaseKey } = getSupabaseConfig();
 
-      const existingPin = String(state.settings?.adminPin || '').trim();
-      const hasExistingPin = existingPin.length > 0;
-
       if (!appTitle || maxBeras < 1 || maxGas < 1 || cycleDays < 1 || lowStockThreshold < 1) {
         showToast('Periksa kembali isian pengaturan (kuota, siklus, dan batas stok minimal 1).', 'error');
         return;
       }
 
-      if (!hasExistingPin && newPinInput.length < 4) {
-        showToast('PIN Admin wajib dibuat minimal 4 digit angka.', 'error');
+      if (newPinInput.length > 0 && !/^[0-9]{4,8}$/.test(newPinInput)) {
+        showToast('PIN Supervisor baru harus berupa 4 hingga 8 digit angka.', 'error');
         return;
       }
 
-      if (newPinInput.length > 0 && newPinInput.length < 4) {
-        showToast('PIN Admin baru minimal 4 digit angka.', 'error');
-        return;
-      }
-
-      if (hasExistingPin) {
-        const currentPinCheck = typeof prompt === 'function'
-          ? prompt('Masukkan PIN Admin saat ini untuk menyimpan perubahan pengaturan:')
-          : '';
-        const authRes = await verifyPinAgainstStored(currentPinCheck, existingPin);
-        if (!authRes.ok) {
-          showToast('Verifikasi PIN Admin gagal. Perubahan pengaturan dibatalkan.', 'error');
+      try {
+        const hasExistingPin = await refreshServerSupervisorPinStatus();
+        if (!hasExistingPin && !/^[0-9]{4,8}$/.test(newPinInput)) {
+          showToast('PIN Supervisor wajib dibuat 4 hingga 8 digit angka.', 'error');
           return;
         }
-      }
 
-      const finalAdminPinHash = newPinInput.length >= 4
-        ? await hashPinSHA256(newPinInput)
-        : (isSha256Hex(existingPin) ? existingPin : await hashPinSHA256(existingPin));
+        if (hasExistingPin) {
+          const currentPinCheck = typeof prompt === 'function'
+            ? prompt('Masukkan PIN Supervisor saat ini untuk menyimpan perubahan pengaturan:')
+            : '';
+          if (!currentPinCheck || !currentPinCheck.trim()) {
+            showToast('Verifikasi PIN dibatalkan. Perubahan pengaturan tidak disimpan.', 'error');
+            return;
+          }
+
+          if (newPinInput.length >= 4) {
+            await callSupervisorPinRpc('set_supervisor_pin', {
+              p_new_pin: newPinInput,
+              p_current_pin: currentPinCheck.trim(),
+            });
+          } else {
+            const vRes = await callSupervisorPinRpc('verify_supervisor_pin', {
+              p_pin: currentPinCheck.trim(),
+            });
+            if (!vRes || !vRes.ok) {
+              showToast((vRes && vRes.message) || 'Verifikasi PIN Supervisor gagal. Perubahan dibatalkan.', 'error');
+              return;
+            }
+          }
+        } else {
+          await callSupervisorPinRpc('set_supervisor_pin', {
+            p_new_pin: newPinInput,
+            p_current_pin: null,
+          });
+        }
+      } catch (err) {
+        showToast(err.message || 'Gagal menyimpan/memverifikasi PIN Supervisor di server.', 'error');
+        return;
+      }
 
       state.settings = {
         appTitle,
@@ -12702,13 +12694,17 @@ const INDONESIA_REGIONS = {
         cycleDays,
         defaultProv,
         defaultKab,
-        adminPin: finalAdminPinHash,
+        adminPin: '',
+        serverPinConfigured: true,
         lowStockThreshold,
         supabaseUrl,
         supabaseKey,
       };
       const pinEl = document.getElementById('set-admin-pin');
-      if (pinEl) pinEl.value = '';
+      if (pinEl) {
+        pinEl.value = '';
+        pinEl.placeholder = 'Kosongkan jika PIN tetap (4-8 digit)';
+      }
 
       persistState();
       refreshAllUI();
@@ -12832,7 +12828,7 @@ const INDONESIA_REGIONS = {
       toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 shadow-xl text-xs font-semibold animate-fade-in ${styles[type] || styles.info}`;
       toast.innerHTML = `
         <i data-lucide="${iconNames[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
-        <span class="flex-1 leading-snug">${message}</span>
+        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
       `;
 
       container.appendChild(toast);
@@ -12873,6 +12869,11 @@ const INDONESIA_REGIONS = {
           if (rawStored) {
             const parsed = JSON.parse(rawStored);
             if (parsed && typeof parsed === 'object') {
+              let dirty = false;
+              if (Object.prototype.hasOwnProperty.call(parsed, 'adminPin') && parsed.adminPin) {
+                delete parsed.adminPin;
+                dirty = true;
+              }
               const hasStoredUrl = Object.prototype.hasOwnProperty.call(parsed, 'supabaseUrl');
               const hasStoredKey = Object.prototype.hasOwnProperty.call(parsed, 'supabaseKey');
               if ((hasStoredUrl && parsed.supabaseUrl !== url) || (hasStoredKey && parsed.supabaseKey !== key)) {
@@ -12880,6 +12881,9 @@ const INDONESIA_REGIONS = {
                 else delete parsed.supabaseUrl;
                 if (key) parsed.supabaseKey = key;
                 else delete parsed.supabaseKey;
+                dirty = true;
+              }
+              if (dirty) {
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(parsed));
               }
             }
@@ -13101,15 +13105,11 @@ const INDONESIA_REGIONS = {
       const shouldRemember = (rememberPreference !== undefined)
         ? (rememberPreference === true)
         : (session.remember === true);
-      session.remember = shouldRemember;
+      session.remember = false;
 
       const json = JSON.stringify(session);
       sessionStorage.setItem(SUPABASE_AUTH_STORAGE_KEY, json);
-      if (shouldRemember) {
-        localStorage.setItem(SUPABASE_AUTH_STORAGE_KEY, json);
-      } else {
-        localStorage.removeItem(SUPABASE_AUTH_STORAGE_KEY);
-      }
+      localStorage.removeItem(SUPABASE_AUTH_STORAGE_KEY);
     }
 
     function clearAuthSession() {
@@ -15534,6 +15534,33 @@ const INDONESIA_REGIONS = {
       });
     }
 
+    async function callSupervisorPinRpc(rpcName, payload = {}) {
+      const { url, key } = getSupabaseConfig();
+      if (!url || !key) throw new Error('Supabase URL atau Key belum dikonfigurasi.');
+      const headers = await getSupabaseHeaders(key, true);
+      const res = await fetchWithTimeout(`${url}/rest/v1/rpc/${rpcName}`, {
+        method: 'POST', headers, body: JSON.stringify(payload),
+      }, 12000);
+      if (!res.ok) {
+        let errData = {};
+        try { errData = await res.json(); } catch (e) { errData = { code: String(res.status), message: res.statusText || `HTTP ${res.status}` }; }
+        const msg = typeof mapRpcResponseToUserMessage === 'function' ? mapRpcResponseToUserMessage(errData.code || String(res.status), errData.message) : (errData.message || `HTTP ${res.status}`);
+        throw new Error(msg);
+      }
+      return await res.json();
+    }
+
+    async function refreshServerSupervisorPinStatus() {
+      try {
+        const res = await callSupervisorPinRpc('get_supervisor_pin_status', {});
+        const configured = Boolean(res && res.configured);
+        if (state && state.settings) { state.settings.adminPin = ''; state.settings.serverPinConfigured = configured; }
+        const pinInput = document.getElementById('set-admin-pin');
+        if (pinInput) pinInput.placeholder = configured ? 'Kosongkan jika PIN tetap (4-8 digit)' : 'Buat PIN Supervisor (4-8 digit)';
+        return configured;
+      } catch (e) { return Boolean(state?.settings?.serverPinConfigured); }
+    }
+
     async function pushSingleLogToSupabase(logEntry) {
       const { url, key } = getSupabaseConfig();
       if (!url || !key || !logEntry) return;
@@ -15645,7 +15672,13 @@ const INDONESIA_REGIONS = {
         p_date: whEntry.date,
         p_type: cleanType,
         p_item: String(whEntry.item || '').toLowerCase().trim(),
-        p_qty: Number(whEntry.qty) || 0,
+        p_qty: (() => {
+          const q = Number(whEntry.qty);
+          if (!Number.isInteger(q) || q <= 0 || q > 100000) {
+            throw new Error('Jumlah mutasi gudang tidak valid (harus bilangan bulat 1 - 100.000).');
+          }
+          return q;
+        })(),
         p_ref: whEntry.ref || '',
         p_operator_id: state.operatorName || 'OPERATOR',
         p_custom_mutation_id: whEntry.id || null,

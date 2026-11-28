@@ -8,6 +8,7 @@
   <meta property="og:title" content="Portal Pengecekan Batas Kuota Pelanggan">
   <meta property="og:description" content="Layanan Mandiri Pengecekan Batas & Sisa Kuota Pengambilan secara Real-Time.">
   <meta property="og:type" content="website">
+  <meta name="referrer" content="no-referrer">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -212,6 +213,12 @@
         safeCreateIcons();
       }
 
+      const lastTs = Number(sessionStorage.getItem('kiosk_last_check_ts')) || 0;
+      if (Date.now() - lastTs < 3000) {
+        alert('Mohon tunggu 3 detik sebelum melakukan pengecekan ulang.');
+        return;
+      }
+      sessionStorage.setItem('kiosk_last_check_ts', String(Date.now()));
       window.location.href = '/kuota?id=' + encodeURIComponent(val);
     }
 
