@@ -6070,8 +6070,8 @@ const INDONESIA_REGIONS = {
           pinBadge.classList.add('hidden');
           pinBadge.textContent = '';
         } else if (isViewOnlyCashier) {
-          pinBadge.textContent = 'VIEW';
-          pinBadge.className = 'inline-flex items-center px-1.5 py-0.5 rounded-md text-xs font-bold bg-status-info-bg text-status-info-text border border-status-info-border';
+          pinBadge.classList.add('hidden');
+          pinBadge.textContent = '';
         } else {
           pinBadge.textContent = 'PIN';
           pinBadge.className = 'inline-flex items-center px-1.5 py-0.5 rounded-md text-xs font-bold bg-white text-slate-800 border border-slate-300';
