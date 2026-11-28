@@ -1618,7 +1618,7 @@
                   id="wh-form-item"
                   class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 >
-                  <option value="beras">Beras (Sak)</option>
+                  <option value="beras">Beras (5kg)</option>
                   <option value="gas">Gas LPG 3 kg (Tabung)</option>
                 </select>
               </div>
@@ -1634,7 +1634,7 @@
               </div>
 
               <div>
-                <label for="wh-form-qty" class="block text-xs font-bold text-slate-700 mb-1">Jumlah (pcs/sak)</label>
+                <label for="wh-form-qty" class="block text-xs font-bold text-slate-700 mb-1">Jumlah (pcs/5kg)</label>
                 <input
                   type="number"
                   id="wh-form-qty"
@@ -3483,7 +3483,7 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <h4 class="text-xs font-bold text-slate-900">Beras (Sak)</h4>
+                  <h4 class="text-xs font-bold text-slate-900">Beras (5kg)</h4>
                   <p id="edit-log-beras-limit" class="text-[10px] text-slate-500 truncate">Maks. dapat diambil: 5</p>
                 </div>
               </div>
@@ -5116,7 +5116,7 @@ const INDONESIA_REGIONS = {
       ];
 
       // Saldo awal GR + GI-WARGA otomatis dari transaksi pelanggan di atas:
-      // Beras: GR 40 - GI 7 (5+2) = 33 sak (Aman > 20)
+      // Beras: GR 40 - GI 7 (5+2) = 33 5kg (Aman > 20)
       // Gas LPG: GR 28 - GI 10 (5+2+3) = 18 tabung (<= 20 -> indikator peringatan menyala!)
       const demoWarehouseLogs = [
         {
@@ -8488,7 +8488,7 @@ const INDONESIA_REGIONS = {
 
                 <td class="py-3 px-3">
                   <div class="space-y-1 min-w-0">
-                    ${renderCustQuotaBadge(stats.beras, 'sak')}
+                    ${renderCustQuotaBadge(stats.beras, '5kg')}
                     <div class="flex items-center gap-1 pt-0.5">
                       ${renderQuotaPips(stats.beras.remaining, stats.beras.max, 'beras')}
                     </div>
@@ -8624,7 +8624,7 @@ const INDONESIA_REGIONS = {
                           <p class="text-xs font-semibold text-ink-secondary">Terpakai ${stats.beras.used}/${stats.beras.max}</p>
                         </div>
                       </div>
-                      ${renderCustQuotaBadge(stats.beras, 'sak')}
+                      ${renderCustQuotaBadge(stats.beras, '5kg')}
                     </div>
                     <p class="text-xs font-semibold ${stats.beras.remaining === 0 ? 'text-rose-700' : 'text-ink-secondary'}">
                       ${stats.beras.contextualLabel}
@@ -9410,7 +9410,7 @@ const INDONESIA_REGIONS = {
         document.getElementById('edit-log-kk').textContent = formatKKMasked(target.no_kk);
         document.getElementById('edit-log-reason').value = target.revisi_note || '';
 
-        document.getElementById('edit-log-beras-limit').textContent = `Maks. kuota pelanggan: ${effectiveMaxBeras} sak (Stok gudang: ${stock.stockRestricted ? 'Validasi Server' : availStockBeras})`;
+        document.getElementById('edit-log-beras-limit').textContent = `Maks. kuota pelanggan: ${effectiveMaxBeras} 5kg (Stok gudang: ${stock.stockRestricted ? 'Validasi Server' : availStockBeras})`;
         document.getElementById('edit-log-gas-limit').textContent = `Maks. kuota pelanggan: ${effectiveMaxGas} tabung (Stok gudang: ${stock.stockRestricted ? 'Validasi Server' : availStockGas})`;
 
         renderEditLogModalVisual();
@@ -9862,7 +9862,7 @@ const INDONESIA_REGIONS = {
             </td>
             <td colspan="3" class="kpi-box" style="background-color: #fefce8; border-color: #fef08a;">
               <div class="kpi-title" style="color: #854d0e;">TOTAL BERAS DISALURKAN</div>
-              <div class="kpi-value" style="color: #713f12;">${totalBeras} Sak / Pcs</div>
+              <div class="kpi-value" style="color: #713f12;">${totalBeras} (5kg)</div>
             </td>
             <td colspan="3" class="kpi-box">
               <div class="kpi-title">TOTAL GAS LPG DISALURKAN</div>
@@ -9974,7 +9974,7 @@ const INDONESIA_REGIONS = {
             <th class="tbl-head" style="width: 85pt;">TANGGAL</th>
             <th class="tbl-head" style="width: 90pt;">TIPE MUTASI</th>
             <th class="tbl-head" style="width: 85pt;">KOMODITAS</th>
-            <th class="tbl-head" style="width: 75pt;">QTY (PCS/SAK)</th>
+            <th class="tbl-head" style="width: 75pt;">QTY (PCS/5KG)</th>
             <th class="tbl-head" style="width: 220pt;">NO. DO / KETERANGAN REFERENSI</th>
             <th class="tbl-head" style="width: 150pt;">PETUGAS</th>
           </tr>
@@ -9986,7 +9986,7 @@ const INDONESIA_REGIONS = {
             const isGR = m.type === 'GR';
             const badgeClass = isGR ? 'badge-gr' : m.type === 'GI-WARGA' ? 'badge-gi-auto' : 'badge-gi';
             const qtySign = isGR ? `+${m.qty}` : `-${m.qty}`;
-            const itemLabel = m.item === 'beras' ? 'Beras (Sak)' : 'Gas LPG (3kg)';
+            const itemLabel = m.item === 'beras' ? 'Beras (5kg)' : 'Gas LPG (3kg)';
             return `
               <tr>
                 <td class="${cellClass} text-center">${idx + 1}</td>
@@ -10009,7 +10009,7 @@ const INDONESIA_REGIONS = {
               GR: +${totalQtyMasukBeras + totalQtyMasukGas} | GI: -${totalQtyKeluarBeras + totalQtyKeluarGas}
             </td>
             <td class="cell-total text-left" style="font-size: 8.5pt; font-weight: normal; color: #475569;">
-              Sisa Saldo Gudang: Beras ${whSummaryExcel.berasStock} sak, Gas LPG ${whSummaryExcel.gasStock} tabung
+              Sisa Saldo Gudang: Beras ${whSummaryExcel.berasStock} 5kg, Gas LPG ${whSummaryExcel.gasStock} tabung
             </td>
             <td class="cell-total text-center" style="font-size: 8.5pt; font-weight: normal; color: #64748b;">-</td>
           </tr>
@@ -10329,7 +10329,7 @@ const INDONESIA_REGIONS = {
             </div>
             <div class="kpi-card amber">
               <div class="kpi-label">BERAS DISALURKAN</div>
-              <div class="kpi-num">${totalBeras} Sak / Pcs</div>
+              <div class="kpi-num">${totalBeras} (5kg)</div>
             </div>
             <div class="kpi-card emerald">
               <div class="kpi-label">GAS LPG DISALURKAN</div>
@@ -10446,7 +10446,7 @@ const INDONESIA_REGIONS = {
           .map((m, idx) => {
             const isGR = m.type === 'GR';
             const qtySign = isGR ? `+${m.qty}` : `-${m.qty}`;
-            const itemLabel = m.item === 'beras' ? 'Beras (Sak)' : 'Gas LPG (3kg)';
+            const itemLabel = m.item === 'beras' ? 'Beras (5kg)' : 'Gas LPG (3kg)';
             const badgeCls = isGR ? 'badge-gr' : m.type === 'GI-WARGA' ? 'badge-gi-auto' : 'badge-gi';
             return `
               <tr>
@@ -10467,7 +10467,7 @@ const INDONESIA_REGIONS = {
           <tr class="tfoot-row">
             <td colspan="5" class="text-right bold" style="padding-right: 10px;">RINGKASAN MUTASI:</td>
             <td class="text-right mono bold" style="font-size: 8pt;">+${totalQtyMasukBeras + totalQtyMasukGas} / -${totalQtyKeluarBeras + totalQtyKeluarGas}</td>
-            <td style="font-size: 8pt; color: #475569;">Sisa Gudang: Beras ${whSummaryPdf.berasStock} sak, Gas LPG ${whSummaryPdf.gasStock} tabung</td>
+            <td style="font-size: 8pt; color: #475569;">Sisa Gudang: Beras ${whSummaryPdf.berasStock} 5kg, Gas LPG ${whSummaryPdf.gasStock} tabung</td>
             <td></td>
           </tr>
         `;
@@ -10969,14 +10969,14 @@ const INDONESIA_REGIONS = {
                   </div>
                   <div class="min-w-0">
                     <h3 class="text-sm font-extrabold text-slate-900 truncate">Stok Beras</h3>
-                    <p class="text-[11px] text-slate-500 truncate">Batas aman &gt; ${summary.threshold} sak</p>
+                    <p class="text-[11px] text-slate-500 truncate">Batas aman &gt; ${summary.threshold} 5kg</p>
                   </div>
                 </div>
                 ${
                   summary.berasDeficit
                     ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-700 text-white animate-pulse shrink-0 whitespace-nowrap">
                         <i data-lucide="alert-octagon" class="w-3 h-3"></i>
-                        DEFISIT (${summary.berasStock} sak)
+                        DEFISIT (${summary.berasStock} 5kg)
                       </span>`
                     : (summary.berasLow
                       ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white animate-pulse shrink-0 whitespace-nowrap">
@@ -10991,7 +10991,7 @@ const INDONESIA_REGIONS = {
               <div class="pt-2 border-t border-slate-200/80">
                 <div class="p-3 rounded-xl ${summary.berasLow ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'} flex items-center justify-between">
                   <span class="text-xs font-bold uppercase opacity-85">Sisa Fisik Tersedia</span>
-                  <span class="font-mono text-base font-extrabold">${summary.berasStock} sak</span>
+                  <span class="font-mono text-base font-extrabold">${summary.berasStock} 5kg</span>
                 </div>
               </div>
             </div>
@@ -11048,14 +11048,14 @@ const INDONESIA_REGIONS = {
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-sm font-extrabold text-slate-900 truncate">Stok Beras</h3>
-                  <p class="text-[11px] text-slate-500 truncate">Batas aman &gt; ${summary.threshold} sak</p>
+                  <p class="text-[11px] text-slate-500 truncate">Batas aman &gt; ${summary.threshold} 5kg</p>
                 </div>
               </div>
               ${
                 summary.berasDeficit
                   ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-700 text-white animate-pulse shrink-0 whitespace-nowrap">
                       <i data-lucide="alert-octagon" class="w-3 h-3"></i>
-                      DEFISIT (${summary.berasStock} sak)
+                      DEFISIT (${summary.berasStock} 5kg)
                     </span>`
                   : (summary.berasLow
                     ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white animate-pulse shrink-0 whitespace-nowrap">
@@ -11079,7 +11079,7 @@ const INDONESIA_REGIONS = {
               </div>
               <div class="p-2 rounded-xl ${summary.berasLow ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'} min-w-0">
                 <p class="text-[10px] font-bold uppercase opacity-85 truncate">Sisa Fisik</p>
-                <p class="font-mono text-sm font-extrabold mt-0.5">${summary.berasStock} sak</p>
+                <p class="font-mono text-sm font-extrabold mt-0.5">${summary.berasStock} 5kg</p>
               </div>
             </div>
           </div>
@@ -11198,7 +11198,7 @@ const INDONESIA_REGIONS = {
                 <td class="py-2.5 px-3.5 whitespace-nowrap">${typeBadge}</td>
                 <td class="py-2.5 px-3.5 whitespace-nowrap">${itemBadge}</td>
                 <td class="py-2.5 px-3.5 font-mono text-xs font-extrabold whitespace-nowrap ${(isGR || isInitial) ? 'text-emerald-700' : 'text-rose-600'}">
-                  ${(isGR || isInitial) ? `+${Number(m.qty)}` : `-${Number(m.qty)}`} ${mItem === 'beras' ? 'sak' : 'pcs'}
+                  ${(isGR || isInitial) ? `+${Number(m.qty)}` : `-${Number(m.qty)}`} ${mItem === 'beras' ? '5kg' : 'pcs'}
                 </td>
                 <td class="py-2.5 px-3.5 text-xs text-slate-700 font-medium">${escapeHtml(m.ref || '-')}</td>
                 <td class="py-2.5 px-3.5 whitespace-nowrap">${renderOperatorBadgeHtml(m)}</td>
@@ -11246,7 +11246,7 @@ const INDONESIA_REGIONS = {
                     <span class="font-mono text-[11px] font-bold text-slate-600">${formatShortDateID(m.date)}</span>
                   </div>
                   <span class="font-mono text-xs font-extrabold ${(isGR || isInitial) ? 'text-emerald-700' : 'text-rose-600'}">
-                    ${(isGR || isInitial) ? `+${Number(m.qty)}` : `-${Number(m.qty)}`} ${mItem === 'beras' ? 'sak Beras' : 'pcs Gas'}
+                    ${(isGR || isInitial) ? `+${Number(m.qty)}` : `-${Number(m.qty)}`} ${mItem === 'beras' ? 'Beras (5kg)' : 'pcs Gas'}
                   </span>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
@@ -11377,7 +11377,7 @@ const INDONESIA_REGIONS = {
         local_updated_at: new Date().toISOString(),
       };
 
-      const itemLabel = item === 'beras' ? 'sak Beras' : 'tabung Gas';
+      const itemLabel = item === 'beras' ? 'Beras (5kg)' : 'tabung Gas';
       const typeLabel = isInitial
         ? 'Stok Awal / Opname (INITIAL-STOCK)'
         : (isGR ? 'Penerimaan Barang Masuk (GR)' : 'Pengeluaran Manual (GI-MANUAL)');
@@ -11413,10 +11413,10 @@ const INDONESIA_REGIONS = {
               refreshAllUI();
 
               const toastMsg = isInitial
-                ? `Stok Awal (Opname) +${qty} ${item === 'beras' ? 'sak Beras' : 'tabung Gas'} berhasil dicatat di cloud.`
+                ? `Stok Awal (Opname) +${qty} ${item === 'beras' ? 'Beras (5kg)' : 'tabung Gas'} berhasil dicatat di cloud.`
                 : (isGR
-                  ? `Barang Masuk (GR) +${qty} ${item === 'beras' ? 'sak Beras' : 'tabung Gas'} berhasil dicatat di cloud.`
-                  : `GI Manual -${qty} ${item === 'beras' ? 'sak Beras' : 'tabung Gas'} berhasil dicatat di cloud.`);
+                  ? `Barang Masuk (GR) +${qty} ${item === 'beras' ? 'Beras (5kg)' : 'tabung Gas'} berhasil dicatat di cloud.`
+                  : `GI Manual -${qty} ${item === 'beras' ? 'Beras (5kg)' : 'tabung Gas'} berhasil dicatat di cloud.`);
               showToast(toastMsg, 'success');
             } catch (err) {
               showToast(`Gagal mencatat mutasi gudang ke cloud: ${err.message}`, 'error');
@@ -11440,10 +11440,10 @@ const INDONESIA_REGIONS = {
             refreshAllUI();
 
             const toastMsg = isInitial
-              ? `Stok Awal (Opname) +${qty} ${item === 'beras' ? 'sak Beras' : 'tabung Gas'} dicatat secara lokal.`
+              ? `Stok Awal (Opname) +${qty} ${item === 'beras' ? 'Beras (5kg)' : 'tabung Gas'} dicatat secara lokal.`
               : (isGR
-                ? `Barang Masuk (GR) +${qty} ${item === 'beras' ? 'sak Beras' : 'tabung Gas'} dicatat secara lokal.`
-                : `GI Manual -${qty} ${item === 'beras' ? 'sak Beras' : 'tabung Gas'} dicatat secara lokal.`);
+                ? `Barang Masuk (GR) +${qty} ${item === 'beras' ? 'Beras (5kg)' : 'tabung Gas'} dicatat secara lokal.`
+                : `GI Manual -${qty} ${item === 'beras' ? 'Beras (5kg)' : 'tabung Gas'} dicatat secara lokal.`);
             showToast(`${toastMsg} (Tersimpan lokal, belum tersinkron cloud)`, 'info');
           }
         }
@@ -11469,7 +11469,7 @@ const INDONESIA_REGIONS = {
 
       openConfirmModal(
         'Hapus Mutasi Gudang?',
-        `Transaksi ${target.type} (${target.qty} ${target.item === 'beras' ? 'sak Beras' : 'pcs Gas'} — ${target.ref}) akan dihapus dan saldo gudang dihitung ulang.`,
+        `Transaksi ${target.type} (${target.qty} ${target.item === 'beras' ? 'Beras (5kg)' : 'pcs Gas'} — ${target.ref}) akan dihapus dan saldo gudang dihitung ulang.`,
         () => {
           state.warehouseLogs = state.warehouseLogs.filter((w) => w.id !== whId);
           persistState();
@@ -15615,7 +15615,7 @@ const INDONESIA_REGIONS = {
     function mapRpcResponseToUserMessage(code, rawMessage) {
       switch (code) {
         case 'P0001':
-          return 'Batas kuota Beras terlampaui! Warga telah mencapai batas maksimal 5 sak dalam 30 hari terakhir.';
+          return 'Batas kuota Beras terlampaui! Warga telah mencapai batas maksimal 5 (5kg) dalam 30 hari terakhir.';
         case 'P0002':
           return 'Batas kuota Gas terlampaui! Warga telah mencapai batas maksimal 5 tabung LPG dalam 30 hari terakhir.';
         case 'P0003':
