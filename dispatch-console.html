@@ -1328,8 +1328,8 @@
             <i data-lucide="shield-alert" class="w-6 h-6"></i>
           </div>
           <div>
-            <h3 class="text-sm font-extrabold text-ink tracking-tight">Otorisasi Supervisor</h3>
-            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Supervisor (4–8 digit) untuk mengelola stok</p>
+            <h3 class="text-sm font-extrabold text-ink tracking-tight">Otorisasi Admin</h3>
+            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Admin (4–8 digit) untuk mengelola stok</p>
           </div>
           <div class="space-y-2.5">
             <input
@@ -1686,7 +1686,7 @@
             <div id="set-row-pin" class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
               <label for="set-admin-pin" class="flex items-center gap-1.5 text-xs font-bold text-amber-900 mb-1">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-700 shrink-0"></i>
-                <span>PIN Supervisor (4–8 Digit)</span>
+                <span>PIN Admin (4–8 Digit)</span>
               </label>
               <div id="set-pin-wrap" class="relative flex items-center w-full">
                 <input
@@ -4384,7 +4384,7 @@ const INDONESIA_REGIONS = {
         showToast('Terlalu banyak percobaan salah. Tunggu ' + remainingSec + ' detik lagi demi keamanan.', 'error');
         return;
       }
-      if (!pin) { showToast('Masukkan PIN Supervisor terlebih dahulu.', 'error'); return; }
+      if (!pin) { showToast('Masukkan PIN Admin terlebih dahulu.', 'error'); return; }
 
       try {
         const res = await callSupervisorPinRpc('verify_supervisor_pin', { p_pin: pin });
@@ -4404,7 +4404,7 @@ const INDONESIA_REGIONS = {
           pinLockoutUntil = Date.now() + ((res.retry_after_seconds || 60) * 1000);
           showToast(res.message || 'Terlalu banyak percobaan PIN salah. Tunggu 60 detik.', 'error');
         } else if (res && res.code === 'PIN_NOT_CONFIGURED') {
-          showToast(res.message || 'PIN Supervisor belum diatur di server oleh Admin.', 'error');
+          showToast(res.message || 'PIN Admin belum diatur di server.', 'error');
         } else {
           failedPinAttempts++;
           if (failedPinAttempts >= 5) {
@@ -8748,8 +8748,8 @@ const INDONESIA_REGIONS = {
         return;
       }
       const promptMsg = typeof titleOrCallback === 'string'
-        ? `Otorisasi Diperlukan: ${titleOrCallback}\nMasukkan PIN Supervisor:`
-        : 'Otorisasi Diperlukan. Masukkan PIN Supervisor:';
+        ? `Otorisasi Diperlukan: ${titleOrCallback}\nMasukkan PIN Admin:`
+        : 'Otorisasi Diperlukan. Masukkan PIN Admin:';
       const pin = prompt(promptMsg);
       if (!pin || !pin.trim()) return;
 
@@ -8762,7 +8762,7 @@ const INDONESIA_REGIONS = {
             resetAdminInactivityTimer();
             cb();
           } else {
-            showToast((res && res.message) || 'PIN Supervisor salah. Aksi dibatalkan.', 'error');
+            showToast((res && res.message) || 'PIN Admin salah. Aksi dibatalkan.', 'error');
           }
         } catch (err) { showToast(err.message || 'Gagal memverifikasi PIN ke server.', 'error'); }
       })();
@@ -10577,7 +10577,7 @@ const INDONESIA_REGIONS = {
             return;
           }
           if (res && res.code === 'PIN_NOT_CONFIGURED') {
-            showToast(res.message || 'PIN Supervisor belum diatur di server oleh Admin.', 'error');
+            showToast(res.message || 'PIN Admin belum diatur di server.', 'error');
             if (el) el.value = '';
             return;
           }
@@ -12567,7 +12567,7 @@ const INDONESIA_REGIONS = {
         pinInput.value = '';
         pinInput.placeholder = state.settings.serverPinConfigured
           ? 'Kosongkan jika PIN tetap (4-8 digit)'
-          : 'Buat PIN Supervisor (4-8 digit)';
+          : 'Buat PIN Admin (4-8 digit)';
       }
       if (typeof refreshServerSupervisorPinStatus === 'function') {
         refreshServerSupervisorPinStatus();
@@ -12649,20 +12649,20 @@ const INDONESIA_REGIONS = {
       }
 
       if (newPinInput.length > 0 && !/^[0-9]{4,8}$/.test(newPinInput)) {
-        showToast('PIN Supervisor baru harus berupa 4 hingga 8 digit angka.', 'error');
+        showToast('PIN Admin baru harus berupa 4 hingga 8 digit angka.', 'error');
         return;
       }
 
       try {
         const hasExistingPin = await refreshServerSupervisorPinStatus();
         if (!hasExistingPin && !/^[0-9]{4,8}$/.test(newPinInput)) {
-          showToast('PIN Supervisor wajib dibuat 4 hingga 8 digit angka.', 'error');
+          showToast('PIN Admin wajib dibuat 4 hingga 8 digit angka.', 'error');
           return;
         }
 
         if (hasExistingPin) {
           const currentPinCheck = typeof prompt === 'function'
-            ? prompt('Masukkan PIN Supervisor saat ini untuk menyimpan perubahan pengaturan:')
+            ? prompt('Masukkan PIN Admin saat ini untuk menyimpan perubahan pengaturan:')
             : '';
           if (!currentPinCheck || !currentPinCheck.trim()) {
             showToast('Verifikasi PIN dibatalkan. Perubahan pengaturan tidak disimpan.', 'error');
@@ -12679,7 +12679,7 @@ const INDONESIA_REGIONS = {
               p_pin: currentPinCheck.trim(),
             });
             if (!vRes || !vRes.ok) {
-              showToast((vRes && vRes.message) || 'Verifikasi PIN Supervisor gagal. Perubahan dibatalkan.', 'error');
+              showToast((vRes && vRes.message) || 'Verifikasi PIN Admin gagal. Perubahan dibatalkan.', 'error');
               return;
             }
           }
@@ -12690,7 +12690,7 @@ const INDONESIA_REGIONS = {
           });
         }
       } catch (err) {
-        showToast(err.message || 'Gagal menyimpan/memverifikasi PIN Supervisor di server.', 'error');
+        showToast(err.message || 'Gagal menyimpan/memverifikasi PIN Admin di server.', 'error');
         return;
       }
 
@@ -15310,8 +15310,12 @@ const INDONESIA_REGIONS = {
           return 'Saldo awal (INITIAL-STOCK) untuk komoditas ini sudah pernah didaftarkan. Penambahan stok fisik wajib menggunakan penerimaan barang (GR).';
         case 'P0014':
           return 'Konflik Identitas Pelanggan: Nomor KK terdaftar atas nama atau ID Member yang berbeda. Perubahan profil memerlukan RPC otorisasi khusus.';
-        case '42501':
-          return 'Akses Ditolak (42501): Sesi atau peran login Anda tidak memiliki wewenang untuk mengeksekusi operasi ini.';
+        case '42501': {
+          const detail = String(rawMessage || '').replace(/^(FORBIDDEN|UNAUTHORIZED):\s*/i, '').trim();
+          return detail
+            ? `Akses Ditolak (42501): ${detail}`
+            : 'Akses Ditolak (42501): Sesi atau peran login Anda tidak memiliki wewenang untuk mengeksekusi operasi ini.';
+        }
         case '401':
           return 'Sesi tidak terautentikasi (401). Silakan periksa kredensial login atau token akses Anda.';
         case '403':
@@ -15563,7 +15567,7 @@ const INDONESIA_REGIONS = {
         const configured = Boolean(res && res.configured);
         if (state && state.settings) { state.settings.adminPin = ''; state.settings.serverPinConfigured = configured; }
         const pinInput = document.getElementById('set-admin-pin');
-        if (pinInput) pinInput.placeholder = configured ? 'Kosongkan jika PIN tetap (4-8 digit)' : 'Buat PIN Supervisor (4-8 digit)';
+        if (pinInput) pinInput.placeholder = configured ? 'Kosongkan jika PIN tetap (4-8 digit)' : 'Buat PIN Admin (4-8 digit)';
         return configured;
       } catch (e) { return Boolean(state?.settings?.serverPinConfigured); }
     }
