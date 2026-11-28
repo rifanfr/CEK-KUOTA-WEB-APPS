@@ -1611,30 +1611,30 @@
               </div>
             </div>
 
-            <div id="warehouse-form-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <div>
-                <label for="wh-form-item" class="block text-xs font-bold text-slate-700 mb-1">Jenis Barang</label>
+            <div id="warehouse-form-grid" class="grid grid-cols-1 md:grid-cols-[1fr_1.1fr_0.85fr_1.25fr_1.3fr] gap-2.5">
+              <div class="min-w-0">
+                <label for="wh-form-item" class="block text-xs font-bold text-slate-700 mb-1 truncate">Jenis Barang</label>
                 <select
                   id="wh-form-item"
-                  class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  class="w-full min-w-0 min-h-[40px] px-2.5 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 >
                   <option value="beras">Beras (5kg)</option>
                   <option value="gas">Gas LPG 3 kg (Tabung)</option>
                 </select>
               </div>
 
-              <div>
-                <label for="wh-form-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Mutasi</label>
+              <div class="min-w-0">
+                <label for="wh-form-date" class="block text-xs font-bold text-slate-700 mb-1 truncate">Tanggal Mutasi</label>
                 <input
                   type="date"
                   id="wh-form-date"
                   required
-                  class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl font-mono text-xs sm:text-sm font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  class="w-full min-w-0 min-h-[40px] px-2.5 py-2 bg-surface-inset border border-slate-300 rounded-xl font-mono text-xs font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
               </div>
 
-              <div>
-                <label for="wh-form-qty" class="block text-xs font-bold text-slate-700 mb-1">Jumlah (pcs/5kg)</label>
+              <div class="min-w-0">
+                <label for="wh-form-qty" class="block text-xs font-bold text-slate-700 mb-1 truncate">Jumlah (pcs/5kg)</label>
                 <input
                   type="number"
                   id="wh-form-qty"
@@ -1642,20 +1642,20 @@
                   max="10000"
                   required
                   placeholder="50"
-                  class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl font-mono text-xs sm:text-sm font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  class="w-full min-w-0 min-h-[40px] px-2.5 py-2 bg-surface-inset border border-slate-300 rounded-xl font-mono text-xs font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
               </div>
 
-              <div>
-                <label for="wh-ref-preset-select" class="block text-xs font-bold text-slate-700 mb-1">Preset DO</label>
+              <div class="min-w-0">
+                <label for="wh-ref-preset-select" class="block text-xs font-bold text-slate-700 mb-1 truncate">Preset DO</label>
                 <select
                   id="wh-ref-preset-select"
                   autocomplete="off"
                   aria-label="Pilih preset No. DO atau Keterangan"
                   onchange="handleRefPresetChange(this.value)"
-                  class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  class="w-full min-w-0 min-h-[40px] px-2.5 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 >
-                  <option value="">-- Pilih Preset DO / Keterangan --</option>
+                  <option value="">-- Pilih Preset DO --</option>
                   <optgroup label="Surat Jalan &amp; Penerimaan (GR)">
                     <option value="DO-PERTAMINA">DO Pertamina (Nomor Otomatis)</option>
                     <option value="DO-BULOG">DO Bulog (Nomor Otomatis)</option>
@@ -1670,20 +1670,20 @@
                 </select>
               </div>
 
-              <div>
-                <label for="wh-form-ref" class="block text-xs font-bold text-slate-700 mb-1">No. DO / Keterangan</label>
+              <div class="min-w-0">
+                <label for="wh-form-ref" class="block text-xs font-bold text-slate-700 mb-1 truncate">No. DO / Keterangan</label>
                 <input
                   type="text"
                   id="wh-form-ref"
                   required
                   oninput="this.value = this.value.toUpperCase()"
                   placeholder="DO-AGEN-01 / RETUR"
-                  class="auto-uppercase w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  class="auto-uppercase w-full min-w-0 min-h-[40px] px-2.5 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
               </div>
             </div>
 
-            <div class="flex justify-end pt-1">
+            <div class="flex justify-center pt-1.5">
               <button
                 type="submit"
                 id="btn-wh-submit"
@@ -6607,7 +6607,9 @@ const INDONESIA_REGIONS = {
         }
       }
       if (whFormGrid) {
-        whFormGrid.className = isMobileLayout ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-4 gap-3';
+        whFormGrid.className = isMobileLayout
+          ? 'grid grid-cols-1 gap-2.5'
+          : 'grid grid-cols-[1fr_1.1fr_0.85fr_1.25fr_1.3fr] gap-2.5';
       }
       if (whLogHeader) {
         whLogHeader.className = isMobileLayout ? 'flex flex-col gap-2 pb-3 border-b border-slate-200' : 'flex flex-row items-center justify-between gap-2.5 pb-3 border-b border-slate-200';
