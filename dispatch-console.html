@@ -1328,22 +1328,29 @@
             <i data-lucide="shield-alert" class="w-6 h-6"></i>
           </div>
           <div>
-            <h3 class="text-sm font-extrabold text-ink tracking-tight">Otorisasi Admin</h3>
-            <p class="text-xs text-ink-secondary mt-1">Masukkan 4 digit PIN Admin untuk mengelola stok</p>
+            <h3 class="text-sm font-extrabold text-ink tracking-tight">Otorisasi Supervisor</h3>
+            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Supervisor (4–8 digit) untuk mengelola stok</p>
           </div>
-          <div class="space-y-2">
+          <div class="space-y-2.5">
             <input
               type="password"
               id="wh-pin-input"
-              maxlength="6"
+              maxlength="8"
               inputmode="numeric"
               autocomplete="one-time-code"
               pattern="[0-9]*"
-              placeholder="••••"
+              placeholder="4-8 digit PIN"
               onkeypress="handlePinKeypress(event)"
               oninput="handlePinInput(this)"
               class="w-full min-h-[44px] text-center px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-base font-extrabold tracking-widest text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
+            <button
+              type="button"
+              onclick="unlockWarehouseAdmin(event)"
+              class="w-full min-h-[40px] px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-sm transition cursor-pointer"
+            >
+              Buka Akses Gudang
+            </button>
             <p id="wh-pin-error" role="alert" class="hidden text-xs font-bold text-rose-700 animate-shake"></p>
           </div>
         </div>
@@ -1679,7 +1686,7 @@
             <div id="set-row-pin" class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
               <label for="set-admin-pin" class="flex items-center gap-1.5 text-xs font-bold text-amber-900 mb-1">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-700 shrink-0"></i>
-                <span>PIN Admin Gudang</span>
+                <span>PIN Supervisor (4–8 Digit)</span>
               </label>
               <div id="set-pin-wrap" class="relative flex items-center w-full">
                 <input
@@ -1687,10 +1694,10 @@
                   id="set-admin-pin"
                   inputmode="numeric"
                   minlength="4"
-                  maxlength="6"
+                  maxlength="8"
                   required
-                  placeholder="••••"
-                  oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)"
+                  placeholder="4-8 digit angka"
+                  oninput="this.value = this.value.replace(/\D/g, '').slice(0, 8)"
                   class="w-full min-h-[40px] px-3 py-2 pr-9 bg-white border border-amber-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-500 tracking-wider"
                 />
                 <button
@@ -10545,8 +10552,8 @@ const INDONESIA_REGIONS = {
         return;
       }
 
-      const targetLen = Number(state.settings?.serverPinLength) || 4;
-      const shouldSubmit = forceSubmit ? el.value.length >= 4 : el.value.length >= targetLen;
+      el.value = el.value.slice(0, 8);
+      const shouldSubmit = forceSubmit ? el.value.length >= 4 : el.value.length >= 8;
       if (shouldSubmit && !whPinVerifying) {
         whPinVerifying = true;
         const candidatePin = el.value;
