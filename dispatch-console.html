@@ -14207,42 +14207,76 @@ const INDONESIA_REGIONS = {
 
         if (sidebarContainer) {
           sidebarContainer.innerHTML = `
-            <div class="rounded-xl bg-slate-50/90 border border-slate-200/90 p-2.5 space-y-2">
-              <div class="flex items-center gap-2 min-w-0" title="${escapeHtml(session.email)} (${escapeHtml(session.role || 'Tanpa Role Operasional')})">
-                <div class="w-8 h-8 rounded-lg border ${colorCls} flex items-center justify-center shrink-0">
+            <div class="rounded-xl bg-slate-50/90 hover:bg-slate-100/80 border border-slate-200/90 p-2.5 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-lg border ${colorCls} flex items-center justify-center shrink-0" title="${escapeHtml(session.email)} (${escapeHtml(session.role || 'Tanpa Role Operasional')})">
                   <i data-lucide="${session.role ? 'user-check' : 'user-x'}" class="w-4 h-4"></i>
                 </div>
-                <div class="min-w-0 flex-1">
+                <div class="min-w-0 flex-1" title="${escapeHtml(session.email)}">
                   <div class="flex items-center gap-1.5">
                     <span class="text-xs font-extrabold text-ink truncate">${escapeHtml(emailPrefix)}</span>
                     <span class="px-1.5 py-0.5 rounded-md text-[10px] leading-none font-bold uppercase border ${colorCls} shrink-0">${escapeHtml(roleLabel)}</span>
                   </div>
                   <p class="text-[11px] text-ink-muted truncate">${escapeHtml(session.email || '')}</p>
                 </div>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  id="btn-sidebar-change-password"
-                  onclick="openChangePasswordModal()"
-                  title="Ubah Kata Sandi Akun (${escapeHtml(session.email)})"
-                  class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition cursor-pointer"
-                >
-                  <i data-lucide="key-round" class="w-3.5 h-3.5 shrink-0"></i>
-                  <span>Sandi</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="logoutSupabase(true)"
-                  title="Keluar dari akun (${escapeHtml(session.email)})"
-                  class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 transition cursor-pointer"
-                >
-                  <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
-                  <span>Logout</span>
-                </button>
+                <div class="relative shrink-0" id="sidebar-account-menu-wrap">
+                  <button
+                    type="button"
+                    id="btn-sidebar-account-menu"
+                    onclick="event.stopPropagation(); document.getElementById('sidebar-account-popover')?.classList.toggle('hidden');"
+                    title="Opsi Akun (Sandi & Logout)"
+                    aria-label="Opsi Akun"
+                    class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-ink hover:bg-slate-200/80 transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="12" cy="5" r="2" />
+                      <circle cx="12" cy="12" r="2" />
+                      <circle cx="12" cy="19" r="2" />
+                    </svg>
+                  </button>
+                  <div
+                    id="sidebar-account-popover"
+                    class="hidden absolute bottom-full right-0 mb-2 w-44 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50"
+                  >
+                    <button
+                      type="button"
+                      id="btn-sidebar-change-password"
+                      onclick="document.getElementById('sidebar-account-popover')?.classList.add('hidden'); openChangePasswordModal();"
+                      class="w-full px-3 py-2 text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 inline-flex items-center gap-2 transition cursor-pointer"
+                    >
+                      <i data-lucide="key-round" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>Ubah Sandi</span>
+                    </button>
+                    <div class="my-1 border-t border-slate-100"></div>
+                    <button
+                      type="button"
+                      onclick="document.getElementById('sidebar-account-popover')?.classList.add('hidden'); logoutSupabase(true);"
+                      class="w-full px-3 py-2 text-left text-xs font-bold text-rose-600 hover:bg-rose-50 inline-flex items-center gap-2 transition cursor-pointer"
+                    >
+                      <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           `;
+
+          if (!window._sidebarAccountPopoverBound) {
+            window._sidebarAccountPopoverBound = true;
+            document.addEventListener('click', (e) => {
+              const wrap = document.getElementById('sidebar-account-menu-wrap');
+              const pop = document.getElementById('sidebar-account-popover');
+              if (wrap && pop && !wrap.contains(e.target)) {
+                pop.classList.add('hidden');
+              }
+            });
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') {
+                document.getElementById('sidebar-account-popover')?.classList.add('hidden');
+              }
+            });
+          }
         }
       } else {
         const loginBtnHtml = `
