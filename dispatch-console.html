@@ -10862,6 +10862,24 @@ const INDONESIA_REGIONS = {
       safeCreateIcons();
     }
 
+    function resolveWarehouseDisplayTime(m) {
+      if (!m) return '';
+      const rawTime = String(m.time || '').trim();
+      if (rawTime && rawTime !== '12:00') return rawTime;
+      const ts = m.created_at || m.local_updated_at;
+      if (ts) {
+        const d = new Date(ts);
+        if (!Number.isNaN(d.getTime())) {
+          return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+      }
+      if (m.logId && Array.isArray(state.logs)) {
+        const linked = state.logs.find((l) => l && l.id === m.logId);
+        if (linked && linked.time && linked.time !== '12:00') return linked.time;
+      }
+      return '';
+    }
+
     function renderWarehouseTab() {
       const gateEl = document.getElementById('warehouse-pin-gate');
       const contentEl = document.getElementById('warehouse-unlocked-content');
@@ -11186,12 +11204,14 @@ const INDONESIA_REGIONS = {
             const itemBadge = mItem === 'beras'
               ? `<span class="inline-flex items-center gap-1 font-bold text-amber-900">${getBerasMaterialSVG('w-3.5 h-3.5')} Beras</span>`
               : `<span class="inline-flex items-center gap-1 font-bold text-emerald-900">${getGasMaterialSVG('w-3.5 h-3.5')} Gas LPG</span>`;
+            const whTime = resolveWarehouseDisplayTime(m);
 
             return `
               <tr class="hover:bg-slate-50 transition">
                 <td class="py-2.5 px-3.5 font-mono text-xs font-bold text-slate-700 whitespace-nowrap">
                   <div class="flex items-center gap-1.5">
                     <span>${formatShortDateID(m.date)}</span>
+                    ${whTime ? `<span class="text-[11px] font-semibold text-slate-400">&bull; ${escapeHtml(whTime)}</span>` : ''}
                     ${
                       m.is_dirty
                         ? '<span title="Tersimpan di perangkat (Belum sinkron)" class="inline-flex items-center text-slate-400 hover:text-slate-600 transition-transform hover:scale-110 cursor-help shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/><path d="M12 9v3.5l1.5 1" stroke="#94a3b8" stroke-width="1.8"/></svg></span>'
@@ -11241,13 +11261,14 @@ const INDONESIA_REGIONS = {
                 : (isAuto
                   ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-sky-800">GI (PELANGGAN)</span>`
                   : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">GI-MANUAL</span>`));
+            const whTime = resolveWarehouseDisplayTime(m);
 
             return `
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
                     ${typeBadge}
-                    <span class="font-mono text-[11px] font-bold text-slate-600">${formatShortDateID(m.date)}</span>
+                    <span class="font-mono text-[11px] font-bold text-slate-600">${formatShortDateID(m.date)}${whTime ? ` <span class="font-normal text-slate-400">&bull; ${escapeHtml(whTime)}</span>` : ''}</span>
                   </div>
                   <span class="font-mono text-xs font-extrabold ${(isGR || isInitial) ? 'text-emerald-700' : 'text-rose-600'}">
                     ${(isGR || isInitial) ? `+${Number(m.qty)}` : `-${Number(m.qty)}`} ${mItem === 'beras' ? 'Beras (5kg)' : 'pcs Gas'}
