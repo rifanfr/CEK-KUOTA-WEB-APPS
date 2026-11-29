@@ -442,6 +442,38 @@
         color: #475569 !important;
         opacity: 0.65 !important;
       }
+
+      /* Banner Identitas KK Terpilih & Pill Pilih Cepat di Dark Mode */
+      html.dark .bg-emerald-50\/70,
+      html.dark .bg-emerald-50\/80,
+      html.dark .bg-emerald-50\/90 {
+        background-color: rgba(6, 78, 59, 0.34) !important;
+      }
+      html.dark .bg-amber-50\/70,
+      html.dark .bg-amber-50\/80,
+      html.dark .bg-amber-50\/90 {
+        background-color: rgba(120, 53, 15, 0.34) !important;
+      }
+      html.dark .bg-amber-100,
+      html.dark .bg-amber-100\/70 {
+        background-color: rgba(120, 53, 15, 0.45) !important;
+      }
+      html.dark .bg-amber-200 {
+        background-color: rgba(146, 64, 14, 0.65) !important;
+      }
+      html.dark .bg-rose-50\/60,
+      html.dark .bg-rose-50\/80,
+      html.dark .bg-rose-50\/90 {
+        background-color: rgba(136, 19, 55, 0.36) !important;
+      }
+      html.dark #record-customer-status-area .text-brand-dark {
+        color: #34d399 !important;
+      }
+      html.dark #record-quick-pick-list button:not(.bg-brand-dark):hover {
+        background-color: #29384e !important;
+        border-color: rgba(52, 211, 153, 0.5) !important;
+        color: #f8fafc !important;
+      }
     }
 
     button:not(:disabled),
@@ -1181,7 +1213,7 @@
       <!-- =================================================================== -->
       <!-- KONTEN UTAMA                                                        -->
       <!-- =================================================================== -->
-      <main id="main-container" class="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 pb-24 md:pb-8">
+      <main id="main-container" class="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 py-3.5 sm:py-4 pb-24 md:pb-4">
             <section id="tab-view-dashboard" class="tab-view animate-fade-in w-full space-y-4">
               <!-- HEADER AKSI CEPAT & FILTER PERIODE -->
               <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
@@ -1403,11 +1435,11 @@
               </div>
             </section>
       
-            <section id="tab-view-record" class="tab-view hidden animate-fade-in w-full space-y-3.5">
+            <section id="tab-view-record" class="tab-view hidden animate-fade-in w-full space-y-2.5">
 
         <!-- LANGKAH 1: IDENTITAS KARTU KELUARGA (3-WAY SMART LOOKUP + MASKING) -->
-        <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-200/80">
+        <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-3.5 sm:px-4 sm:py-3">
+          <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200/80">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-6 h-6 rounded-lg bg-brand-dark text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">1</span>
               <h2 id="record-step1-title" class="text-sm sm:text-base font-extrabold tracking-tight text-ink">Identitas Kartu Keluarga</h2>
@@ -1432,7 +1464,7 @@
                   onkeydown="if(event.key.length===1 && !/[a-zA-Z0-9 ]/.test(event.key)){event.preventDefault();}"
                   oninput="handleSmartLookupInput(this.value)"
                   onfocus="handleSmartLookupInput(this.value)"
-                  class="w-full min-h-[46px] pl-10 pr-20 py-2.5 bg-surface-inset border border-slate-300 rounded-xl font-mono text-sm sm:text-base font-bold tracking-wide text-ink placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 transition"
+                  class="w-full min-h-[40px] pl-10 pr-20 py-2 bg-surface-inset border border-slate-300 rounded-xl font-mono text-sm sm:text-base font-bold tracking-wide text-ink placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 transition"
                 />
 
                 <!-- Tombol Intip (Eye Toggle) & Clear -->
@@ -1443,7 +1475,7 @@
                     onclick="toggleKKInputMask()"
                     title="Intip / Sembunyikan digit No. KK"
                     aria-label="Intip atau sembunyikan digit No. KK"
-                    class="hidden min-w-[36px] min-h-[36px] p-1.5 rounded-lg text-slate-500 hover:text-brand-dark hover:bg-slate-200/70 flex items-center justify-center transition"
+                    class="hidden min-w-[34px] min-h-[34px] p-1.5 rounded-lg text-slate-500 hover:text-brand-dark hover:bg-slate-200/70 flex items-center justify-center transition"
                   >
                     <i id="icon-kk-mask" data-lucide="eye" class="w-4 h-4"></i>
                   </button>
@@ -1453,7 +1485,7 @@
                     onclick="clearActiveKK()"
                     title="Kosongkan pencarian"
                     aria-label="Kosongkan pencarian"
-                    class="hidden min-w-[36px] min-h-[36px] p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-200/70 flex items-center justify-center transition"
+                    class="hidden min-w-[34px] min-h-[34px] p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-200/70 flex items-center justify-center transition"
                   >
                     <i data-lucide="x-circle" class="w-4 h-4"></i>
                   </button>
@@ -1464,7 +1496,7 @@
                 type="button"
                 id="btn-open-scanner"
                 onclick="openScannerModal()"
-                class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-brand-dark hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0"
+                class="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0"
               >
                 <i data-lucide="qr-code" class="w-4 h-4 text-white"></i>
                 <span>Scan QR</span>
@@ -1479,21 +1511,21 @@
           </div>
 
           <!-- Pilih Cepat Pelanggan Terdaftar -->
-          <div class="mt-3 pt-3 border-t border-slate-200/70">
-            <span class="text-xs font-semibold text-ink-secondary flex items-center gap-1.5 mb-2">
+          <div class="mt-2.5 pt-2 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5">
+            <span class="text-xs font-semibold text-ink-secondary inline-flex items-center gap-1.5 shrink-0">
               <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
               Pilih Cepat Pelanggan Terdaftar:
             </span>
-            <div id="record-quick-pick-list" class="flex flex-wrap gap-2"></div>
+            <div id="record-quick-pick-list" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <!-- Kotak Status Kuota 30 Hari Otomatis / Registrasi Cepat KK Baru -->
-          <div id="record-customer-status-area" class="mt-3"></div>
+          <div id="record-customer-status-area" class="mt-2"></div>
         </div>
 
         <!-- LANGKAH 2: CATAT PENGAMBILAN BARANG (BERAS & GAS LPG 3 KG) -->
-        <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-200/80">
+        <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-3.5 sm:px-4 sm:py-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200/80">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-6 h-6 rounded-lg bg-brand-dark text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">2</span>
               <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-ink">Catat Pengambilan Barang</h2>
@@ -1642,7 +1674,7 @@
           </div>
 
           <!-- Ringkasan Jumlah & Tombol Simpan Pencatatan -->
-          <div id="record-footer-bar" class="mt-3.5 pt-3.5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div id="record-footer-bar" class="mt-2.5 pt-2.5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div id="record-summary-line" class="text-xs sm:text-sm font-medium text-ink-secondary space-y-0.5 min-w-0">
               <div>Pengambilan kali ini: <strong class="text-ink">0 Beras, 0 Gas</strong></div>
             </div>
@@ -7848,13 +7880,13 @@ const INDONESIA_REGIONS = {
         const stats = getCustomerQuotaStats(kk);
 
         statusArea.innerHTML = `
-          <div class="p-3.5 rounded-xl ${
+          <div class="px-3 py-2 rounded-xl ${
             stats.isFullyExhausted
               ? 'bg-rose-50/90 border border-status-danger-border'
               : stats.isPartiallyExhausted
                 ? 'bg-amber-50/80 border border-status-warn-border'
                 : 'bg-emerald-50/70 border border-status-ok-border'
-          } flex flex-col lg:flex-row lg:items-center justify-between gap-3 animate-fade-in">
+          } flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 animate-fade-in">
             <!-- ZONA 1: PROFIL PELANGGAN (DENGAN TOMBOL QR MOBILE) -->
             <div class="flex items-center justify-between lg:justify-start gap-2.5 min-w-0 lg:w-[28%] lg:max-w-[320px] shrink-0">
               <div class="flex items-center gap-2.5 min-w-0">
