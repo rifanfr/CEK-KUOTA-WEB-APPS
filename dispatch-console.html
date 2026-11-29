@@ -4189,7 +4189,7 @@
               <p class="text-[11px] text-ink-secondary truncate">Pilih rentang periode dan unduh berkas Excel, PDF, atau CSV.</p>
             </div>
           </div>
-          <button type="button" onclick="closeExportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition">
+          <button type="button" onclick="closeExportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -10472,17 +10472,17 @@ const INDONESIA_REGIONS = {
         const totalGas = data.reduce((acc, cur) => acc + (Number(cur.qty_gas) || 0), 0);
         extraStats = `
           <div class="grid grid-cols-3 gap-2 pt-1 text-center font-bold">
-            <div class="bg-white/80 p-1.5 rounded-lg border border-emerald-100">
-              <span class="text-[10px] text-slate-500 block">Total Data</span>
-              <span class="text-xs text-slate-900">${count} Transaksi</span>
+            <div class="bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-lg border border-emerald-100 dark:border-slate-700/80">
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 block">Total Data</span>
+              <span class="text-xs text-slate-900 dark:text-slate-100">${count} Transaksi</span>
             </div>
-            <div class="bg-white/80 p-1.5 rounded-lg border border-amber-100">
-              <span class="text-[10px] text-amber-700 block">Beras Keluar</span>
-              <span class="text-xs text-amber-900">${totalBeras} pcs</span>
+            <div class="bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-lg border border-amber-100 dark:border-amber-800/60">
+              <span class="text-[10px] text-amber-700 dark:text-amber-300 block">Beras Keluar</span>
+              <span class="text-xs text-amber-900 dark:text-amber-200">${totalBeras} pcs</span>
             </div>
-            <div class="bg-white/80 p-1.5 rounded-lg border border-emerald-100">
-              <span class="text-[10px] text-emerald-700 block">Gas LPG Keluar</span>
-              <span class="text-xs text-emerald-900">${totalGas} pcs</span>
+            <div class="bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-lg border border-emerald-100 dark:border-emerald-800/60">
+              <span class="text-[10px] text-emerald-700 dark:text-emerald-300 block">Gas LPG Keluar</span>
+              <span class="text-xs text-emerald-900 dark:text-emerald-200">${totalGas} pcs</span>
             </div>
           </div>
         `;
@@ -10491,17 +10491,17 @@ const INDONESIA_REGIONS = {
         const giCount = data.filter((m) => m.type !== 'GR').length;
         extraStats = `
           <div class="grid grid-cols-3 gap-2 pt-1 text-center font-bold">
-            <div class="bg-white/80 p-1.5 rounded-lg border border-emerald-100">
-              <span class="text-[10px] text-slate-500 block">Total Mutasi</span>
-              <span class="text-xs text-slate-900">${count} Catatan</span>
+            <div class="bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-lg border border-emerald-100 dark:border-slate-700/80">
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 block">Total Mutasi</span>
+              <span class="text-xs text-slate-900 dark:text-slate-100">${count} Catatan</span>
             </div>
-            <div class="bg-white/80 p-1.5 rounded-lg border border-emerald-100">
-              <span class="text-[10px] text-emerald-700 block">Barang Masuk (GR)</span>
-              <span class="text-xs text-emerald-900">${grCount} Mutasi</span>
+            <div class="bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-lg border border-emerald-100 dark:border-emerald-800/60">
+              <span class="text-[10px] text-emerald-700 dark:text-emerald-300 block">Barang Masuk (GR)</span>
+              <span class="text-xs text-emerald-900 dark:text-emerald-200">${grCount} Mutasi</span>
             </div>
-            <div class="bg-white/80 p-1.5 rounded-lg border border-rose-100">
-              <span class="text-[10px] text-rose-700 block">Barang Keluar (GI)</span>
-              <span class="text-xs text-rose-900">${giCount} Mutasi</span>
+            <div class="bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-lg border border-rose-100 dark:border-rose-800/60">
+              <span class="text-[10px] text-rose-700 dark:text-rose-300 block">Barang Keluar (GI)</span>
+              <span class="text-xs text-rose-900 dark:text-rose-200">${giCount} Mutasi</span>
             </div>
           </div>
         `;
@@ -10509,14 +10509,14 @@ const INDONESIA_REGIONS = {
 
       previewBox.innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="font-bold text-emerald-950 flex items-center gap-1">
-            <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-700"></i>
+          <span class="font-bold text-emerald-950 dark:text-emerald-100 flex items-center gap-1">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300"></i>
             Pratinjau Data: ${typeLabel}
           </span>
-          <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">${count} baris ditemukan</span>
+          <span class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/70 px-2 py-0.5 rounded-md">${count} baris ditemukan</span>
         </div>
-        <p class="text-[11px] text-emerald-800">
-          Periode: <strong class="text-emerald-950">${periodDesc}</strong>
+        <p class="text-[11px] text-emerald-800 dark:text-emerald-300">
+          Periode: <strong class="text-emerald-950 dark:text-white">${periodDesc}</strong>
         </p>
         ${extraStats}
       `;
