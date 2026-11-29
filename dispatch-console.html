@@ -927,12 +927,22 @@
       <!-- Sidebar Navigasi Bersih (Tampil pada Mode Desktop, 0px saat hidden) -->
       <nav id="desktop-top-nav" class="flex flex-col w-64 shrink-0 bg-white border-r border-slate-200/90 p-3.5 gap-1.5 sticky top-[61px] self-start min-h-[calc(100vh-61px)] overflow-y-auto no-print print:hidden" aria-label="Navigasi Utama Desktop">
         <p class="px-3 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-muted">Menu Operasional</p>
-
+        
+        <button
+          type="button"
+          id="tab-btn-dashboard"
+          onclick="switchTab('dashboard')"
+          class="tab-btn w-full inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-brand-dark text-white border-emerald-800 shadow-sm"
+        >
+          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+          <span>Dashboard</span>
+        </button>
+        
         <button
           type="button"
           id="tab-btn-record"
           onclick="switchTab('record')"
-          class="tab-btn w-full inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-brand-dark text-white border-emerald-800 shadow-sm"
+          class="tab-btn w-full inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-700 border-slate-300/80 hover:bg-slate-200 hover:text-ink"
         >
           <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
           <span>Catat Pengambilan</span>
@@ -995,7 +1005,228 @@
       <!-- KONTEN UTAMA                                                        -->
       <!-- =================================================================== -->
       <main id="main-container" class="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 pb-24 md:pb-8">
-      <section id="tab-view-record" class="tab-view animate-fade-in w-full space-y-3.5">
+            <section id="tab-view-dashboard" class="tab-view animate-fade-in w-full space-y-4">
+              <!-- HEADER AKSI CEPAT & FILTER PERIODE -->
+              <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                <div class="min-w-0 space-y-1">
+                  <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-ink">Dashboard Operasional</h2>
+                  <p class="text-xs text-ink-secondary">Ringkasan penjualan harian, item terlaris &amp; saldo stok gudang</p>
+                  <div class="pt-0.5">
+                    <span id="dash-price-banner" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/90 text-[11px] font-bold text-slate-700">
+                      HARGA JUAL: Beras Rp 58.000 • Gas Rp 16.000
+                    </span>
+                  </div>
+                </div>
+      
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <div class="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs" role="group" aria-label="Filter Periode Dashboard">
+                    <button type="button" data-dash-period="today" onclick="setDashboardPeriod('today')" class="dash-period-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer">Hari Ini</button>
+                    <button type="button" data-dash-period="7d" onclick="setDashboardPeriod('7d')" class="dash-period-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-ink transition cursor-pointer">7 Hari</button>
+                    <button type="button" data-dash-period="month" onclick="setDashboardPeriod('month')" class="dash-period-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-ink transition cursor-pointer">Bulan Ini</button>
+                    <button type="button" data-dash-period="all" onclick="setDashboardPeriod('all')" class="dash-period-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-ink transition cursor-pointer">Semua</button>
+                  </div>
+      
+                  <button type="button" onclick="switchTab('record')" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Catat Pengambilan</span>
+                  </button>
+      
+                  <button type="button" onclick="openScannerModal()" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs shadow-2xs transition cursor-pointer">
+                    <i data-lucide="qr-code" class="w-4 h-4 text-slate-700"></i>
+                    <span>Scan QR KK</span>
+                  </button>
+                </div>
+              </div>
+      
+              <!-- BARIS 1: 4 KARTU KPI UTAMA -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 flex items-center justify-between gap-3 min-w-0">
+                  <div class="min-w-0 flex-1">
+                    <p id="dash-lbl-omset" class="text-[11px] font-bold uppercase tracking-wider text-ink-secondary truncate">ESTIMASI OMSET (HARI INI)</p>
+                    <p id="dash-val-omset" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight mt-1 truncate">Rp 0</p>
+                    <p id="dash-sub-omset" class="text-xs font-medium text-ink-secondary mt-0.5 truncate">Total semua: Rp 0</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/>
+                      <circle cx="12" cy="12" r="2.75"/>
+                      <path d="M6 9.5h.01"/><path d="M18 14.5h.01"/>
+                    </svg>
+                  </div>
+                </div>
+      
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 flex items-center justify-between gap-3 min-w-0">
+                  <div class="min-w-0 flex-1">
+                    <p id="dash-lbl-beras" class="text-[11px] font-bold uppercase tracking-wider text-ink-secondary truncate">BERAS KELUAR (HARI INI)</p>
+                    <p id="dash-val-beras" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight mt-1 truncate">0 <span class="text-sm font-bold text-ink-secondary">pcs</span></p>
+                    <p id="dash-sub-beras" class="text-xs font-medium text-ink-secondary mt-0.5 truncate">Total semua: 0 pcs</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 3c-.6 1.2-.6 2.2 0 3.2.8 3.6.8 8 0 11.6-.6 1-.6 2 0 3.2h14c.6-1.2.6-2.2 0-3.2-.8-3.6-.8-8 0-11.6.6-1 .6-2 0-3.2H5z"/>
+                        <path d="M5.5 6.2h13"/><path d="M5.5 17.8h13"/>
+                        <g transform="rotate(35 12 12)" stroke-width="1.35">
+                          <path d="M12 16.5V8"/>
+                          <ellipse cx="10.3" cy="13.8" rx="1.1" ry="1.8" transform="rotate(-35 10.3 13.8)"/>
+                          <ellipse cx="13.7" cy="13.8" rx="1.1" ry="1.8" transform="rotate(35 13.7 13.8)"/>
+                          <ellipse cx="10.3" cy="11.1" rx="1.1" ry="1.8" transform="rotate(-35 10.3 11.1)"/>
+                          <ellipse cx="13.7" cy="11.1" rx="1.1" ry="1.8" transform="rotate(35 13.7 11.1)"/>
+                          <ellipse cx="12" cy="8.4" rx="1.05" ry="1.7"/>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+      
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 flex items-center justify-between gap-3 min-w-0">
+                  <div class="min-w-0 flex-1">
+                    <p id="dash-lbl-gas" class="text-[11px] font-bold uppercase tracking-wider text-ink-secondary truncate">GAS LPG KELUAR (HARI INI)</p>
+                    <p id="dash-val-gas" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight mt-1 truncate">0 <span class="text-sm font-bold text-ink-secondary">pcs</span></p>
+                    <p id="dash-sub-gas" class="text-xs font-medium text-ink-secondary mt-0.5 truncate">Total semua: 0 pcs</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-xl bg-slate-900 text-lime-400 flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8.5 7V4.2A1.7 1.7 0 0 1 10.2 2.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/>
+                        <path d="M12 4.8V7"/><path d="M10.5 4.8h3"/>
+                        <rect x="4" y="7" width="16" height="11.5" rx="5.75"/>
+                        <path d="M4 12.75h16"/><path d="M7.5 18.5l-.7 3h10.4l-.7-3"/>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+      
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 flex items-center justify-between gap-3 min-w-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-ink-secondary truncate">TRANSAKSI / KK DILAYANI</p>
+                    <p id="dash-val-tx" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight mt-1 truncate">0 <span class="text-sm font-bold text-ink-secondary">catatan</span></p>
+                    <p id="dash-sub-kk" class="text-xs font-medium text-ink-secondary mt-0.5 truncate">Aktif siklus: 0 / 0 KK</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="8.5" y="2.5" width="7" height="3.5" rx="1.2"/><path d="M15.5 4.2h2A2 2 0 0 1 19.5 6.2v13.3a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2h2"/>
+                      <path d="M8.5 10.5h.01"/><path d="M11.5 10.5h4"/><path d="M8.5 14h.01"/><path d="M11.5 14h4"/><path d="M8.5 17.5h.01"/><path d="M11.5 17.5h4"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+      
+              <!-- BARIS 2: TREN PENJUALAN 7 HARI & ITEM TERLARIS -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between gap-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-ink">Tren Penjualan 7 Hari Terakhir</h3>
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-700 shrink-0">
+                      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span>Beras</span>
+                      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-lime-400 inline-block"></span>Gas</span>
+                    </div>
+                  </div>
+                  <div id="dash-trend-bars" class="grid grid-cols-7 gap-2 items-end h-36 pt-3 border-b border-slate-100"></div>
+                </div>
+      
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-ink">Item Terlaris &amp; Proporsi</h3>
+                    <div class="flex items-center gap-2.5 mt-3 flex-wrap">
+                      <span id="dash-top-item-name" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">-</span>
+                      <span id="dash-top-item-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">0%</span>
+                    </div>
+                  </div>
+      
+                  <div class="space-y-2.5">
+                    <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
+                      <div id="dash-prop-gas-bar" class="h-full bg-lime-400 transition-all duration-300" style="width: 50%"></div>
+                      <div id="dash-prop-beras-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 50%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <div>
+                        <p class="text-ink-secondary">Gas LPG 3kg</p>
+                        <p id="dash-prop-gas-qty" class="text-sm font-extrabold text-ink mt-0.5">0 pcs</p>
+                      </div>
+                      <div class="text-right">
+                        <p class="text-ink-secondary">Beras 5kg</p>
+                        <p id="dash-prop-beras-qty" class="text-sm font-extrabold text-ink mt-0.5">0 pcs</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+      
+              <!-- BARIS 3: SALDO STOK GUDANG & AKTIVITAS TERAKHIR -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-ink">Saldo Stok Gudang</h3>
+                    <button type="button" onclick="switchTab('warehouse')" class="text-xs font-bold text-brand-dark hover:underline cursor-pointer">Kelola Gudang →</button>
+                  </div>
+      
+                  <div class="divide-y divide-slate-100">
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
+                          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M5 3c-.6 1.2-.6 2.2 0 3.2.8 3.6.8 8 0 11.6-.6 1-.6 2 0 3.2h14c.6-1.2.6-2.2 0-3.2-.8-3.6-.8-8 0-11.6.6-1 .6-2 0-3.2H5z"/>
+                              <path d="M5.5 6.2h13"/><path d="M5.5 17.8h13"/>
+                              <g transform="rotate(35 12 12)" stroke-width="1.35">
+                                <path d="M12 16.5V8"/>
+                                <ellipse cx="10.3" cy="13.8" rx="1.1" ry="1.8" transform="rotate(-35 10.3 13.8)"/>
+                                <ellipse cx="13.7" cy="13.8" rx="1.1" ry="1.8" transform="rotate(35 13.7 13.8)"/>
+                                <ellipse cx="10.3" cy="11.1" rx="1.1" ry="1.8" transform="rotate(-35 10.3 11.1)"/>
+                                <ellipse cx="13.7" cy="11.1" rx="1.1" ry="1.8" transform="rotate(35 13.7 11.1)"/>
+                                <ellipse cx="12" cy="8.4" rx="1.05" ry="1.7"/>
+                              </g>
+                            </g>
+                          </svg>
+                        </div>
+                        <span class="text-sm font-extrabold text-ink truncate">Stok Beras 5kg</span>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span id="dash-stock-beras-val" class="text-sm font-extrabold text-ink">0 pcs</span>
+                          <span id="dash-stock-beras-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Stok Aman</span>
+                        </div>
+                        <p id="dash-stock-beras-est" class="text-xs font-medium text-ink-secondary mt-0.5">Belum ada pemakaian 7 hari</p>
+                      </div>
+                    </div>
+      
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-slate-900 text-lime-400 flex items-center justify-center shrink-0">
+                          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M8.5 7V4.2A1.7 1.7 0 0 1 10.2 2.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/>
+                              <path d="M12 4.8V7"/><path d="M10.5 4.8h3"/>
+                              <rect x="4" y="7" width="16" height="11.5" rx="5.75"/>
+                              <path d="M4 12.75h16"/><path d="M7.5 18.5l-.7 3h10.4l-.7-3"/>
+                            </g>
+                          </svg>
+                        </div>
+                        <span class="text-sm font-extrabold text-ink truncate">Stok Gas LPG 3kg</span>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span id="dash-stock-gas-val" class="text-sm font-extrabold text-ink">0 pcs</span>
+                          <span id="dash-stock-gas-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Stok Aman</span>
+                        </div>
+                        <p id="dash-stock-gas-est" class="text-xs font-medium text-ink-secondary mt-0.5">Belum ada pemakaian 7 hari</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+      
+                <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-ink">Aktivitas Terakhir</h3>
+                    <button type="button" onclick="switchTab('history')" class="text-xs font-bold text-slate-600 hover:text-ink cursor-pointer">Lihat Semua →</button>
+                  </div>
+                  <div id="dash-recent-activity" class="divide-y divide-slate-100"></div>
+                </div>
+              </div>
+            </section>
+      
+            <section id="tab-view-record" class="tab-view hidden animate-fade-in w-full space-y-3.5">
 
         <!-- LANGKAH 1: IDENTITAS KARTU KELUARGA (3-WAY SMART LOOKUP + MASKING) -->
         <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5">
@@ -1926,10 +2157,21 @@
                 inputmode="numeric"
                 pattern="[0-9]*"
                 required
-                class="w-full min-h-[40px] px-3 py-2 bg-white border border-rose-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-rose-500"
-              />
-            </div>
-          </div>
+                    class="w-full min-h-[40px] px-3 py-2 bg-white border border-rose-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  />
+                </div>
+                </div>
+                
+                <div id="settings-price-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <label for="set-harga-beras" class="block text-xs font-bold text-amber-900 mb-1">Harga Jual Beras 5kg (Rp)</label>
+                    <input type="number" id="set-harga-beras" min="0" step="500" inputmode="numeric" required class="w-full min-h-[40px] px-3 py-2 bg-white border border-amber-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-lime-50/70 border border-lime-200">
+                    <label for="set-harga-gas" class="block text-xs font-bold text-lime-900 mb-1">Harga Jual Gas LPG 3kg (Rp)</label>
+                    <input type="number" id="set-harga-gas" min="0" step="500" inputmode="numeric" required class="w-full min-h-[40px] px-3 py-2 bg-white border border-lime-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-lime-500" />
+                  </div>
+                </div>
 
           <div class="pt-1 flex justify-end">
             <button
@@ -2148,16 +2390,25 @@
     <!-- NAVIGASI BOTTOM BAR (MODE MOBILE / LAYAR KECIL)                     -->
     <!-- =================================================================== -->
     <nav id="mobile-bottom-nav" class="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-t border-slate-200 px-1.5 py-1.5 shadow-[0_-4px_12px_rgba(15,23,42,0.08)]" aria-label="Navigasi Bawah Mobile">
-      <div class="grid grid-cols-5 gap-1">
-        <button
-          type="button"
-          id="mob-btn-record"
-          onclick="switchTab('record')"
-          class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-brand-dark bg-brand-light/70 border-t-2 border-brand font-bold transition"
-        >
-          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-          <span class="text-[11px] mt-0.5">Catat</span>
-        </button>
+      <div class="grid grid-cols-6 gap-0.5">
+      <button
+        type="button"
+        id="mob-btn-dashboard"
+        onclick="switchTab('dashboard')"
+        class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-brand-dark bg-brand-light/70 border-t-2 border-brand font-bold transition"
+      >
+        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        <span class="text-[10px] mt-0.5">Dashboard</span>
+      </button>
+      <button
+        type="button"
+        id="mob-btn-record"
+        onclick="switchTab('record')"
+        class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+      >
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+        <span class="text-[10px] mt-0.5">Catat</span>
+      </button>
 
         <button
           type="button"
@@ -3628,7 +3879,7 @@
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
-              <h3 class="text-sm sm:text-base font-extrabold text-ink truncate">Ekspor Laporan Penyaluran &amp; Stok</h3>
+              <h3 class="text-sm sm:text-base font-extrabold text-ink truncate">Ekspor Laporan Penjualan &amp; Stok</h3>
               <p class="text-[11px] text-ink-secondary truncate">Pilih rentang periode dan unduh berkas Excel, PDF, atau CSV.</p>
             </div>
           </div>
@@ -3651,7 +3902,7 @@
                   class="px-2.5 py-2 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-800 border-emerald-300 shadow-sm"
                 >
                   <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
-                  <span class="truncate">Penyaluran Kuota</span>
+                  <span class="truncate">Penjualan Kuota</span>
                 </button>
                 <button
                   type="button"
@@ -4706,6 +4957,8 @@ const INDONESIA_REGIONS = {
       defaultKab: 'KAB. BOGOR',
       adminPin: '',
       lowStockThreshold: 20,
+      hargaBeras: 58000,
+      hargaGas: 16000,
       supabaseUrl: (window.__APP_CONFIG__ && window.__APP_CONFIG__.supabaseUrl) || '',
       supabaseKey: (window.__APP_CONFIG__ && window.__APP_CONFIG__.supabaseAnonKey) || '',
     };
@@ -4732,7 +4985,8 @@ const INDONESIA_REGIONS = {
       isAdminUnlocked: false,
       warehouseFormType: 'GR', // 'GR' | 'GI-MANUAL'
       simDate: BASE_TODAY_DATE,
-      currentTab: 'record',
+      currentTab: 'dashboard',
+      dashboardPeriod: 'today',
       viewMode: 'desktop',
       revealedRows: {},
       record: {
@@ -6802,17 +7056,227 @@ const INDONESIA_REGIONS = {
       if (typeof syncSettingsTabAccessUI === 'function') {
         syncSettingsTabAccessUI();
       }
-      if (tabName === 'customers') renderCustomersTab();
-      if (tabName === 'history') renderHistoryTab();
-      if (tabName === 'warehouse') renderWarehouseTab();
-      if (tabName === 'settings') {
-        populateSettingsForm();
-        if (typeof acctMgmtSyncVisibility === 'function') {
-          acctMgmtSyncVisibility({ loadIfVisible: true });
-        }
-      }
-      safeCreateIcons();
-    }
+            if (tabName === 'dashboard') renderDashboardTab();
+            if (tabName === 'customers') renderCustomersTab();
+            if (tabName === 'history') renderHistoryTab();
+            if (tabName === 'warehouse') renderWarehouseTab();
+            if (tabName === 'settings') {
+              populateSettingsForm();
+              if (typeof acctMgmtSyncVisibility === 'function') {
+                acctMgmtSyncVisibility({ loadIfVisible: true });
+              }
+            }
+            safeCreateIcons();
+          }
+      
+          function formatRupiahID(num) {
+            const val = Math.round(Number(num) || 0);
+            return 'Rp ' + val.toLocaleString('id-ID');
+          }
+      
+          function setDashboardPeriod(period) {
+            state.dashboardPeriod = ['today', '7d', 'month', 'all'].includes(period) ? period : 'today';
+            renderDashboardTab();
+          }
+      
+          function renderDashboardTab() {
+            const period = state.dashboardPeriod || 'today';
+            const refToday = state.simDate || todayLocalISO();
+            const hargaBeras = Number(state.settings.hargaBeras) > 0 ? Number(state.settings.hargaBeras) : 58000;
+            const hargaGas = Number(state.settings.hargaGas) > 0 ? Number(state.settings.hargaGas) : 16000;
+      
+            const priceBanner = document.getElementById('dash-price-banner');
+            if (priceBanner) {
+              priceBanner.textContent = `HARGA JUAL: Beras ${formatRupiahID(hargaBeras)} • Gas ${formatRupiahID(hargaGas)}`;
+            }
+      
+            document.querySelectorAll('.dash-period-btn').forEach((btn) => {
+              const isActive = btn.getAttribute('data-dash-period') === period;
+              btn.className = isActive
+                ? 'dash-period-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer'
+                : 'dash-period-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-ink transition cursor-pointer';
+            });
+      
+            const periodLabels = { today: 'HARI INI', '7d': '7 HARI', month: 'BULAN INI', all: 'SEMUA' };
+            const pLabel = periodLabels[period] || 'HARI INI';
+      
+            const sevenDaysAgo = addDaysISO(refToday, -6);
+            const monthPrefix = String(refToday).slice(0, 7);
+      
+            const periodLogs = state.logs.filter((l) => {
+              const d = String(l.date || '');
+              if (period === 'today') return d === refToday;
+              if (period === '7d') return d >= sevenDaysAgo && d <= refToday;
+              if (period === 'month') return d.slice(0, 7) === monthPrefix;
+              return true;
+            });
+      
+            const pBeras = periodLogs.reduce((s, l) => s + (Number(l.qty_beras) || 0), 0);
+            const pGas = periodLogs.reduce((s, l) => s + (Number(l.qty_gas) || 0), 0);
+            const pOmset = (pBeras * hargaBeras) + (pGas * hargaGas);
+      
+            const allBeras = state.logs.reduce((s, l) => s + (Number(l.qty_beras) || 0), 0);
+            const allGas = state.logs.reduce((s, l) => s + (Number(l.qty_gas) || 0), 0);
+            const allOmset = (allBeras * hargaBeras) + (allGas * hargaGas);
+      
+            const activeKK = state.customers.filter((c) => {
+              const st = getCustomerQuotaStats(c.no_kk);
+              return ((st.beras.used || 0) + (st.gas.used || 0)) > 0;
+            }).length;
+      
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      
+            setTxt('dash-lbl-omset', `ESTIMASI OMSET (${pLabel})`);
+            setTxt('dash-val-omset', formatRupiahID(pOmset));
+            setTxt('dash-sub-omset', `Total semua: ${formatRupiahID(allOmset)}`);
+      
+            setTxt('dash-lbl-beras', `BERAS KELUAR (${pLabel})`);
+            setHtml('dash-val-beras', `${pBeras} <span class="text-sm font-bold text-ink-secondary">pcs</span>`);
+            setTxt('dash-sub-beras', `Total semua: ${allBeras} pcs`);
+      
+            setTxt('dash-lbl-gas', `GAS LPG KELUAR (${pLabel})`);
+            setHtml('dash-val-gas', `${pGas} <span class="text-sm font-bold text-ink-secondary">pcs</span>`);
+            setTxt('dash-sub-gas', `Total semua: ${allGas} pcs`);
+      
+            setHtml('dash-val-tx', `${periodLogs.length} <span class="text-sm font-bold text-ink-secondary">catatan</span>`);
+            setTxt('dash-sub-kk', `Aktif siklus: ${activeKK} / ${state.customers.length} KK`);
+      
+            // Tren Penjualan 7 Hari Terakhir
+            const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+            const days = [];
+            for (let off = 6; off >= 0; off--) {
+              const dISO = addDaysISO(refToday, -off);
+              const dt = new Date(dISO + 'T00:00:00');
+              const dayLbl = isNaN(dt.getTime()) ? dISO.slice(-2) : dayNames[dt.getDay()];
+              let bSum = 0;
+              let gSum = 0;
+              for (const l of state.logs) {
+                if (l.date === dISO) {
+                  bSum += Number(l.qty_beras) || 0;
+                  gSum += Number(l.qty_gas) || 0;
+                }
+              }
+              days.push({ dISO, dayLbl, beras: bSum, gas: gSum });
+            }
+            const maxBarVal = Math.max(1, ...days.map((d) => Math.max(d.beras, d.gas)));
+            const trendEl = document.getElementById('dash-trend-bars');
+            if (trendEl) {
+              trendEl.innerHTML = days.map((d) => {
+                const bH = d.beras > 0 ? Math.max(10, Math.round((d.beras / maxBarVal) * 104)) : 4;
+                const gH = d.gas > 0 ? Math.max(10, Math.round((d.gas / maxBarVal) * 104)) : 4;
+                const bCls = d.beras > 0 ? 'bg-amber-400' : 'bg-slate-200';
+                const gCls = d.gas > 0 ? 'bg-lime-400' : 'bg-slate-200';
+                return `
+                  <div class="flex flex-col items-center gap-1.5 min-w-0" title="${formatShortDateID(d.dISO)}: Beras ${d.beras} pcs, Gas ${d.gas} pcs">
+                    <div class="flex items-end justify-center gap-1 h-28 w-full">
+                      <div class="w-3 sm:w-3.5 rounded-t ${bCls} transition-all duration-300" style="height: ${bH}px"></div>
+                      <div class="w-3 sm:w-3.5 rounded-t ${gCls} transition-all duration-300" style="height: ${gH}px"></div>
+                    </div>
+                    <span class="text-[11px] font-bold text-ink-secondary">${d.dayLbl}</span>
+                  </div>
+                `;
+              }).join('');
+            }
+      
+            // Item Terlaris & Proporsi
+            const totalUnits = pBeras + pGas;
+            const topNameEl = document.getElementById('dash-top-item-name');
+            const topBadgeEl = document.getElementById('dash-top-item-badge');
+            const gasBarEl = document.getElementById('dash-prop-gas-bar');
+            const berasBarEl = document.getElementById('dash-prop-beras-bar');
+      
+            if (totalUnits <= 0) {
+              if (topNameEl) topNameEl.textContent = 'Belum ada penjualan';
+              if (topBadgeEl) topBadgeEl.textContent = '0%';
+              if (gasBarEl) { gasBarEl.style.width = '50%'; gasBarEl.className = 'h-full bg-slate-200 transition-all duration-300'; }
+              if (berasBarEl) { berasBarEl.style.width = '50%'; berasBarEl.className = 'h-full bg-slate-200 transition-all duration-300'; }
+            } else {
+              const gasPct = Math.round((pGas / totalUnits) * 100);
+              const berasPct = 100 - gasPct;
+              if (gasBarEl) { gasBarEl.style.width = `${gasPct}%`; gasBarEl.className = 'h-full bg-lime-400 transition-all duration-300'; }
+              if (berasBarEl) { berasBarEl.style.width = `${berasPct}%`; berasBarEl.className = 'h-full bg-amber-400 transition-all duration-300'; }
+              if (pGas > pBeras) {
+                if (topNameEl) topNameEl.textContent = 'Gas LPG 3kg';
+                if (topBadgeEl) topBadgeEl.textContent = `Terlaris • ${gasPct}%`;
+              } else if (pBeras > pGas) {
+                if (topNameEl) topNameEl.textContent = 'Beras 5kg';
+                if (topBadgeEl) topBadgeEl.textContent = `Terlaris • ${berasPct}%`;
+              } else {
+                if (topNameEl) topNameEl.textContent = 'Seimbang';
+                if (topBadgeEl) topBadgeEl.textContent = '50% : 50%';
+              }
+            }
+            setTxt('dash-prop-gas-qty', `${pGas} pcs`);
+            setTxt('dash-prop-beras-qty', `${pBeras} pcs`);
+      
+            // Saldo Stok Gudang & Estimasi Ketahanan
+            const wh = getWarehouseStockSummary();
+            const last7Beras = days.reduce((s, d) => s + d.beras, 0);
+            const last7Gas = days.reduce((s, d) => s + d.gas, 0);
+            const avgBeras = last7Beras / 7;
+            const avgGas = last7Gas / 7;
+      
+            if (wh.stockRestricted) {
+              setTxt('dash-stock-beras-val', 'Validasi Server');
+              setTxt('dash-stock-beras-est', 'Stok dilindungi server');
+              setTxt('dash-stock-gas-val', 'Validasi Server');
+              setTxt('dash-stock-gas-est', 'Stok dilindungi server');
+            } else {
+              setTxt('dash-stock-beras-val', `${wh.berasStock} pcs`);
+              const bBadge = document.getElementById('dash-stock-beras-badge');
+              if (bBadge) {
+                bBadge.textContent = wh.berasLow ? 'Stok Menipis' : 'Stok Aman';
+                bBadge.className = wh.berasLow
+                  ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200'
+                  : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+              }
+              setTxt('dash-stock-beras-est', avgBeras > 0 ? `Estimasi cukup ±${Math.max(1, Math.floor(wh.berasStock / avgBeras))} hari` : 'Belum ada pemakaian 7 hari');
+      
+              setTxt('dash-stock-gas-val', `${wh.gasStock} pcs`);
+              const gBadge = document.getElementById('dash-stock-gas-badge');
+              if (gBadge) {
+                gBadge.textContent = wh.gasLow ? 'Stok Menipis' : 'Stok Aman';
+                gBadge.className = wh.gasLow
+                  ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200'
+                  : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+              }
+              setTxt('dash-stock-gas-est', avgGas > 0 ? `Estimasi cukup ±${Math.max(1, Math.floor(wh.gasStock / avgGas))} hari` : 'Belum ada pemakaian 7 hari');
+            }
+      
+            // Aktivitas Terakhir
+            const recentEl = document.getElementById('dash-recent-activity');
+            if (recentEl) {
+              const sortedLogs = [...state.logs]
+                .sort((a, b) => `${b.date || ''} ${b.time || '00:00'}`.localeCompare(`${a.date || ''} ${a.time || '00:00'}`))
+                .slice(0, 4);
+      
+              if (sortedLogs.length === 0) {
+                recentEl.innerHTML = '<p class="py-6 text-center text-xs font-medium text-ink-secondary">Belum ada aktivitas penjualan tercatat.</p>';
+              } else {
+                recentEl.innerHTML = sortedLogs.map((l) => {
+                  const qB = Number(l.qty_beras) || 0;
+                  const qG = Number(l.qty_gas) || 0;
+                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 whitespace-nowrap">Gas LPG 3kg • ${qG}</span>` : '';
+                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 whitespace-nowrap">Beras 5kg • ${qB}</span>` : '';
+                  const syncHtml = l.is_dirty
+                    ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 whitespace-nowrap">Lokal</span>'
+                    : '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 whitespace-nowrap">Tersinkron</span>';
+                  return `
+                    <div class="py-2.5 flex items-center justify-between gap-2 min-w-0">
+                      <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <span class="font-mono text-xs font-bold text-ink-secondary shrink-0">${escapeHtml(l.time || '--:--')} •</span>
+                        <span class="text-xs font-extrabold text-ink truncate">${escapeHtml(l.nama || '-')}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        ${gasPill}${berasPill}${syncHtml}
+                      </div>
+                    </div>
+                  `;
+                }).join('');
+              }
+            }
+          }
 
     // =========================================================================
     // 10. WILAYAH BERTINGKAT OTOMATIS
@@ -7335,7 +7799,7 @@ const INDONESIA_REGIONS = {
             </div>
             <div class="p-2 rounded-lg bg-amber-100/70 border border-amber-200 text-amber-900 text-xs font-medium flex items-center gap-2">
               <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0"></i>
-              <span>Pendaftaran KK ini tersimpan di antrean perangkat lokal dan belum diverifikasi oleh server Cloud. Penyaluran kuota dapat dilakukan setelah sinkronisasi berhasil.</span>
+              <span>Pendaftaran KK ini tersimpan di antrean perangkat lokal dan belum diverifikasi oleh server Cloud. Penjualan kuota dapat dilakukan setelah sinkronisasi berhasil.</span>
             </div>
           </div>
         `;
@@ -7635,7 +8099,7 @@ const INDONESIA_REGIONS = {
         return;
       }
       if (!authSession.role || !['cashier', 'admin'].includes(authSession.role)) {
-        showToast(`Akses Ditolak: Peran '${authSession.role || 'tanpa role'}' tidak memiliki wewenang penyaluran kuota. Hubungi administrator.`, 'error');
+        showToast(`Akses Ditolak: Peran '${authSession.role || 'tanpa role'}' tidak memiliki wewenang penjualan kuota. Hubungi administrator.`, 'error');
         return;
       }
 
@@ -7701,7 +8165,7 @@ const INDONESIA_REGIONS = {
         return;
       }
 
-      // Jika jumlah barang masih 0 (Registrasi KK Murni Tanpa Penyaluran Barang)
+      // Jika jumlah barang masih 0 (Registrasi KK Murni Tanpa Penjualan Barang)
       if (qBeras + qGas <= 0) {
         if (isNewCustomer) {
           openConfirmModal(
@@ -9671,7 +10135,7 @@ const INDONESIA_REGIONS = {
 
       const data = getFilteredExportData();
       const count = data.length;
-      const typeLabel = exportState.dataType === 'logs' ? 'Penyaluran Kuota Pelanggan' : 'Mutasi Fisik Gudang';
+      const typeLabel = exportState.dataType === 'logs' ? 'Penjualan Kuota Pelanggan' : 'Mutasi Fisik Gudang';
 
       let periodDesc = 'Semua Riwayat (Tanpa Batas Tanggal)';
       if (exportState.startDate && exportState.endDate) {
@@ -9777,9 +10241,9 @@ const INDONESIA_REGIONS = {
       let totalCols = 10;
 
       if (exportState.dataType === 'logs') {
-        sheetName = 'Penyaluran_Pelanggan';
-        reportTitle = 'LAPORAN PENYALURAN KUOTA PELANGGAN (BERAS &amp; GAS LPG)';
-        filename = `Laporan-Penyaluran-KK-${exportState.startDate || 'awal'}-sd-${exportState.endDate || 'akhir'}.xls`;
+        sheetName = 'Penjualan_Pelanggan';
+        reportTitle = 'LAPORAN PENJUALAN KUOTA PELANGGAN (BERAS &amp; GAS LPG)';
+        filename = `Laporan-Penjualan-KK-${exportState.startDate || 'awal'}-sd-${exportState.endDate || 'akhir'}.xls`;
         totalCols = 11;
 
         const totalBeras = data.reduce((acc, c) => acc + (Number(c.qty_beras) || 0), 0);
@@ -9849,7 +10313,7 @@ const INDONESIA_REGIONS = {
 
         totalRowHtml = `
           <tr>
-            <td colspan="6" class="cell-total text-right" style="padding-right: 12px;">TOTAL KESELURUHAN PENYALURAN:</td>
+            <td colspan="6" class="cell-total text-right" style="padding-right: 12px;">TOTAL KESELURUHAN PENJUALAN:</td>
             <td class="cell-total text-right mono">${totalBeras}</td>
             <td class="cell-total text-right mono">${totalGas}</td>
             <td class="cell-total text-right mono" style="background-color: #dcfce7; color: #166534;">${totalAll}</td>
@@ -10248,7 +10712,7 @@ const INDONESIA_REGIONS = {
       let tfootHtml = '';
 
       if (exportState.dataType === 'logs') {
-        reportTitle = 'LAPORAN PENYALURAN KUOTA PELANGGAN (BERAS &amp; GAS LPG)';
+        reportTitle = 'LAPORAN PENJUALAN KUOTA PELANGGAN (BERAS &amp; GAS LPG)';
         const totalBeras = data.reduce((acc, c) => acc + (Number(c.qty_beras) || 0), 0);
         const totalGas = data.reduce((acc, c) => acc + (Number(c.qty_gas) || 0), 0);
         const totalAll = totalBeras + totalGas;
@@ -12715,6 +13179,8 @@ const INDONESIA_REGIONS = {
         refreshServerSupervisorPinStatus();
       }
       document.getElementById('set-low-stock').value = state.settings.lowStockThreshold || 20;
+      const hbEl = document.getElementById('set-harga-beras'); if (hbEl) hbEl.value = state.settings.hargaBeras || 58000;
+      const hgEl = document.getElementById('set-harga-gas'); if (hgEl) hgEl.value = state.settings.hargaGas || 16000;
 
       const { url: runtimeUrl, key: runtimeKey } = getSupabaseConfig();
       const urlEl = document.getElementById('set-supabase-url');
@@ -12781,6 +13247,8 @@ const INDONESIA_REGIONS = {
       const cycleDays = parseInt(document.getElementById('set-cycle-days').value, 10);
       const newPinInput = document.getElementById('set-admin-pin').value.trim();
       const lowStockThreshold = parseInt(document.getElementById('set-low-stock').value, 10);
+      const hargaBeras = Math.max(0, parseInt(document.getElementById('set-harga-beras')?.value, 10) || 58000);
+      const hargaGas = Math.max(0, parseInt(document.getElementById('set-harga-gas')?.value, 10) || 16000);
       const defaultProv = document.getElementById('set-default-prov').value;
       const defaultKab = document.getElementById('set-default-kab').value;
       const { url: supabaseUrl, key: supabaseKey } = getSupabaseConfig();
@@ -12846,6 +13314,8 @@ const INDONESIA_REGIONS = {
         adminPin: '',
         serverPinConfigured: true,
         lowStockThreshold,
+        hargaBeras,
+        hargaGas,
         supabaseUrl,
         supabaseKey,
       };
@@ -16401,6 +16871,7 @@ const INDONESIA_REGIONS = {
       }
       updateHeaderAndBadges();
       updateResponsiveLayoutContainers();
+      renderDashboardTab();
       renderRecordTab();
       renderCustomersTab();
       renderHistoryTab();
@@ -16430,6 +16901,8 @@ const INDONESIA_REGIONS = {
       shiftSimDate,
       resetSimDateToday,
       switchTab,
+      setDashboardPeriod,
+      renderDashboardTab,
       handleSmartLookupInput,
       toggleKKInputMask,
       clearActiveKK,
