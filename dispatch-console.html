@@ -5676,7 +5676,7 @@ const INDONESIA_REGIONS = {
         const syncRevRow = metaMap.get('sync_rev');
 
         let hadStaleSettingsConfig = false;
-        if (settingsRow && settingsRow.value && isPlainObj(settingsRow.value)) {
+        if (settingsRow && settingsRow.value && typeof settingsRow.value === 'object' && !Array.isArray(settingsRow.value)) {
           state.settings = mergeSettingsWithRuntimeConfig(settingsRow.value);
           const syncKeys = ['supabaseUrl', 'supabaseKey', 'lowStockThreshold', 'hargaBeras', 'hargaGas', 'defaultProv', 'defaultKab', 'cycleDays', 'maxBerasPerCycle', 'maxGasPerCycle', 'appTitle'];
           hadStaleSettingsConfig = syncKeys.some((k) => JSON.stringify(settingsRow.value[k]) !== JSON.stringify(state.settings[k]));
