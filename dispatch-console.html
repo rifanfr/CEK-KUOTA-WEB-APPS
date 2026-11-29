@@ -1135,7 +1135,7 @@
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-sm font-extrabold text-ink whitespace-nowrap">Beras 5kg</span>
-                      <span id="badge-status-beras" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 border border-slate-300">Siap</span>
+                      <span id="badge-status-beras" class="hidden"></span>
                     </div>
                     <div class="flex items-center gap-1.5 min-w-0 mt-0.5">
                       <span class="text-xs font-semibold text-ink-secondary whitespace-nowrap">Stok Gudang:</span>
@@ -1170,9 +1170,7 @@
               </div>
 
               <div class="space-y-1.5">
-                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                  <div id="progress-beras" class="h-full rounded-full bg-slate-400 transition-all duration-300" style="width: 0%"></div>
-                </div>
+                <div id="pips-beras" class="flex items-center gap-1.5 pt-0.5" aria-hidden="true"></div>
                 <p id="hint-beras-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - • Siklus 30 Hari</p>
               </div>
             </div>
@@ -1194,7 +1192,7 @@
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-sm font-extrabold text-ink whitespace-nowrap">Gas LPG 3kg</span>
-                      <span id="badge-status-gas" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 border border-slate-300">Siap</span>
+                      <span id="badge-status-gas" class="hidden"></span>
                     </div>
                     <div class="flex items-center gap-1.5 min-w-0 mt-0.5">
                       <span class="text-xs font-semibold text-ink-secondary whitespace-nowrap">Stok Gudang:</span>
@@ -1229,9 +1227,7 @@
               </div>
 
               <div class="space-y-1.5">
-                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                  <div id="progress-gas" class="h-full rounded-full bg-slate-400 transition-all duration-300" style="width: 0%"></div>
-                </div>
+                <div id="pips-gas" class="flex items-center gap-1.5 pt-0.5" aria-hidden="true"></div>
                 <p id="hint-gas-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - • Siklus 30 Hari</p>
               </div>
             </div>
