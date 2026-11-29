@@ -4951,7 +4951,7 @@ const INDONESIA_REGIONS = {
       isAdminUnlocked: false,
       warehouseFormType: 'GR', // 'GR' | 'GI-MANUAL'
       simDate: BASE_TODAY_DATE,
-      currentTab: 'dashboard',
+      currentTab: (() => { try { const t = sessionStorage.getItem('catatkuota_active_tab'); return ['dashboard', 'record', 'customers', 'history', 'warehouse', 'settings'].includes(t) ? t : 'dashboard'; } catch (e) { return 'dashboard'; } })(),
       dashboardPeriod: 'today',
       viewMode: 'desktop',
       revealedRows: {},
@@ -6964,11 +6964,13 @@ const INDONESIA_REGIONS = {
     // 9. NAVIGASI TAB
     // =========================================================================
     function switchTab(tabName) {
+      const allowedTabs = ['dashboard', 'record', 'customers', 'history', 'warehouse', 'settings'];
+      if (!allowedTabs.includes(tabName)) tabName = 'dashboard';
       if (typeof closeAllRowActionMenus === 'function') closeAllRowActionMenus();
       if (tabName === 'settings' && typeof canAccessSettingsTab === 'function' && !canAccessSettingsTab()) {
         const fallbackTab = (typeof getEffectiveOperationalRole === 'function' && getEffectiveOperationalRole() === 'warehouse_admin')
           ? 'warehouse'
-          : 'record';
+          : 'dashboard';
         if (typeof showToast === 'function') {
           showToast('Akses Ditolak: Menu Pengaturan hanya dapat diakses oleh role Admin.', 'error');
         }
@@ -6977,8 +6979,9 @@ const INDONESIA_REGIONS = {
         }
         return switchTab(fallbackTab);
       }
-
+    
       state.currentTab = tabName;
+      try { sessionStorage.setItem('catatkuota_active_tab', tabName); } catch (e) {}
 
       document.querySelectorAll('.tab-view').forEach((el) => el.classList.add('hidden'));
       const activeView = document.getElementById(`tab-view-${tabName}`);
@@ -16848,6 +16851,13 @@ const INDONESIA_REGIONS = {
       if (state.currentTab === 'warehouse') {
         renderWarehouseTab();
       }
+      if (state.currentTab === 'settings' && typeof populateSettingsForm === 'function') {
+        const activeEl = document.activeElement;
+        const isEditingSettings = activeEl && activeEl.closest && activeEl.closest('#settings-form');
+        if (!isEditingSettings) {
+          populateSettingsForm();
+        }
+      }
       if (typeof acctMgmtSyncVisibility === 'function') {
         acctMgmtSyncVisibility({ loadIfVisible: false });
       }
@@ -17243,8 +17253,9 @@ const INDONESIA_REGIONS = {
         console.warn('Peringatan checkAuthGate:', errGate);
       }
 
-      // 5. Render seluruh antarmuka aplikasi
+      // 5. Render seluruh antarmuka aplikasi & pulihkan tab terakhir
       try {
+        switchTab(state.currentTab || 'dashboard');
         refreshAllUI();
         safeCreateIcons();
       } catch (errUI) {
