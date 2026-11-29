@@ -10936,7 +10936,7 @@ const INDONESIA_REGIONS = {
 
       if (btnCsv) {
         if (exportState.format === 'csv') {
-          btnCsv.className = `${baseClass} bg-slate-900 border-slate-900 text-white shadow-2xs ring-2 ring-slate-900/30`;
+          btnCsv.className = `${baseClass} bg-slate-900 border-slate-900 text-white shadow-2xs ring-2 ring-slate-900/30 dark:ring-slate-400/30`;
           const i = btnCsv.querySelector('i');
           if (i) i.className = 'w-5 h-5 text-emerald-400';
           const spanSub = btnCsv.querySelector('span:last-child');
@@ -10960,19 +10960,19 @@ const INDONESIA_REGIONS = {
 
       if (actionBtn) {
         if (exportState.format === 'excel') {
-          actionBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer';
+          actionBtn.className = 'w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer';
           actionBtn.innerHTML = `
             <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-200"></i>
             <span>Download Excel (.xls) Berwarna</span>
           `;
         } else if (exportState.format === 'csv') {
-          actionBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer';
+          actionBtn.className = 'w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:border-slate-500 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer';
           actionBtn.innerHTML = `
             <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
             <span>Download File CSV (.csv)</span>
           `;
         } else {
-          actionBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer';
+          actionBtn.className = 'w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer';
           actionBtn.innerHTML = `
             <i data-lucide="printer" class="w-4 h-4 text-indigo-200"></i>
             <span>Cetak / Simpan Dokumen PDF (A4)</span>
