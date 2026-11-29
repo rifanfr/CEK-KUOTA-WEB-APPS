@@ -13395,17 +13395,7 @@ const INDONESIA_REGIONS = {
       try {
         if (window.Html5Qrcode) {
           state.html5QrScanner = new Html5Qrcode('qr-reader');
-          state.html5QrScanner
-            .start(
-              { facingMode: 'environment' },
-              { fps: 10, qrbox: { width: 200, height: 200 } },
-              (decodedText) => onScanSuccess(decodedText),
-              () => {}
-            )
-            .catch((err) => {
-              const errMsg = (err && err.message) ? err.message : 'Izin kamera ditolak atau perangkat kamera tidak ditemukan.';
-              showCameraFallback('Kamera Tidak Dapat Diakses', `${errMsg} Gunakan input manual untuk melanjutkan.`);
-            });
+          const qrConfig = { fps: 10, qrbox: { width: 200, height: 200 } }; const onDecode = (decodedText) => onScanSuccess(decodedText); const onNoMatch = () => {}; const formatCamError = (err) => {   const raw = ((err && (err.name || err.message)) || '').toString();   if (/NotAllowedError|PermissionDeniedError|Permission dismissed|denied/i.test(raw)) {     return 'Izin kamera ditolak browser/sistem. Klik ikon gembok/kamera di bilah alamat lalu pilih Izinkan (Allow), atau gunakan input manual.';   }   return (err && err.message) ? ${err.message} Gunakan input manual untuk melanjutkan. : 'Izin kamera ditolak atau perangkat kamera tidak ditemukan. Gunakan input manual untuk melanjutkan.'; }; const tryStartCamera = (source) => state.html5QrScanner.start(source, qrConfig, onDecode, onNoMatch); tryStartCamera({ facingMode: 'environment' })   .catch(() => tryStartCamera({ facingMode: 'user' }))   .catch(() => {     if (typeof Html5Qrcode.getCameras === 'function') {       return Html5Qrcode.getCameras().then((cams) => {         if (!cams || cams.length === 0) throw new Error('Perangkat kamera tidak ditemukan.');         return tryStartCamera(cams[0].id);       });     }     throw new Error('Izin kamera ditolak atau perangkat kamera tidak ditemukan.');   })   .catch((err) => {     showCameraFallback('Kamera Tidak Dapat Diakses', formatCamError(err));   });
         } else {
           showCameraFallback('Pustaka Scanner Belum Siap', 'Library pemindai QR belum termuat. Gunakan input manual No. KK atau Nama.');
         }
