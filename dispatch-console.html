@@ -2391,66 +2391,32 @@
     <!-- =================================================================== -->
     <nav id="mobile-bottom-nav" class="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-t border-slate-200 px-1.5 py-1.5 shadow-[0_-4px_12px_rgba(15,23,42,0.08)]" aria-label="Navigasi Bawah Mobile">
       <div class="grid grid-cols-6 gap-0.5">
-      <button
-        type="button"
-        id="mob-btn-dashboard"
-        onclick="switchTab('dashboard')"
-        class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-brand-dark bg-brand-light/70 border-t-2 border-brand font-bold transition"
-      >
-        <i data-lucide="layout-grid" class="w-4 h-4"></i>
-        <span class="text-[10px] mt-0.5">Dashboard</span>
-      </button>
-      <button
-        type="button"
-        id="mob-btn-record"
-        onclick="switchTab('record')"
-        class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
-      >
-        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-        <span class="text-[10px] mt-0.5">Catat</span>
-      </button>
-
-        <button
-          type="button"
-          id="mob-btn-customers"
-          onclick="switchTab('customers')"
-          class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative"
-        >
-          <i data-lucide="users" class="w-4 h-4"></i>
-          <span class="text-[11px] mt-0.5">Data KK</span>
-          <span id="mob-customer-badge" class="absolute top-1 right-1.5 px-1.5 rounded-full text-[11px] font-bold bg-brand-light text-brand-dark">0</span>
+        <button type="button" id="mob-btn-dashboard" onclick="switchTab('dashboard')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-brand-dark bg-brand-light/70 border-t-2 border-brand font-bold transition">
+          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Dashboard</span>
         </button>
-
-        <button
-          type="button"
-          id="mob-btn-history"
-          onclick="switchTab('history')"
-          class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative"
-        >
-          <i data-lucide="history" class="w-4 h-4"></i>
-          <span class="text-[11px] mt-0.5">Riwayat</span>
-          <span id="mob-log-badge" class="absolute top-1 right-1.5 px-1.5 rounded-full text-[11px] font-bold bg-brand-light text-brand-dark">0</span>
+        <button type="button" id="mob-btn-record" onclick="switchTab('record')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+          <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Catat</span>
         </button>
-
-        <button
-          type="button"
-          id="mob-btn-warehouse"
-          onclick="switchTab('warehouse')"
-          class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative"
-        >
-          <i data-lucide="warehouse" class="w-4 h-4"></i>
-          <span class="text-[11px] mt-0.5">Gudang</span>
-          <span id="mob-warehouse-alert-dot" class="hidden absolute top-1.5 right-3 w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-white animate-pulse"></span>
+        <button type="button" id="mob-btn-customers" onclick="switchTab('customers')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative">
+          <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Data KK</span>
+          <span id="mob-customer-badge" class="absolute top-1 right-1 px-1 rounded-full text-[10px] font-bold bg-brand-light text-brand-dark">0</span>
         </button>
-
-        <button
-          type="button"
-          id="mob-btn-settings"
-          onclick="switchTab('settings')"
-          class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
-        >
-          <i data-lucide="settings" class="w-4 h-4"></i>
-          <span class="text-[11px] mt-0.5">Atur</span>
+        <button type="button" id="mob-btn-history" onclick="switchTab('history')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative">
+          <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Riwayat</span>
+          <span id="mob-log-badge" class="absolute top-1 right-1 px-1 rounded-full text-[10px] font-bold bg-brand-light text-brand-dark">0</span>
+        </button>
+        <button type="button" id="mob-btn-warehouse" onclick="switchTab('warehouse')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative">
+          <i data-lucide="warehouse" class="w-4 h-4 shrink-0"></i>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Gudang</span>
+          <span id="mob-warehouse-alert-dot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white animate-pulse"></span>
+        </button>
+        <button type="button" id="mob-btn-settings" onclick="switchTab('settings')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Atur</span>
         </button>
       </div>
     </nav>
@@ -4964,7 +4930,7 @@ const INDONESIA_REGIONS = {
     };
 
     function mergeSettingsWithRuntimeConfig(rawSettings) {
-      const safe = (rawSettings && typeof rawSettings === 'object') ? { ...rawSettings } : {};
+      const safe = (rawSettings && typeof rawSettings === 'object' && !Array.isArray(rawSettings)) ? { ...rawSettings } : {};
       delete safe.supabaseUrl;
       delete safe.supabaseKey;
       const merged = { ...DEFAULT_SETTINGS, ...safe };
@@ -5710,11 +5676,10 @@ const INDONESIA_REGIONS = {
         const syncRevRow = metaMap.get('sync_rev');
 
         let hadStaleSettingsConfig = false;
-        if (settingsRow && settingsRow.value) {
+        if (settingsRow && settingsRow.value && isPlainObj(settingsRow.value)) {
           state.settings = mergeSettingsWithRuntimeConfig(settingsRow.value);
-          hadStaleSettingsConfig =
-            settingsRow.value.supabaseUrl !== state.settings.supabaseUrl ||
-            settingsRow.value.supabaseKey !== state.settings.supabaseKey;
+          const syncKeys = ['supabaseUrl', 'supabaseKey', 'lowStockThreshold', 'hargaBeras', 'hargaGas', 'defaultProv', 'defaultKab', 'cycleDays', 'maxBerasPerCycle', 'maxGasPerCycle', 'appTitle'];
+          hadStaleSettingsConfig = syncKeys.some((k) => JSON.stringify(settingsRow.value[k]) !== JSON.stringify(state.settings[k]));
         }
         if (isSensitiveDataLoadAllowed()) {
           state.customers = custRows || [];
@@ -7082,8 +7047,9 @@ const INDONESIA_REGIONS = {
           function renderDashboardTab() {
             const period = state.dashboardPeriod || 'today';
             const refToday = state.simDate || todayLocalISO();
-            const hargaBeras = Number(state.settings.hargaBeras) > 0 ? Number(state.settings.hargaBeras) : 58000;
-            const hargaGas = Number(state.settings.hargaGas) > 0 ? Number(state.settings.hargaGas) : 16000;
+            const numOr = (v, fb) => { const n = Number(v); return (v === '' || v === null || v === undefined || Number.isNaN(n)) ? fb : n; };
+            const hargaBeras = numOr(state.settings.hargaBeras, 58000);
+            const hargaGas = numOr(state.settings.hargaGas, 16000);
       
             const priceBanner = document.getElementById('dash-price-banner');
             if (priceBanner) {
@@ -7104,7 +7070,7 @@ const INDONESIA_REGIONS = {
             const monthPrefix = String(refToday).slice(0, 7);
       
             const periodLogs = state.logs.filter((l) => {
-              const d = String(l.date || '');
+              const d = String(l.date || '').slice(0, 10);
               if (period === 'today') return d === refToday;
               if (period === '7d') return d >= sevenDaysAgo && d <= refToday;
               if (period === 'month') return d.slice(0, 7) === monthPrefix;
@@ -7120,8 +7086,9 @@ const INDONESIA_REGIONS = {
             const allOmset = (allBeras * hargaBeras) + (allGas * hargaGas);
       
             const activeKK = state.customers.filter((c) => {
-              const st = getCustomerQuotaStats(c.no_kk);
-              return ((st.beras.used || 0) + (st.gas.used || 0)) > 0;
+              if (!c || !c.no_kk) return false;
+              const st = getCustomerQuotaStats(c.no_kk) || {};
+              return (((st.beras && st.beras.used) || 0) + ((st.gas && st.gas.used) || 0)) > 0;
             }).length;
       
             const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -7140,7 +7107,7 @@ const INDONESIA_REGIONS = {
             setTxt('dash-sub-gas', `Total semua: ${allGas} pcs`);
       
             setHtml('dash-val-tx', `${periodLogs.length} <span class="text-sm font-bold text-ink-secondary">catatan</span>`);
-            setTxt('dash-sub-kk', `Aktif siklus: ${activeKK} / ${state.customers.length} KK`);
+            setTxt('dash-sub-kk', state.customers.length > 0 ? `Aktif siklus: ${activeKK} / ${state.customers.length} KK` : 'Belum ada data KK');
       
             // Tren Penjualan 7 Hari Terakhir
             const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -7152,7 +7119,7 @@ const INDONESIA_REGIONS = {
               let bSum = 0;
               let gSum = 0;
               for (const l of state.logs) {
-                if (l.date === dISO) {
+                if (String(l.date || '').slice(0, 10) === dISO) {
                   bSum += Number(l.qty_beras) || 0;
                   gSum += Number(l.qty_gas) || 0;
                 }
@@ -13178,9 +13145,9 @@ const INDONESIA_REGIONS = {
       if (typeof refreshServerSupervisorPinStatus === 'function') {
         refreshServerSupervisorPinStatus();
       }
-      document.getElementById('set-low-stock').value = state.settings.lowStockThreshold || 20;
-      const hbEl = document.getElementById('set-harga-beras'); if (hbEl) hbEl.value = state.settings.hargaBeras || 58000;
-      const hgEl = document.getElementById('set-harga-gas'); if (hgEl) hgEl.value = state.settings.hargaGas || 16000;
+      const lsEl = document.getElementById('set-low-stock'); if (lsEl) lsEl.value = state.settings.lowStockThreshold ?? 20;
+      const hbEl = document.getElementById('set-harga-beras'); if (hbEl) hbEl.value = state.settings.hargaBeras ?? 58000;
+      const hgEl = document.getElementById('set-harga-gas'); if (hgEl) hgEl.value = state.settings.hargaGas ?? 16000;
 
       const { url: runtimeUrl, key: runtimeKey } = getSupabaseConfig();
       const urlEl = document.getElementById('set-supabase-url');
@@ -13246,15 +13213,18 @@ const INDONESIA_REGIONS = {
       const maxGas = parseInt(document.getElementById('set-max-gas').value, 10);
       const cycleDays = parseInt(document.getElementById('set-cycle-days').value, 10);
       const newPinInput = document.getElementById('set-admin-pin').value.trim();
-      const lowStockThreshold = parseInt(document.getElementById('set-low-stock').value, 10);
-      const hargaBeras = Math.max(0, parseInt(document.getElementById('set-harga-beras')?.value, 10) || 58000);
-      const hargaGas = Math.max(0, parseInt(document.getElementById('set-harga-gas')?.value, 10) || 16000);
+      const lowStockThreshold = parseInt(document.getElementById('set-low-stock')?.value, 10);
+      const rawBeras = parseInt(document.getElementById('set-harga-beras')?.value, 10);
+      const rawGas = parseInt(document.getElementById('set-harga-gas')?.value, 10);
+      const hargaBeras = Number.isFinite(rawBeras) && rawBeras >= 0 ? rawBeras : NaN;
+      const hargaGas = Number.isFinite(rawGas) && rawGas >= 0 ? rawGas : NaN;
       const defaultProv = document.getElementById('set-default-prov').value;
       const defaultKab = document.getElementById('set-default-kab').value;
       const { url: supabaseUrl, key: supabaseKey } = getSupabaseConfig();
-
-      if (!appTitle || maxBeras < 1 || maxGas < 1 || cycleDays < 1 || lowStockThreshold < 1) {
-        showToast('Periksa kembali isian pengaturan (kuota, siklus, dan batas stok minimal 1).', 'error');
+      
+      const isPosInt = (v) => Number.isFinite(v) && v >= 1;
+      if (!appTitle || !isPosInt(maxBeras) || !isPosInt(maxGas) || !isPosInt(cycleDays) || !isPosInt(lowStockThreshold) || !Number.isFinite(hargaBeras) || !Number.isFinite(hargaGas)) {
+        showToast('Periksa kembali isian pengaturan (kuota, siklus, batas stok minimal 1, dan harga tidak boleh kosong).', 'error');
         return;
       }
 
@@ -14219,7 +14189,7 @@ const INDONESIA_REGIONS = {
         if (normRole === 'warehouse_admin' && state.currentTab !== 'warehouse' && typeof switchTab === 'function') {
           switchTab('warehouse');
         } else if (!canAccessSettingsTab() && state.currentTab === 'settings' && typeof switchTab === 'function') {
-          switchTab('record');
+          switchTab('dashboard');
         }
       }
     }
