@@ -7475,147 +7475,46 @@ const INDONESIA_REGIONS = {
       const cardGas = document.getElementById('card-item-gas');
       const badgeBeras = document.getElementById('badge-status-beras');
       const badgeGas = document.getElementById('badge-status-gas');
-      const progBeras = document.getElementById('progress-beras');
-      const progGas = document.getElementById('progress-gas');
-
+      const pipsBeras = document.getElementById('pips-beras');
+      const pipsGas = document.getElementById('pips-gas');
+      const idleDot = '<span class="w-2 h-2 rounded-full bg-slate-200 shrink-0 inline-block"></span>';
       const cardBaseCls = 'rounded-2xl border p-3.5 sm:p-4 flex flex-col gap-3 overflow-hidden transition';
 
       if (isLocked) {
-        if (hintBeras) {
-          hintBeras.textContent = berasStock;
-          hintBeras.className = 'text-xs font-extrabold text-slate-700 truncate';
-        }
-        if (hintGas) {
-          hintGas.textContent = gasStock;
-          hintGas.className = 'text-xs font-extrabold text-slate-700 truncate';
-        }
-        if (badgeBeras) {
-          badgeBeras.textContent = 'Siap';
-          badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 border border-slate-300';
-        }
-        if (badgeGas) {
-          badgeGas.textContent = 'Siap';
-          badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 border border-slate-300';
-        }
-        if (progBeras) {
-          progBeras.style.width = '0%';
-          progBeras.className = 'h-full rounded-full bg-slate-400 transition-all duration-300';
-        }
-        if (progGas) {
-          progGas.style.width = '0%';
-          progGas.className = 'h-full rounded-full bg-slate-400 transition-all duration-300';
-        }
-        if (cycleBeras) {
-          cycleBeras.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`;
-          cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate';
-        }
-        if (cycleGas) {
-          cycleGas.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`;
-          cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate';
-        }
+        if (hintBeras) { hintBeras.textContent = berasStock; hintBeras.className = 'text-xs font-extrabold text-slate-700 truncate'; }
+        if (hintGas) { hintGas.textContent = gasStock; hintGas.className = 'text-xs font-extrabold text-slate-700 truncate'; }
+        if (badgeBeras) badgeBeras.className = 'hidden';
+        if (badgeGas) badgeGas.className = 'hidden';
+        if (pipsBeras) pipsBeras.innerHTML = idleDot.repeat(maxBerasCap);
+        if (pipsGas) pipsGas.innerHTML = idleDot.repeat(maxGasCap);
+        if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
         if (cardBeras) cardBeras.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
         if (cardGas) cardGas.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
       } else {
-        if (hintBeras) {
-          hintBeras.textContent = berasStock;
-          hintBeras.className = berasRemaining <= 0 ? 'text-xs font-extrabold text-rose-700 truncate' : 'text-xs font-extrabold text-ink truncate';
-        }
-        if (hintGas) {
-          hintGas.textContent = gasStock;
-          hintGas.className = gasRemaining <= 0 ? 'text-xs font-extrabold text-rose-700 truncate' : 'text-xs font-extrabold text-ink truncate';
-        }
-
-        const berasPct = Math.max(0, Math.min(100, Math.round((berasRemaining / maxBerasCap) * 100)));
-        const gasPct = Math.max(0, Math.min(100, Math.round((gasRemaining / maxGasCap) * 100)));
-        const berasPartial = berasRemaining > 0 && berasRemaining < maxBerasCap;
-        const gasPartial = gasRemaining > 0 && gasRemaining < maxGasCap;
+        if (hintBeras) { hintBeras.textContent = berasStock; hintBeras.className = berasRemaining <= 0 ? 'text-xs font-extrabold text-rose-700 truncate' : 'text-xs font-extrabold text-ink truncate'; }
+        if (hintGas) { hintGas.textContent = gasStock; hintGas.className = gasRemaining <= 0 ? 'text-xs font-extrabold text-rose-700 truncate' : 'text-xs font-extrabold text-ink truncate'; }
+        if (pipsBeras) pipsBeras.innerHTML = renderQuotaPips(berasRemaining, maxBerasCap, 'beras');
+        if (pipsGas) pipsGas.innerHTML = renderQuotaPips(gasRemaining, maxGasCap, 'gas');
 
         if (berasRemaining <= 0) {
-          if (badgeBeras) {
-            badgeBeras.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>';
-            badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border';
-          }
-          if (progBeras) {
-            progBeras.style.width = '100%';
-            progBeras.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
-          }
-          if (cycleBeras) {
-            cycleBeras.textContent = `0 / ${maxBerasCap} • Masa Tunggu (${berasCycleText})`;
-            cycleBeras.className = 'text-xs font-bold text-rose-700 truncate';
-          }
+          if (badgeBeras) { badgeBeras.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
+          if (cycleBeras) { cycleBeras.textContent = `0 / ${maxBerasCap} • Masa Tunggu (${berasCycleText})`; cycleBeras.className = 'text-xs font-bold text-rose-700 truncate'; }
           if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
-        } else if (berasPartial) {
-          if (badgeBeras) {
-            badgeBeras.innerHTML = '<i data-lucide="clock" class="w-3.5 h-3.5"></i><span>TERSEDIA (SEBAGIAN)</span>';
-            badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-warn-bg text-status-warn-text border border-status-warn-border';
-          }
-          if (progBeras) {
-            progBeras.style.width = `${berasPct}%`;
-            progBeras.className = 'h-full rounded-full bg-amber-500 transition-all duration-300';
-          }
-          if (cycleBeras) {
-            cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`;
-            cycleBeras.className = 'text-xs font-bold text-amber-900 truncate';
-          }
-          if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-warn-border bg-amber-50/40`;
         } else {
-          if (badgeBeras) {
-            badgeBeras.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>TERSEDIA</span>';
-            badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-ok-bg text-status-ok-text border border-status-ok-border';
-          }
-          if (progBeras) {
-            progBeras.style.width = `${berasPct}%`;
-            progBeras.className = 'h-full rounded-full bg-brand transition-all duration-300';
-          }
-          if (cycleBeras) {
-            cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`;
-            cycleBeras.className = 'text-xs font-bold text-emerald-900 truncate';
-          }
-          if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-ok-border bg-emerald-50/30`;
+          if (badgeBeras) badgeBeras.className = 'hidden';
+          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 truncate'; }
+          if (cardBeras) cardBeras.className = `${cardBaseCls} border-amber-200/80 bg-amber-50/30`;
         }
 
         if (gasRemaining <= 0) {
-          if (badgeGas) {
-            badgeGas.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>';
-            badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border';
-          }
-          if (progGas) {
-            progGas.style.width = '100%';
-            progGas.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
-          }
-          if (cycleGas) {
-            cycleGas.textContent = `0 / ${maxGasCap} • Masa Tunggu (${gasCycleText})`;
-            cycleGas.className = 'text-xs font-bold text-rose-700 truncate';
-          }
+          if (badgeGas) { badgeGas.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
+          if (cycleGas) { cycleGas.textContent = `0 / ${maxGasCap} • Masa Tunggu (${gasCycleText})`; cycleGas.className = 'text-xs font-bold text-rose-700 truncate'; }
           if (cardGas) cardGas.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
-        } else if (gasPartial) {
-          if (badgeGas) {
-            badgeGas.innerHTML = '<i data-lucide="clock" class="w-3.5 h-3.5"></i><span>TERSEDIA (SEBAGIAN)</span>';
-            badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-warn-bg text-status-warn-text border border-status-warn-border';
-          }
-          if (progGas) {
-            progGas.style.width = `${gasPct}%`;
-            progGas.className = 'h-full rounded-full bg-amber-500 transition-all duration-300';
-          }
-          if (cycleGas) {
-            cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`;
-            cycleGas.className = 'text-xs font-bold text-amber-900 truncate';
-          }
-          if (cardGas) cardGas.className = `${cardBaseCls} border-status-warn-border bg-amber-50/40`;
         } else {
-          if (badgeGas) {
-            badgeGas.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>TERSEDIA</span>';
-            badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-ok-bg text-status-ok-text border border-status-ok-border';
-          }
-          if (progGas) {
-            progGas.style.width = `${gasPct}%`;
-            progGas.className = 'h-full rounded-full bg-brand transition-all duration-300';
-          }
-          if (cycleGas) {
-            cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`;
-            cycleGas.className = 'text-xs font-bold text-emerald-900 truncate';
-          }
-          if (cardGas) cardGas.className = `${cardBaseCls} border-status-ok-border bg-emerald-50/30`;
+          if (badgeGas) badgeGas.className = 'hidden';
+          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 truncate'; }
+          if (cardGas) cardGas.className = `${cardBaseCls} border-emerald-200/80 bg-emerald-50/30`;
         }
       }
 
