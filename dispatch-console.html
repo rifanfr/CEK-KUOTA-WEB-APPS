@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catat Kuota KK — Pencatatan No. KK, Siklus 30 Hari &amp; Stok Gudang</title>
+  <script>
+    (function () {
+      try {
+        var t = sessionStorage.getItem('catatkuota_active_tab');
+        if (t && t !== 'dashboard' && ['record', 'customers', 'history', 'warehouse', 'settings'].indexOf(t) !== -1) {
+          document.documentElement.setAttribute('data-boot-tab', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style id="boot-tab-anti-flicker">
+    html[data-boot-tab] #tab-view-dashboard { display: none !important; }
+    html[data-boot-tab="record"] #tab-view-record,
+    html[data-boot-tab="customers"] #tab-view-customers,
+    html[data-boot-tab="history"] #tab-view-history,
+    html[data-boot-tab="warehouse"] #tab-view-warehouse,
+    html[data-boot-tab="settings"] #tab-view-settings { display: block !important; }
+  </style>
 
   <!-- Font Inter (dengan fallback sistem saat offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2414,12 +2432,44 @@
           <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Gudang</span>
           <span id="mob-warehouse-alert-dot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white animate-pulse"></span>
         </button>
-        <button type="button" id="mob-btn-settings" onclick="switchTab('settings')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
-          <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
-          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Atur</span>
-        </button>
-      </div>
-    </nav>
+          <button type="button" id="mob-btn-settings" onclick="switchTab('settings')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Atur</span>
+          </button>
+        </div>
+        </nav>
+        <script>
+          (function () {
+            var t = document.documentElement.getAttribute('data-boot-tab');
+            if (!t) return;
+            document.querySelectorAll('.tab-view').forEach(function (el) { el.classList.add('hidden'); });
+            var targetView = document.getElementById('tab-view-' + t);
+            if (targetView) targetView.classList.remove('hidden');
+            var navDash = document.getElementById('nav-btn-dashboard');
+            var navSample = document.getElementById('nav-btn-record');
+            var navTarget = document.getElementById('nav-btn-' + t);
+            if (navDash && navSample && navTarget && navTarget !== navDash) {
+              var activeNavCls = navDash.className;
+              var inactiveNavCls = navSample.className;
+              var wasHidden = navTarget.classList.contains('hidden');
+              navDash.className = inactiveNavCls;
+              navTarget.className = activeNavCls;
+              if (wasHidden) navTarget.classList.add('hidden');
+            }
+            var mobDash = document.getElementById('mob-btn-dashboard');
+            var mobSample = document.getElementById('mob-btn-record');
+            var mobTarget = document.getElementById('mob-btn-' + t);
+            if (mobDash && mobSample && mobTarget && mobTarget !== mobDash) {
+              var activeMobCls = mobDash.className;
+              var inactiveMobCls = mobSample.className;
+              var mobWasHidden = mobTarget.classList.contains('hidden');
+              mobDash.className = inactiveMobCls;
+              mobTarget.className = activeMobCls;
+              if (mobWasHidden) mobTarget.classList.add('hidden');
+            }
+            document.documentElement.removeAttribute('data-boot-tab');
+          })();
+        </script>
   </div>
 
   <!-- ===================================================================== -->
@@ -6981,6 +7031,7 @@ const INDONESIA_REGIONS = {
       }
     
       state.currentTab = tabName;
+      document.documentElement.removeAttribute('data-boot-tab');
       try { sessionStorage.setItem('catatkuota_active_tab', tabName); } catch (e) {}
 
       document.querySelectorAll('.tab-view').forEach((el) => el.classList.add('hidden'));
