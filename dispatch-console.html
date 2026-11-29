@@ -9251,6 +9251,10 @@ const INDONESIA_REGIONS = {
             `;
           })
           .join('');
+        if (tbody.dataset.lastHtml !== nextTbodyHtml) {
+          tbody.innerHTML = nextTbodyHtml;
+          tbody.dataset.lastHtml = nextTbodyHtml;
+        }
       }
 
       if (mobileCards) {
