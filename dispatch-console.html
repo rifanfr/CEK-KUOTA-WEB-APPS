@@ -436,11 +436,29 @@
       html.dark #btn-minus-gas:disabled,
       html.dark #btn-plus-beras:disabled,
       html.dark #btn-plus-gas:disabled,
+      html.dark button[id*="minus"]:disabled,
+      html.dark button[aria-label*="Kurangi"]:disabled,
       html.dark .disabled\:bg-slate-300:disabled {
-        background-color: #0f172a !important;
-        border: 1px solid rgba(51, 65, 85, 0.85) !important;
-        color: #475569 !important;
-        opacity: 0.65 !important;
+        background-color: #1e293b !important;
+        border: 1px solid rgba(100, 116, 139, 0.6) !important;
+        color: #94a3b8 !important;
+        opacity: 0.85 !important;
+      }
+      html.dark #btn-minus-beras:not(:disabled),
+      html.dark #btn-minus-gas:not(:disabled),
+      html.dark button[id*="minus"]:not(:disabled),
+      html.dark button[aria-label*="Kurangi"]:not(:disabled) {
+        background-color: #1e293b !important;
+        border: 1px solid #64748b !important;
+        color: #f8fafc !important;
+      }
+      html.dark #btn-minus-beras:not(:disabled):hover,
+      html.dark #btn-minus-gas:not(:disabled):hover,
+      html.dark button[id*="minus"]:not(:disabled):hover,
+      html.dark button[aria-label*="Kurangi"]:not(:disabled):hover {
+        background-color: #334155 !important;
+        border-color: #94a3b8 !important;
+        color: #ffffff !important;
       }
 
       /* Banner Identitas KK Terpilih & Pill Pilih Cepat di Dark Mode */
