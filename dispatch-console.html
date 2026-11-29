@@ -128,9 +128,9 @@
           var isActive = btn.getAttribute('data-theme-opt') === mode;
           btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
           if (isActive) {
-            btn.className = 'theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-extrabold bg-white text-ink shadow-2xs border border-slate-200/80 transition cursor-pointer';
+            btn.className = 'theme-opt-btn flex items-center justify-center gap-1 py-1 px-2 rounded-lg text-[11px] font-extrabold bg-white text-ink shadow-2xs border border-slate-200/80 transition cursor-pointer';
           } else {
-            btn.className = 'theme-opt-btn flex items-center justify-center gap-1 py-1 px-1.5 rounded-md text-[11px] font-semibold text-ink-muted hover:text-ink transition cursor-pointer';
+            btn.className = 'theme-opt-btn flex items-center justify-center gap-1 py-1 px-2 rounded-lg text-[11px] font-semibold text-ink-muted hover:text-ink transition cursor-pointer';
           }
         }
       }
@@ -882,6 +882,13 @@
               </svg>
               <span id="cloud-badge-text" class="hidden sm:inline">Mode Lokal</span>
             </button>
+
+            <!-- Pengalih Tema Cepat di Samping Status Sinkron -->
+            <div id="header-theme-switcher" class="inline-flex items-center gap-0.5 min-h-[36px] p-1 rounded-xl bg-slate-100 border border-slate-200 shadow-2xs shrink-0" role="group" aria-label="Pilih Tema Tampilan">
+              <button type="button" data-theme-opt="system" onclick="setAppThemeMode('system')" title="Tema Otomatis (Ikuti Sistem)" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition cursor-pointer"><i data-lucide="monitor" class="w-3.5 h-3.5 shrink-0"></i><span class="hidden sm:inline">Auto</span></button>
+              <button type="button" data-theme-opt="light" onclick="setAppThemeMode('light')" title="Mode Terang" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition cursor-pointer"><i data-lucide="sun" class="w-3.5 h-3.5 shrink-0"></i><span class="hidden sm:inline">Light</span></button>
+              <button type="button" data-theme-opt="dark" onclick="setAppThemeMode('dark')" title="Mode Gelap" class="theme-opt-btn flex items-center justify-center gap-1 py-1 px-2 rounded-lg text-[11px] font-semibold transition cursor-pointer"><i data-lucide="moon" class="w-3.5 h-3.5 shrink-0"></i><span class="hidden sm:inline">Dark</span></button>
+            </div>
 
             <!-- Kontrol Tanggal Simulasi / Operasional + Tombol Lompat Hari -->
             <div id="sim-date-control-box" class="flex items-center justify-between gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1 shadow-sm shrink-0">
@@ -14932,25 +14939,15 @@ const INDONESIA_REGIONS = {
           </div>
         `;
         if (container) container.innerHTML = `
-          <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              onclick="cycleAppThemeMode()"
-              title="Ganti Tema (Auto / Light / Dark)"
-              class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300/80 shadow-2xs transition cursor-pointer"
-            >
-              <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i>
-            </button>
-            <button
-              type="button"
-              onclick="openLoginModal()"
-              title="Masuk dengan Akun Petugas Supabase Auth"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer"
-            >
-              <i data-lucide="log-in" class="w-3.5 h-3.5 text-emerald-400"></i>
-              <span>Login Petugas</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onclick="openLoginModal()"
+            title="Masuk dengan Akun Petugas Supabase Auth"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer"
+          >
+            <i data-lucide="log-in" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Login Petugas</span>
+          </button>
         `;
         if (sidebarContainer) sidebarContainer.innerHTML = loginBtnHtml;
       }
