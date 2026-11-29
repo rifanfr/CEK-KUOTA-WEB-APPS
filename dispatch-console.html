@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catat Kuota KK — Pencatatan No. KK, Siklus 30 Hari &amp; Stok Gudang</title>
+  <title>Catat Kuota KK â€” Pencatatan No. KK, Siklus 30 Hari &amp; Stok Gudang</title>
   <script>
     (function () {
       try {
@@ -1451,7 +1451,7 @@
                 <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-ink">Saldo Stok Gudang</h3>
-                    <button type="button" id="btn-dash-manage-warehouse" onclick="switchTab('warehouse')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Kelola Gudang →</button>
+                    <button type="button" id="btn-dash-manage-warehouse" onclick="switchTab('warehouse')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Kelola Gudang â†’</button>
                   </div>
       
                   <div class="divide-y divide-slate-100">
@@ -1512,7 +1512,7 @@
                 <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-ink">Aktivitas Terakhir</h3>
-                    <button type="button" id="btn-dash-view-all" onclick="switchTab('history')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Lihat Semua →</button>
+                    <button type="button" id="btn-dash-view-all" onclick="switchTab('history')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Lihat Semua â†’</button>
                   </div>
                   <div id="dash-recent-activity" class="divide-y divide-slate-100"></div>
                 </div>
@@ -1624,7 +1624,7 @@
             <i data-lucide="octagon-alert" class="w-5 h-5 text-rose-700 shrink-0 mt-0.5 animate-pulse"></i>
             <div class="min-w-0">
               <p class="text-sm font-black text-rose-900">
-                KUOTA SIKLUS 30 HARI HABIS — Pengambilan diblokir otomatis
+                KUOTA SIKLUS 30 HARI HABIS â€” Pengambilan diblokir otomatis
               </p>
               <p id="record-blocked-reset-note" class="text-xs font-semibold text-rose-800 mt-0.5">
                 Jatah Beras dan Gas LPG pada siklus 30 hari berjalan sudah terpenuhi seluruhnya.
@@ -1695,7 +1695,7 @@
 
               <div class="space-y-1.5">
                 <div id="pips-beras" class="flex items-center gap-1.5 pt-0.5" aria-hidden="true"></div>
-                <p id="hint-beras-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - • Siklus 30 Hari</p>
+                <p id="hint-beras-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - â€¢ Siklus 30 Hari</p>
               </div>
             </div>
 
@@ -1752,7 +1752,7 @@
 
               <div class="space-y-1.5">
                 <div id="pips-gas" class="flex items-center gap-1.5 pt-0.5" aria-hidden="true"></div>
-                <p id="hint-gas-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - • Siklus 30 Hari</p>
+                <p id="hint-gas-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - â€¢ Siklus 30 Hari</p>
               </div>
             </div>
           </div>
@@ -1843,9 +1843,9 @@
               class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
             >
               <option value="all">Semua Status Kuota</option>
-              <option value="available">● Kuota Tersedia</option>
-              <option value="partial">● Masa Tunggu / Sebagian</option>
-              <option value="exhausted">● Kuota Habis</option>
+              <option value="available">â— Kuota Tersedia</option>
+              <option value="partial">â— Masa Tunggu / Sebagian</option>
+              <option value="exhausted">â— Kuota Habis</option>
             </select>
           </div>
 
@@ -2038,7 +2038,7 @@
           </div>
           <div>
             <h3 class="text-sm font-extrabold text-ink tracking-tight">Otorisasi Admin</h3>
-            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Admin (4–8 digit) untuk mengelola stok</p>
+            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Admin (4â€“8 digit) untuk mengelola stok</p>
           </div>
           <div class="space-y-2.5">
             <input
@@ -2137,7 +2137,7 @@
                   onclick="setWarehouseFormType('GI-MANUAL')"
                   class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-ink transition whitespace-nowrap"
                 >
-                  − GI Manual (Keluar)
+                  âˆ’ GI Manual (Keluar)
                 </button>
               </div>
             </div>
@@ -2409,7 +2409,7 @@
             <div id="set-row-pin" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
               <label for="set-admin-pin" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
-                <span>PIN Admin (4–8 Digit)</span>
+                <span>PIN Admin (4â€“8 Digit)</span>
               </label>
               <div id="set-pin-wrap" class="relative flex items-center w-full">
                 <input
@@ -2540,7 +2540,7 @@
                   id="acct-mgmt-password"
                   minlength="6"
                   autocomplete="new-password"
-                  placeholder="••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
                   class="w-full min-h-[40px] px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
@@ -2821,7 +2821,7 @@
             id="auth-password-input"
             required
             autocomplete="current-password"
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2907,7 +2907,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2920,7 +2920,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2972,7 +2972,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2985,7 +2985,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -3121,7 +3121,7 @@
                       <p id="qr-card-header-title" class="text-[10px] font-black uppercase tracking-wider text-white" style="color: #ffffff !important; margin: 0;">KARTU KENDALI KUOTA</p>
                     </div>
                     <span class="text-[8px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full bg-white/20 text-white shadow-2xs" style="background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;">
-                      BERAS 5KG • GAS 3KG
+                      BERAS 5KG â€¢ GAS 3KG
                     </span>
                   </div>
 
@@ -3200,7 +3200,7 @@
 
               <!-- Garis Lipat Tengah (Hanya Tampil Saat Dicetak pada Kertas A4) -->
               <div id="print-fold-guide" class="text-[8px] text-slate-400 text-center my-3 font-mono tracking-tight hidden">
-                ✂️ - - - - - - - - - - - - LIPAT DI SINI - - - - - - - - - - - - ✂️
+                âœ‚ï¸ - - - - - - - - - - - - LIPAT DI SINI - - - - - - - - - - - - âœ‚ï¸
               </div>
 
               <!-- ========================================================= -->
@@ -3266,7 +3266,7 @@
 
             <!-- Panduan Potong Luar (Hanya Muncul Saat Print A4) -->
             <p class="print-cut-line text-[8px] text-slate-400 text-center mt-3 font-mono tracking-tight hidden">
-              ✂️ Standar Ukuran KTP/ATM (85.6mm x 53.98mm) — Gunting batas luar lalu lipat menjadi dua
+              âœ‚ï¸ Standar Ukuran KTP/ATM (85.6mm x 53.98mm) â€” Gunting batas luar lalu lipat menjadi dua
             </p>
           </div>
         </div>
@@ -5420,7 +5420,7 @@ const INDONESIA_REGIONS = {
 
     function formatKKMasked(kk) {
       if (!kk || kk.length < 16) return kk || '-';
-      return `${kk.slice(0, 4)} •••• •••• ${kk.slice(12, 16)}`;
+      return `${kk.slice(0, 4)} â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ ${kk.slice(12, 16)}`;
     }
 
     function formatCustomerFullAddress(cust) {
@@ -5447,22 +5447,22 @@ const INDONESIA_REGIONS = {
       if (!cust) return '-';
       let rtRwMasked = '';
       if (cust.rt && cust.rw) {
-        rtRwMasked = `RT ${cust.rt}/•••`;
+        rtRwMasked = `RT ${cust.rt}/â€¢â€¢â€¢`;
       } else if (cust.rt) {
         rtRwMasked = `RT ${cust.rt}`;
       }
       let maskedDetail = '';
       if (cust.detail) {
         maskedDetail = cust.detail
-          .replace(/RT\s*(\d+)\s*\/\s*\d+/gi, 'RT $1/•••')
-          .replace(/BLOK\s*[A-Z0-9-]+/gi, 'BLOK ••');
+          .replace(/RT\s*(\d+)\s*\/\s*\d+/gi, 'RT $1/â€¢â€¢â€¢')
+          .replace(/BLOK\s*[A-Z0-9-]+/gi, 'BLOK â€¢â€¢');
       }
       const prefix = [maskedDetail, rtRwMasked].filter(Boolean).join(', ');
       if (prefix) {
-        return `${prefix}, ••••••••`;
+        return `${prefix}, â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢`;
       }
       if (cust.desa) {
-        return `${cust.desa}, ••••••••`;
+        return `${cust.desa}, â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢`;
       }
       return 'ALAMAT DISEMBUNYIKAN';
     }
@@ -5739,7 +5739,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'beras',
           qty: 5,
-          ref: 'AHMAD SUPRIYADI (3201 •••• •••• 0001)',
+          ref: 'AHMAD SUPRIYADI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0001)',
           logId: 'LOG-1001',
         },
         {
@@ -5748,7 +5748,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'gas',
           qty: 5,
-          ref: 'AHMAD SUPRIYADI (3201 •••• •••• 0001)',
+          ref: 'AHMAD SUPRIYADI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0001)',
           logId: 'LOG-1001',
         },
         {
@@ -5757,7 +5757,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'beras',
           qty: 5,
-          ref: 'SITI AMINAH (3201 •••• •••• 0002)',
+          ref: 'SITI AMINAH (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0002)',
           logId: 'LOG-1002',
         },
         {
@@ -5766,7 +5766,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'gas',
           qty: 2,
-          ref: 'SITI AMINAH (3201 •••• •••• 0002)',
+          ref: 'SITI AMINAH (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0002)',
           logId: 'LOG-1003',
         },
         {
@@ -5775,7 +5775,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'beras',
           qty: 2,
-          ref: 'RATNA DEWI (3201 •••• •••• 0004)',
+          ref: 'RATNA DEWI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0004)',
           logId: 'LOG-1004',
         },
         {
@@ -5784,7 +5784,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'gas',
           qty: 3,
-          ref: 'RATNA DEWI (3201 •••• •••• 0004)',
+          ref: 'RATNA DEWI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0004)',
           logId: 'LOG-1005',
         },
       ];
@@ -7400,7 +7400,7 @@ const INDONESIA_REGIONS = {
       
             const priceBanner = document.getElementById('dash-price-banner');
             if (priceBanner) {
-              priceBanner.textContent = `HARGA JUAL: Beras ${formatRupiahID(hargaBeras)} • Gas ${formatRupiahID(hargaGas)}`;
+              priceBanner.textContent = `HARGA JUAL: Beras ${formatRupiahID(hargaBeras)} â€¢ Gas ${formatRupiahID(hargaGas)}`;
             }
       
             document.querySelectorAll('.dash-period-btn').forEach((btn) => {
@@ -7513,10 +7513,10 @@ const INDONESIA_REGIONS = {
               if (berasBarEl) { berasBarEl.style.width = `${berasPct}%`; berasBarEl.className = 'h-full bg-amber-400 transition-all duration-300'; }
               if (pGas > pBeras) {
                 if (topNameEl) topNameEl.textContent = 'Gas LPG 3kg';
-                if (topBadgeEl) topBadgeEl.textContent = `Terlaris • ${gasPct}%`;
+                if (topBadgeEl) topBadgeEl.textContent = `Terlaris â€¢ ${gasPct}%`;
               } else if (pBeras > pGas) {
                 if (topNameEl) topNameEl.textContent = 'Beras 5kg';
-                if (topBadgeEl) topBadgeEl.textContent = `Terlaris • ${berasPct}%`;
+                if (topBadgeEl) topBadgeEl.textContent = `Terlaris â€¢ ${berasPct}%`;
               } else {
                 if (topNameEl) topNameEl.textContent = 'Seimbang';
                 if (topBadgeEl) topBadgeEl.textContent = '50% : 50%';
@@ -7546,7 +7546,7 @@ const INDONESIA_REGIONS = {
                   ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200'
                   : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
               }
-              setTxt('dash-stock-beras-est', avgBeras > 0 ? `Estimasi cukup ±${Math.max(1, Math.floor(wh.berasStock / avgBeras))} hari` : 'Belum ada pemakaian 7 hari');
+              setTxt('dash-stock-beras-est', avgBeras > 0 ? `Estimasi cukup Â±${Math.max(1, Math.floor(wh.berasStock / avgBeras))} hari` : 'Belum ada pemakaian 7 hari');
       
               setTxt('dash-stock-gas-val', `${wh.gasStock} pcs`);
               const gBadge = document.getElementById('dash-stock-gas-badge');
@@ -7556,7 +7556,7 @@ const INDONESIA_REGIONS = {
                   ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200'
                   : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
               }
-              setTxt('dash-stock-gas-est', avgGas > 0 ? `Estimasi cukup ±${Math.max(1, Math.floor(wh.gasStock / avgGas))} hari` : 'Belum ada pemakaian 7 hari');
+              setTxt('dash-stock-gas-est', avgGas > 0 ? `Estimasi cukup Â±${Math.max(1, Math.floor(wh.gasStock / avgGas))} hari` : 'Belum ada pemakaian 7 hari');
             }
       
             // Aktivitas Terakhir
@@ -7572,15 +7572,15 @@ const INDONESIA_REGIONS = {
                 recentEl.innerHTML = sortedLogs.map((l) => {
                   const qB = Number(l.qty_beras) || 0;
                   const qG = Number(l.qty_gas) || 0;
-                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 whitespace-nowrap">Gas LPG 3kg • ${qG}</span>` : '';
-                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 whitespace-nowrap">Beras 5kg • ${qB}</span>` : '';
+                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 whitespace-nowrap">Gas LPG 3kg â€¢ ${qG}</span>` : '';
+                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 whitespace-nowrap">Beras 5kg â€¢ ${qB}</span>` : '';
                   const syncHtml = l.is_dirty
                     ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 whitespace-nowrap">Lokal</span>'
                     : '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 whitespace-nowrap">Tersinkron</span>';
                   return `
                     <div class="py-2.5 flex items-center justify-between gap-2 min-w-0">
                       <div class="flex items-center gap-2 min-w-0 flex-1">
-                        <span class="font-mono text-xs font-bold text-ink-secondary shrink-0">${escapeHtml(l.time || '--:--')} •</span>
+                        <span class="font-mono text-xs font-bold text-ink-secondary shrink-0">${escapeHtml(l.time || '--:--')} â€¢</span>
                         <span class="text-xs font-extrabold text-ink truncate">${escapeHtml(l.nama || '-')}</span>
                       </div>
                       <div class="flex items-center gap-1.5 shrink-0">
@@ -7785,7 +7785,7 @@ const INDONESIA_REGIONS = {
       }
       const trimmed = sanitized.trim();
 
-      if (state.record.kkInput.length === 16 && trimmed.includes('•')) {
+      if (state.record.kkInput.length === 16 && trimmed.includes('â€¢')) {
         return;
       }
 
@@ -7852,7 +7852,7 @@ const INDONESIA_REGIONS = {
             >
               <div class="min-w-0">
                 <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(c.nama)}</p>
-                <p class="font-mono text-[11px] text-slate-500 truncate">${formatKKMasked(c.no_kk)} • ${escapeHtml(formatCustomerMaskedAddress(c))}</p>
+                <p class="font-mono text-[11px] text-slate-500 truncate">${formatKKMasked(c.no_kk)} â€¢ ${escapeHtml(formatCustomerMaskedAddress(c))}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold bg-amber-100 text-amber-800">B:${stats.beras.remaining}</span>
@@ -8054,7 +8054,7 @@ const INDONESIA_REGIONS = {
         if (stats.isFullyExhausted) {
           blockedBanner.classList.remove('hidden');
           if (blockedNote) {
-            blockedNote.textContent = `Beras (${stats.beras.contextualLabel}) • Gas LPG (${stats.gas.contextualLabel}).`;
+            blockedNote.textContent = `Beras (${stats.beras.contextualLabel}) â€¢ Gas LPG (${stats.gas.contextualLabel}).`;
           }
         } else {
           blockedBanner.classList.add('hidden');
@@ -8266,8 +8266,8 @@ const INDONESIA_REGIONS = {
         if (badgeGas) badgeGas.className = 'hidden';
         if (pipsBeras) pipsBeras.innerHTML = idleDot.repeat(maxBerasCap);
         if (pipsGas) pipsGas.innerHTML = idleDot.repeat(maxGasCap);
-        if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
-        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - â€¢ Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - â€¢ Siklus ${state.settings.cycleDays} Hari`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
         if (cardBeras) cardBeras.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
         if (cardGas) cardGas.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
       } else {
@@ -8278,21 +8278,21 @@ const INDONESIA_REGIONS = {
 
         if (berasRemaining <= 0) {
           if (badgeBeras) { badgeBeras.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
-          if (cycleBeras) { cycleBeras.textContent = `0 / ${maxBerasCap} • Masa Tunggu (${berasCycleText})`; cycleBeras.className = 'text-xs font-bold text-rose-700 truncate'; }
+          if (cycleBeras) { cycleBeras.textContent = `0 / ${maxBerasCap} â€¢ Masa Tunggu (${berasCycleText})`; cycleBeras.className = 'text-xs font-bold text-rose-700 truncate'; }
           if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
         } else {
           if (badgeBeras) badgeBeras.className = 'hidden';
-          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 truncate'; }
+          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} â€¢ ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 truncate'; }
           if (cardBeras) cardBeras.className = `${cardBaseCls} border-amber-200/80 bg-amber-50/30`;
         }
 
         if (gasRemaining <= 0) {
           if (badgeGas) { badgeGas.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
-          if (cycleGas) { cycleGas.textContent = `0 / ${maxGasCap} • Masa Tunggu (${gasCycleText})`; cycleGas.className = 'text-xs font-bold text-rose-700 truncate'; }
+          if (cycleGas) { cycleGas.textContent = `0 / ${maxGasCap} â€¢ Masa Tunggu (${gasCycleText})`; cycleGas.className = 'text-xs font-bold text-rose-700 truncate'; }
           if (cardGas) cardGas.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
         } else {
           if (badgeGas) badgeGas.className = 'hidden';
-          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 truncate'; }
+          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} â€¢ ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 truncate'; }
           if (cardGas) cardGas.className = `${cardBaseCls} border-emerald-200/80 bg-emerald-50/30`;
         }
       }
@@ -9106,7 +9106,7 @@ const INDONESIA_REGIONS = {
         } else {
           searchBadge.classList.remove('hidden');
           if (filtered.length === 0) {
-            searchBadge.textContent = '✕ 0 Cocok';
+            searchBadge.textContent = 'âœ• 0 Cocok';
             searchBadge.className = 'text-xs font-sans font-bold px-2 py-0.5 rounded-md bg-status-danger-bg text-status-danger-text border border-status-danger-border shrink-0 whitespace-nowrap';
           } else if (/[A-Z]/i.test(searchVal)) {
             searchBadge.textContent = `Nama (${filtered.length})`;
@@ -9116,7 +9116,7 @@ const INDONESIA_REGIONS = {
               searchBadge.textContent = `4 Digit (${filtered.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-info-bg text-status-info-text border border-status-info-border shrink-0 whitespace-nowrap';
             } else if (searchVal.length === 16) {
-              searchBadge.textContent = `✓ 16 Digit (${filtered.length})`;
+              searchBadge.textContent = `âœ“ 16 Digit (${filtered.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-ok-bg text-status-ok-text border border-status-ok-border shrink-0 whitespace-nowrap';
             } else {
               searchBadge.textContent = `${searchVal.length} Dig (${filtered.length})`;
@@ -9831,7 +9831,7 @@ const INDONESIA_REGIONS = {
         } else {
           searchBadge.classList.remove('hidden');
           if (filteredLogs.length === 0) {
-            searchBadge.textContent = '✕ 0 Cocok';
+            searchBadge.textContent = 'âœ• 0 Cocok';
             searchBadge.className = 'text-xs font-sans font-bold px-2 py-0.5 rounded-md bg-status-danger-bg text-status-danger-text border border-status-danger-border shrink-0 whitespace-nowrap';
           } else if (/[A-Z]/i.test(searchVal)) {
             searchBadge.textContent = `Nama (${filteredLogs.length})`;
@@ -9841,7 +9841,7 @@ const INDONESIA_REGIONS = {
               searchBadge.textContent = `4 Digit (${filteredLogs.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-info-bg text-status-info-text border border-status-info-border shrink-0 whitespace-nowrap';
             } else if (searchVal.length === 16) {
-              searchBadge.textContent = `✓ 16 Digit (${filteredLogs.length})`;
+              searchBadge.textContent = `âœ“ 16 Digit (${filteredLogs.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-ok-bg text-status-ok-text border border-status-ok-border shrink-0 whitespace-nowrap';
             } else {
               searchBadge.textContent = `${searchVal.length} Dig (${filteredLogs.length})`;
@@ -9970,7 +9970,7 @@ const INDONESIA_REGIONS = {
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <p class="font-mono text-xs font-bold text-ink">${formatShortDateID(l.date)} <span class="text-ink-secondary font-normal">• ${escapeHtml(l.time)}</span></p>
+                      <p class="font-mono text-xs font-bold text-ink">${formatShortDateID(l.date)} <span class="text-ink-secondary font-normal">â€¢ ${escapeHtml(l.time)}</span></p>
                       ${
                         l.is_dirty
                           ? '<span title="Tersimpan lokal (Belum sinkron)" class="inline-flex items-center text-slate-400 shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/><path d="M12 9v3.5l1.5 1" stroke="#94a3b8" stroke-width="1.8"/></svg></span>'
@@ -10123,7 +10123,7 @@ const INDONESIA_REGIONS = {
 
         document.getElementById('edit-log-id-badge').textContent = target.id;
         document.getElementById('edit-log-name').textContent = target.nama;
-        document.getElementById('edit-log-date').textContent = `${formatShortDateID(target.date)} • ${target.time}`;
+        document.getElementById('edit-log-date').textContent = `${formatShortDateID(target.date)} â€¢ ${target.time}`;
         document.getElementById('edit-log-kk').textContent = formatKKMasked(target.no_kk);
         document.getElementById('edit-log-reason').value = target.revisi_note || '';
 
@@ -12207,7 +12207,7 @@ const INDONESIA_REGIONS = {
 
       openConfirmModal(
         'Hapus Mutasi Gudang?',
-        `Transaksi ${target.type} (${target.qty} ${target.item === 'beras' ? 'Beras (5kg)' : 'pcs Gas'} — ${target.ref}) akan dihapus dan saldo gudang dihitung ulang.`,
+        `Transaksi ${target.type} (${target.qty} ${target.item === 'beras' ? 'Beras (5kg)' : 'pcs Gas'} â€” ${target.ref}) akan dihapus dan saldo gudang dihitung ulang.`,
         () => {
           state.warehouseLogs = state.warehouseLogs.filter((w) => w.id !== whId);
           persistState();
@@ -12996,7 +12996,7 @@ const INDONESIA_REGIONS = {
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 16px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('BERAS 5KG • GAS 3KG', 870, 55);
+        ctx.fillText('BERAS 5KG â€¢ GAS 3KG', 870, 55);
         ctx.restore();
 
         // Pita Identitas Utama
@@ -13125,7 +13125,7 @@ const INDONESIA_REGIONS = {
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 16px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('BERAS 5KG • GAS 3KG', 870, 55);
+        ctx.fillText('BERAS 5KG â€¢ GAS 3KG', 870, 55);
         ctx.restore();
 
         // Pita Identitas Utama
@@ -13247,7 +13247,7 @@ const INDONESIA_REGIONS = {
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '900 24px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('ⓘ  KETENTUAN PENGGUNAAN KARTU', 505, 57);
+        ctx.fillText('â“˜  KETENTUAN PENGGUNAAN KARTU', 505, 57);
 
         ctx.textAlign = 'left';
         const points = [
@@ -13290,7 +13290,7 @@ const INDONESIA_REGIONS = {
 
         ctx.fillStyle = '#475569';
         ctx.font = '600 18px system-ui, -apple-system, sans-serif';
-        ctx.fillText('🌐 Cek Kuota Mandiri:', 36, 612);
+        ctx.fillText('ðŸŒ Cek Kuota Mandiri:', 36, 612);
 
         ctx.fillStyle = '#4338CA';
         ctx.font = '800 20px "JetBrains Mono", Consolas, monospace';
@@ -13395,7 +13395,7 @@ const INDONESIA_REGIONS = {
       try {
         if (window.Html5Qrcode) {
           state.html5QrScanner = new Html5Qrcode('qr-reader');
-          const qrConfig = { fps: 10, qrbox: { width: 200, height: 200 } }; const onDecode = (decodedText) => onScanSuccess(decodedText); const onNoMatch = () => {}; const formatCamError = (err) => {   const raw = ((err && (err.name || err.message)) || '').toString();   if (/NotAllowedError|PermissionDeniedError|Permission dismissed|denied/i.test(raw)) {     return 'Izin kamera ditolak browser/sistem. Klik ikon gembok/kamera di bilah alamat lalu pilih Izinkan (Allow), atau gunakan input manual.';   }   return (err && err.message) ? ${err.message} Gunakan input manual untuk melanjutkan. : 'Izin kamera ditolak atau perangkat kamera tidak ditemukan. Gunakan input manual untuk melanjutkan.'; }; const tryStartCamera = (source) => state.html5QrScanner.start(source, qrConfig, onDecode, onNoMatch); tryStartCamera({ facingMode: 'environment' })   .catch(() => tryStartCamera({ facingMode: 'user' }))   .catch(() => {     if (typeof Html5Qrcode.getCameras === 'function') {       return Html5Qrcode.getCameras().then((cams) => {         if (!cams || cams.length === 0) throw new Error('Perangkat kamera tidak ditemukan.');         return tryStartCamera(cams[0].id);       });     }     throw new Error('Izin kamera ditolak atau perangkat kamera tidak ditemukan.');   })   .catch((err) => {     showCameraFallback('Kamera Tidak Dapat Diakses', formatCamError(err));   });
+    return (err && err.message) ? String(err.message) + ' Gunakan input manual untuk melanjutkan.' : 'Izin kamera ditolak atau perangkat kamera tidak ditemukan. Gunakan input manual untuk melanjutkan.';
         } else {
           showCameraFallback('Pustaka Scanner Belum Siap', 'Library pemindai QR belum termuat. Gunakan input manual No. KK atau Nama.');
         }
@@ -14036,7 +14036,7 @@ const INDONESIA_REGIONS = {
       const shouldRemember = (rememberPreference !== undefined)
         ? (rememberPreference === true)
         : (session.remember === true);
-      session.remember = false;
+      session.remember = shouldRemember;
 
       const json = JSON.stringify(session);
       sessionStorage.setItem(SUPABASE_AUTH_STORAGE_KEY, json);
@@ -14311,10 +14311,17 @@ const INDONESIA_REGIONS = {
       };
 
       saveAuthSession(session, session.remember);
+
+      setDashboardLockState(false);
+      document.documentElement.classList.remove('auth-gate-locked');
+      if (document.body) document.body.classList.remove('overflow-hidden');
+
+      const loginModalAfterAuth = document.getElementById('modal-auth-login');
+      if (loginModalAfterAuth) loginModalAfterAuth.classList.add('hidden');
       state.operatorName = session.email;
       applyRoleBasedUIPrivileges(session.role);
       renderHeaderAuthBadge();
-      if (typeof syncSupabaseLoginGate === 'function') syncSupabaseLoginGate();
+      // Gate tidak diperiksa ulang di tengah proses login.
       if (typeof CatatKuotaIDB !== 'undefined' && CatatKuotaIDB._ready && CatatKuotaIDB.reloadFromIdbIntoMemory) {
         await CatatKuotaIDB.reloadFromIdbIntoMemory().catch(() => loadState());
       } else {
@@ -15055,7 +15062,7 @@ const INDONESIA_REGIONS = {
 
       try {
         const session = await loginWithSupabase(email, password, remember);
-        closeLoginModal();
+        setDashboardLockState(false); document.documentElement.classList.remove('auth-gate-locked'); if (document.body) document.body.classList.remove('overflow-hidden'); const loginModal = document.getElementById('modal-auth-login'); if (loginModal) loginModal.classList.add('hidden');
         if (passInp) passInp.value = '';
       } catch (err) {
         console.warn('Login failure:', err);
