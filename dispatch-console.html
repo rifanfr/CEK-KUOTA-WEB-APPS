@@ -370,6 +370,23 @@
       html.dark #desktop-top-nav .tab-btn.bg-brand-dark:hover > span:first-of-type {
         color: #ffffff !important;
       }
+
+      /* Kartu Profil Akun Sidebar: Cursor Tangan & Hover Seragam (Light & Dark Mode) */
+      #sidebar-account-menu-wrap {
+        cursor: pointer;
+        transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      html:not(.dark) #sidebar-account-menu-wrap:hover {
+        background-color: #e2e8f0 !important;
+        border-color: #94a3b8 !important;
+      }
+      html.dark #sidebar-account-menu-wrap:hover {
+        background-color: rgba(16, 185, 129, 0.14) !important;
+        border-color: rgba(52, 211, 153, 0.5) !important;
+      }
+      html.dark #sidebar-account-menu-wrap:hover #btn-sidebar-account-menu {
+        color: #f8fafc !important;
+      }
     }
 
     button:not(:disabled),
@@ -14945,7 +14962,7 @@ const INDONESIA_REGIONS = {
 
         if (sidebarContainer) {
           sidebarContainer.innerHTML = `
-            <div class="relative rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-300/80 p-2.5 transition" id="sidebar-account-menu-wrap">
+            <div onclick="document.getElementById('sidebar-account-popover')?.classList.toggle('hidden');" class="relative rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-300/80 p-2.5 transition cursor-pointer" id="sidebar-account-menu-wrap">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-8 h-8 rounded-lg border ${colorCls} flex items-center justify-center shrink-0" title="${escapeHtml(session.email)} (${escapeHtml(session.role || 'Tanpa Role Operasional')})">
                   <i data-lucide="${session.role ? 'user-check' : 'user-x'}" class="w-4 h-4"></i>
@@ -14963,7 +14980,7 @@ const INDONESIA_REGIONS = {
                   </button>
                 </div>
               </div>
-              <div id="sidebar-account-popover" class="hidden absolute left-0 right-0 bottom-full mb-2.5 rounded-xl bg-white border border-slate-200 shadow-lg p-1.5 z-50">
+              <div id="sidebar-account-popover" onclick="event.stopPropagation();" class="hidden absolute left-0 right-0 bottom-full mb-2.5 rounded-xl bg-white border border-slate-200 shadow-lg p-1.5 z-50 cursor-default">
                 <button type="button" id="btn-sidebar-change-password" onclick="document.getElementById('sidebar-account-popover')?.classList.add('hidden'); openChangePasswordModal();" class="sidebar-account-item w-full px-2.5 py-2 rounded-lg text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 inline-flex items-center gap-2.5 transition cursor-pointer">
                   <i data-lucide="key-round" class="w-3.5 h-3.5 shrink-0"></i><span>Ubah Sandi</span>
                 </button>
