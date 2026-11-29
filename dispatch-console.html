@@ -21,65 +21,7 @@
     html[data-boot-tab="history"] #tab-view-history,
     html[data-boot-tab="warehouse"] #tab-view-warehouse,
     html[data-boot-tab="settings"] #tab-view-settings { display: block !important; }
-  
-    /* === Sidebar Menu Hover Polish (Active & Inactive - Dark/Light Mode) === */
-    .inline-flex {
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-      cursor: pointer;
-    }
-
-    /* Dark Mode (Default) - Menu Non-Aktif Hover */
-    .(.active):hover {
-      background: rgba(16, 185, 129, 0.16) !important;
-      border-color: rgba(52, 211, 153, 0.55) !important;
-      color: #f8fafc !important;
-      transform: translateX(2px);
-    }
-    .(.active):hover svg,
-    .(.active):hover span {
-      color: #f8fafc !important;
-    }
-
-    /* Dark Mode (Default) - Menu Aktif Hover */
-    .inline-flex. {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-      border-color: rgba(167, 243, 208, 0.8) !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38) !important;
-      filter: brightness(1.08);
-      transform: translateX(2px);
-    }
-    .inline-flex. svg,
-    .inline-flex. span {
-      color: #ffffff !important;
-    }
-
-    /* Light Mode - Menu Non-Aktif Hover */
-    [data-theme="light"] .(.active):hover {
-      background: rgba(16, 185, 129, 0.12) !important;
-      border-color: rgba(5, 150, 105, 0.45) !important;
-      color: #065f46 !important;
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .(.active):hover svg,
-    [data-theme="light"] .(.active):hover span {
-      color: #065f46 !important;
-    }
-
-    /* Light Mode - Menu Aktif Hover */
-    [data-theme="light"] .inline-flex. {
-      background: #059669 !important;
-      border-color: #047857 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3) !important;
-      filter: brightness(1.05);
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .inline-flex. svg,
-    [data-theme="light"] .inline-flex. span {
-      color: #ffffff !important;
-    }
-</style>
+  </style>
 
   <!-- Font Inter (dengan fallback sistem saat offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -371,6 +313,62 @@
         background-color: #090d16 !important;
         color: #f8fafc !important;
         border-color: #475569 !important;
+      }
+
+      /* Sidebar Desktop (.tab-btn): Hover Aktif & Non-Aktif (Light & Dark Mode) */
+      #desktop-top-nav .tab-btn {
+        cursor: pointer;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      }
+
+      /* Light Mode - Menu Non-Aktif Hover */
+      html:not(.dark) #desktop-top-nav .tab-btn:not(.bg-brand-dark):hover {
+        background-color: #e2e8f0 !important;
+        border-color: #94a3b8 !important;
+        color: #0f172a !important;
+        transform: translateX(2px);
+      }
+      html:not(.dark) #desktop-top-nav .tab-btn:not(.bg-brand-dark):hover > svg,
+      html:not(.dark) #desktop-top-nav .tab-btn:not(.bg-brand-dark):hover > span:first-of-type {
+        color: #0f172a !important;
+      }
+
+      /* Light Mode - Menu Aktif Hover */
+      html:not(.dark) #desktop-top-nav .tab-btn.bg-brand-dark:hover {
+        background-color: #047857 !important;
+        border-color: #064e3b !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(4, 120, 87, 0.28) !important;
+        transform: translateX(2px);
+      }
+      html:not(.dark) #desktop-top-nav .tab-btn.bg-brand-dark:hover > svg,
+      html:not(.dark) #desktop-top-nav .tab-btn.bg-brand-dark:hover > span:first-of-type {
+        color: #ffffff !important;
+      }
+
+      /* Dark Mode - Menu Non-Aktif Hover */
+      html.dark #desktop-top-nav .tab-btn:not(.bg-brand-dark):hover {
+        background-color: rgba(16, 185, 129, 0.16) !important;
+        border-color: rgba(52, 211, 153, 0.55) !important;
+        color: #f8fafc !important;
+        transform: translateX(2px);
+      }
+      html.dark #desktop-top-nav .tab-btn:not(.bg-brand-dark):hover > svg,
+      html.dark #desktop-top-nav .tab-btn:not(.bg-brand-dark):hover > span:first-of-type {
+        color: #f8fafc !important;
+      }
+
+      /* Dark Mode - Menu Aktif Hover */
+      html.dark #desktop-top-nav .tab-btn.bg-brand-dark:hover {
+        background-color: #10b981 !important;
+        border-color: #6ee7b7 !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+        transform: translateX(2px);
+      }
+      html.dark #desktop-top-nav .tab-btn.bg-brand-dark:hover > svg,
+      html.dark #desktop-top-nav .tab-btn.bg-brand-dark:hover > span:first-of-type {
+        color: #ffffff !important;
       }
     }
 
@@ -912,65 +910,7 @@
         scroll-behavior: auto !important;
       }
     }
-  
-    /* === Sidebar Menu Hover Polish (Active & Inactive - Dark/Light Mode) === */
-    .inline-flex {
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-      cursor: pointer;
-    }
-
-    /* Dark Mode (Default) - Menu Non-Aktif Hover */
-    .(.active):hover {
-      background: rgba(16, 185, 129, 0.16) !important;
-      border-color: rgba(52, 211, 153, 0.55) !important;
-      color: #f8fafc !important;
-      transform: translateX(2px);
-    }
-    .(.active):hover svg,
-    .(.active):hover span {
-      color: #f8fafc !important;
-    }
-
-    /* Dark Mode (Default) - Menu Aktif Hover */
-    .inline-flex. {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-      border-color: rgba(167, 243, 208, 0.8) !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38) !important;
-      filter: brightness(1.08);
-      transform: translateX(2px);
-    }
-    .inline-flex. svg,
-    .inline-flex. span {
-      color: #ffffff !important;
-    }
-
-    /* Light Mode - Menu Non-Aktif Hover */
-    [data-theme="light"] .(.active):hover {
-      background: rgba(16, 185, 129, 0.12) !important;
-      border-color: rgba(5, 150, 105, 0.45) !important;
-      color: #065f46 !important;
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .(.active):hover svg,
-    [data-theme="light"] .(.active):hover span {
-      color: #065f46 !important;
-    }
-
-    /* Light Mode - Menu Aktif Hover */
-    [data-theme="light"] .inline-flex. {
-      background: #059669 !important;
-      border-color: #047857 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3) !important;
-      filter: brightness(1.05);
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .inline-flex. svg,
-    [data-theme="light"] .inline-flex. span {
-      color: #ffffff !important;
-    }
-</style>
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
@@ -10641,64 +10581,6 @@ const INDONESIA_REGIONS = {
   .badge-gi-auto { background-color: #e0f2fe; color: #075985; font-weight: bold; }
   .sig-title { font-size: 9pt; color: #475569; text-align: center; }
   .sig-name { font-size: 10pt; font-weight: bold; text-decoration: underline; text-align: center; color: #0f172a; }
-
-    /* === Sidebar Menu Hover Polish (Active & Inactive - Dark/Light Mode) === */
-    .inline-flex {
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-      cursor: pointer;
-    }
-
-    /* Dark Mode (Default) - Menu Non-Aktif Hover */
-    .(.active):hover {
-      background: rgba(16, 185, 129, 0.16) !important;
-      border-color: rgba(52, 211, 153, 0.55) !important;
-      color: #f8fafc !important;
-      transform: translateX(2px);
-    }
-    .(.active):hover svg,
-    .(.active):hover span {
-      color: #f8fafc !important;
-    }
-
-    /* Dark Mode (Default) - Menu Aktif Hover */
-    .inline-flex. {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-      border-color: rgba(167, 243, 208, 0.8) !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38) !important;
-      filter: brightness(1.08);
-      transform: translateX(2px);
-    }
-    .inline-flex. svg,
-    .inline-flex. span {
-      color: #ffffff !important;
-    }
-
-    /* Light Mode - Menu Non-Aktif Hover */
-    [data-theme="light"] .(.active):hover {
-      background: rgba(16, 185, 129, 0.12) !important;
-      border-color: rgba(5, 150, 105, 0.45) !important;
-      color: #065f46 !important;
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .(.active):hover svg,
-    [data-theme="light"] .(.active):hover span {
-      color: #065f46 !important;
-    }
-
-    /* Light Mode - Menu Aktif Hover */
-    [data-theme="light"] .inline-flex. {
-      background: #059669 !important;
-      border-color: #047857 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3) !important;
-      filter: brightness(1.05);
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .inline-flex. svg,
-    [data-theme="light"] .inline-flex. span {
-      color: #ffffff !important;
-    }
 </style>
 </head>
 <body>
@@ -11251,65 +11133,7 @@ const INDONESIA_REGIONS = {
       font-weight: 700;
       text-decoration: underline;
     }
-  
-    /* === Sidebar Menu Hover Polish (Active & Inactive - Dark/Light Mode) === */
-    .inline-flex {
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-      cursor: pointer;
-    }
-
-    /* Dark Mode (Default) - Menu Non-Aktif Hover */
-    .(.active):hover {
-      background: rgba(16, 185, 129, 0.16) !important;
-      border-color: rgba(52, 211, 153, 0.55) !important;
-      color: #f8fafc !important;
-      transform: translateX(2px);
-    }
-    .(.active):hover svg,
-    .(.active):hover span {
-      color: #f8fafc !important;
-    }
-
-    /* Dark Mode (Default) - Menu Aktif Hover */
-    .inline-flex. {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-      border-color: rgba(167, 243, 208, 0.8) !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38) !important;
-      filter: brightness(1.08);
-      transform: translateX(2px);
-    }
-    .inline-flex. svg,
-    .inline-flex. span {
-      color: #ffffff !important;
-    }
-
-    /* Light Mode - Menu Non-Aktif Hover */
-    [data-theme="light"] .(.active):hover {
-      background: rgba(16, 185, 129, 0.12) !important;
-      border-color: rgba(5, 150, 105, 0.45) !important;
-      color: #065f46 !important;
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .(.active):hover svg,
-    [data-theme="light"] .(.active):hover span {
-      color: #065f46 !important;
-    }
-
-    /* Light Mode - Menu Aktif Hover */
-    [data-theme="light"] .inline-flex. {
-      background: #059669 !important;
-      border-color: #047857 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3) !important;
-      filter: brightness(1.05);
-      transform: translateX(2px);
-    }
-    [data-theme="light"] .inline-flex. svg,
-    [data-theme="light"] .inline-flex. span {
-      color: #ffffff !important;
-    }
-</style>
+  </style>
 </head>
 <body>
   <div class="header-box">
