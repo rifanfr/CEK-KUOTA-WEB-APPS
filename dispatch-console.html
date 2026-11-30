@@ -283,6 +283,10 @@
       html.dark .bg-amber-50 { background-color: rgba(120, 53, 15, 0.45) !important; }
       html.dark .text-status-warn-text,
       html.dark .text-amber-800 { color: #fcd34d !important; }
+    html.dark .text-amber-900,
+    html.dark .text-amber-900\/80 { color: #fde68a !important; }
+    html.dark #btn-track-gas.border-emerald-600 p,
+    html.dark #btn-cust-track-gas.border-emerald-600 p { color: #a7f3d0 !important; }
       html.dark .border-status-warn-border,
       html.dark .border-amber-200,
       html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.4) !important; }
@@ -1124,10 +1128,10 @@
                   CATAT KUOTA KK
                 </h1>
                 <span id="header-quota-rule-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-status-ok-bg text-status-ok-text border border-status-ok-border shrink-0 whitespace-nowrap">
-                  Maks. 5 Beras &amp; 5 Gas / 30 Hari
+                  Beras 5/30hr (KK) &bull; Gas 1/7hr (NIK)
                 </span>
               </div>
-              <p id="header-subtitle" class="text-xs text-ink-secondary truncate">Kontrol Kuota 30 Hari &amp; Stok Gudang</p>
+              <p id="header-subtitle" class="text-xs text-ink-secondary truncate">Kontrol Kuota Beras (No. KK / 30 Hari), Gas LPG (NIK / 7 Hari) &amp; Stok Gudang</p>
             </div>
           </div>
 
@@ -1535,7 +1539,7 @@
                   <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
                   <span class="text-xs sm:text-sm font-extrabold truncate">Beras 5kg (No. KK)</span>
                 </div>
-                <p class="text-[11px] font-semibold text-amber-900/80 truncate mt-0.5">Siklus 30 Hari • Maks. 5 Karung</p>
+                <p class="text-[11px] font-semibold text-amber-900 dark:text-amber-200 truncate mt-0.5">Siklus 30 Hari • Maks. 5 Karung</p>
               </div>
               <span id="badge-track-beras-active" class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-extrabold uppercase shrink-0">Aktif</span>
             </button>
@@ -1863,7 +1867,7 @@
                   <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
                   <span class="text-xs sm:text-sm font-extrabold truncate">No. KK (Beras 5kg)</span>
                 </div>
-                <p class="text-[11px] font-semibold text-amber-900/80 truncate">Siklus 30 Hari • Maks. 5 Karung</p>
+                <p class="text-[11px] font-semibold text-amber-900 dark:text-amber-200 truncate">Siklus 30 Hari • Maks. 5 Karung</p>
               </div>
               <span id="badge-cust-track-beras" class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-extrabold uppercase shrink-0">Aktif</span>
             </button>
@@ -7173,11 +7177,10 @@ const INDONESIA_REGIONS = {
 
       if (headerSubtitle) {
         const bMax = state.settings.maxBerasPerCycle;
-        const gMax = state.settings.maxGasPerCycle;
         const cDays = state.settings.cycleDays;
         headerSubtitle.textContent = isMobileLayout
-          ? `Maks. ${bMax}B & ${gMax}G / ${cDays} Hr`
-          : `Kontrol Kuota Maks. ${bMax} Beras & ${gMax} Gas / ${cDays} Hari & Stok Gudang`;
+          ? `Beras ${bMax}/${cDays}hr • Gas 1/7hr`
+          : `Kontrol Kuota Beras (${bMax} Karung / ${cDays} Hari • No. KK), Gas LPG (1 Tabung / 7 Hari • NIK) & Stok Gudang`;
       }
 
       if (dateRow) {
@@ -8641,10 +8644,11 @@ const INDONESIA_REGIONS = {
       isLocked,
     }) {
       // Kuota pelanggan menentukan batas maksimal pemilihan pengambilan:
-      const effectiveBerasMax = berasRemaining;
-      const effectiveGasMax = gasRemaining;
+      const isGasTrack = state.record.trackMode === 'gas';
+      const effectiveBerasMax = isGasTrack ? 0 : berasRemaining;
+      const effectiveGasMax = isGasTrack ? gasRemaining : 0;
       const maxBerasCap = Math.max(1, Number(state.settings.maxBerasPerCycle) || 5);
-      const maxGasCap = Math.max(1, Number(state.settings.maxGasPerCycle) || 5);
+      const maxGasCap = 1;
 
       state.record.qtyBeras = Math.min(state.record.qtyBeras, effectiveBerasMax);
       state.record.qtyGas = Math.min(state.record.qtyGas, effectiveGasMax);
@@ -8673,9 +8677,9 @@ const INDONESIA_REGIONS = {
         if (pipsBeras) pipsBeras.innerHTML = idleDot.repeat(maxBerasCap);
         if (pipsGas) pipsGas.innerHTML = idleDot.repeat(maxGasCap);
         if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
-        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
-        if (cardBeras) cardBeras.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
-        if (cardGas) cardGas.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
+        if (cycleGas) { cycleGas.textContent = 'Sisa Kuota: - • Siklus 7 Hari (Maks. 1 Tabung)'; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cardBeras) cardBeras.className = `${cardBaseCls} border-slate-200 bg-slate-50/80 ${isGasTrack ? 'hidden' : ''}`;
+        if (cardGas) cardGas.className = `${cardBaseCls} border-slate-200 bg-slate-50/80 ${isGasTrack ? '' : 'hidden'}`;
       } else {
         if (hintBeras) { hintBeras.textContent = berasStock; hintBeras.className = berasRemaining <= 0 ? 'text-xs font-extrabold text-rose-700 truncate' : 'text-xs font-extrabold text-ink truncate'; }
         if (hintGas) { hintGas.textContent = gasStock; hintGas.className = gasRemaining <= 0 ? 'text-xs font-extrabold text-rose-700 truncate' : 'text-xs font-extrabold text-ink truncate'; }
@@ -8685,21 +8689,21 @@ const INDONESIA_REGIONS = {
         if (berasRemaining <= 0) {
           if (badgeBeras) { badgeBeras.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
           if (cycleBeras) { cycleBeras.textContent = `0 / ${maxBerasCap} • Masa Tunggu (${berasCycleText})`; cycleBeras.className = 'text-xs font-bold text-rose-700 truncate'; }
-          if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
+          if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50 ${isGasTrack ? 'hidden' : ''}`;
         } else {
           if (badgeBeras) badgeBeras.className = 'hidden';
-          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 truncate'; }
-          if (cardBeras) cardBeras.className = `${cardBaseCls} border-amber-200/80 bg-amber-50/30`;
+          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 dark:text-amber-200 truncate'; }
+          if (cardBeras) cardBeras.className = `${cardBaseCls} border-amber-200/80 bg-amber-50/30 ${isGasTrack ? 'hidden' : ''}`;
         }
 
         if (gasRemaining <= 0) {
           if (badgeGas) { badgeGas.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
           if (cycleGas) { cycleGas.textContent = `0 / ${maxGasCap} • Masa Tunggu (${gasCycleText})`; cycleGas.className = 'text-xs font-bold text-rose-700 truncate'; }
-          if (cardGas) cardGas.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
+          if (cardGas) cardGas.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50 ${isGasTrack ? '' : 'hidden'}`;
         } else {
           if (badgeGas) badgeGas.className = 'hidden';
-          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 truncate'; }
-          if (cardGas) cardGas.className = `${cardBaseCls} border-emerald-200/80 bg-emerald-50/30`;
+          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 dark:text-emerald-200 truncate'; }
+          if (cardGas) cardGas.className = `${cardBaseCls} border-emerald-200/80 bg-emerald-50/30 ${isGasTrack ? '' : 'hidden'}`;
         }
       }
 
@@ -8713,13 +8717,26 @@ const INDONESIA_REGIONS = {
       const kk = state.record.kkInput;
       if (kk.length !== 16) return;
 
-      const existing = state.customers.find((c) => c.no_kk === kk);
-      const stats = existing
-        ? getCustomerQuotaStats(kk)
-        : {
-            beras: { remaining: Number(state.settings.maxBerasPerCycle) || 5 },
-            gas: { remaining: Number(state.settings.maxGasPerCycle) || 5 },
-          };
+      const isGasTrack = state.record.trackMode === 'gas';
+      let stats;
+      if (isGasTrack) {
+        const existingGas = (state.gasCustomers || []).find((c) => c.nik === kk);
+        const gStats = existingGas
+          ? getGasQuotaStatsByNik(kk)
+          : { gas: { remaining: 1 } };
+        stats = {
+          beras: { remaining: 0 },
+          gas: { remaining: gStats.gas.remaining },
+        };
+      } else {
+        const existing = state.customers.find((c) => c.no_kk === kk);
+        stats = existing
+          ? getCustomerQuotaStats(kk)
+          : {
+              beras: { remaining: Number(state.settings.maxBerasPerCycle) || 5 },
+              gas: { remaining: 0 },
+            };
+      }
 
       if (type === 'beras') {
         const maxAllowed = stats.beras.remaining;
