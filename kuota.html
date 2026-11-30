@@ -463,13 +463,13 @@
       const berasBadge = document.getElementById('kiosk-beras-badge');
       const berasLabelText = document.getElementById('kiosk-beras-label-text');
 
-      berasUsed.textContent = `Terpakai: ${beras.used} / ${beras.max} karung`;
+      berasUsed.textContent = `Terpakai: ${beras.used} / ${beras.max} pack`;
       berasLabelText.textContent = formatItemLabel(beras);
 
       if (Number(beras.remaining) === 0) {
         berasCard.className = 'p-3.5 rounded-2xl border border-rose-200 bg-rose-50/70 transition-all';
         berasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300';
-        berasBadge.textContent = '0 karung (Habis)';
+        berasBadge.textContent = '0 pack (Habis)';
       } else {
         berasCard.className = 'p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 transition-all';
         berasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
