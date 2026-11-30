@@ -43,20 +43,40 @@
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Pengambilan Pelanggan</span>
       </h2>
       <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xl mx-auto">
-        Ketikkan 4 digit terakhir Nomor Kartu Keluarga (KK) Anda di bawah ini untuk melihat sisa kuota Beras 5kg dan Gas LPG 3kg secara real-time.
+        Pilih jenis pengecekan di bawah: gunakan <strong class="text-amber-300">No. KK</strong> untuk kuota Beras 5kg (30 hari) atau <strong class="text-emerald-300">NIK KTP</strong> untuk kuota Gas LPG 3kg (7 hari).
       </p>
     </div>
 
     <!-- SEARCH / CEK KUOTA CARD -->
     <div class="max-w-xl w-full mx-auto bg-slate-800/90 rounded-3xl p-5 sm:p-7 border border-slate-700/80 shadow-2xl backdrop-blur-xl space-y-4">
+      <!-- Switcher Jalur Cek Publik -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-900/90 border border-slate-700/80">
+        <button
+          type="button"
+          id="pub-tab-beras"
+          onclick="switchPublicTrack('beras')"
+          class="py-2.5 px-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+        >
+          Beras 5kg (No. KK)
+        </button>
+        <button
+          type="button"
+          id="pub-tab-gas"
+          onclick="switchPublicTrack('gas')"
+          class="py-2.5 px-3 rounded-xl text-slate-300 hover:text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+        >
+          Gas LPG 3kg (NIK KTP)
+        </button>
+      </div>
+
       <form id="form-cek-kuota" onsubmit="handleCekKuota(event)" class="space-y-4">
-        <div>
+        <div id="pub-panel-beras">
           <div class="flex items-center justify-between mb-2">
             <label for="input-token" class="text-xs font-bold text-slate-300 uppercase tracking-wider">
               4 Digit Terakhir Nomor KK
             </label>
-            <span class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              <i data-lucide="hash" class="w-3 h-3"></i> Hanya 4 Angka
+            <span class="text-[11px] text-amber-400 font-semibold flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+              <i data-lucide="hash" class="w-3 h-3"></i> Siklus 30 Hari
             </span>
           </div>
           <div class="relative">
@@ -68,16 +88,42 @@
               pattern="[0-9]*"
               maxlength="4"
               placeholder="0000"
-              required
               autocomplete="off"
-              autofocus
               oninput="handleInputDigits(this)"
               onpaste="handlePasteDigits(event)"
-              class="w-full py-4 px-4 rounded-2xl bg-slate-900/95 border-2 border-slate-700 text-white placeholder-slate-600 font-mono text-3xl sm:text-4xl font-black text-center tracking-[0.4em] sm:tracking-[0.5em] focus:outline-hidden focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 transition shadow-inner"
+              class="w-full py-4 px-4 rounded-2xl bg-slate-900/95 border-2 border-slate-700 text-white placeholder-slate-600 font-mono text-3xl sm:text-4xl font-black text-center tracking-[0.4em] sm:tracking-[0.5em] focus:outline-hidden focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 transition shadow-inner"
             />
           </div>
           <p class="text-[11px] text-slate-400 mt-2 text-center">
-            Ketik 4 angka paling belakang pada No. Kartu Keluarga Anda (format standar: <strong class="text-emerald-400 font-mono">0000</strong>)
+            Ketik 4 angka paling belakang pada No. Kartu Keluarga Anda (format standar: <strong class="text-amber-400 font-mono">0000</strong>)
+          </p>
+        </div>
+
+        <div id="pub-panel-gas" class="hidden">
+          <div class="flex items-center justify-between mb-2">
+            <label for="input-nik" class="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              16 Digit NIK KTP Pembeli
+            </label>
+            <span class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+              <i data-lucide="flame" class="w-3 h-3"></i> Siklus 7 Hari
+            </span>
+          </div>
+          <div class="relative">
+            <input
+              type="tel"
+              id="input-nik"
+              name="nik"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="16"
+              placeholder="3201012345670001"
+              autocomplete="off"
+              oninput="this.value = this.value.replace(/\D/g, '').slice(0, 16)"
+              class="w-full py-4 px-4 rounded-2xl bg-slate-900/95 border-2 border-slate-700 text-white placeholder-slate-600 font-mono text-xl sm:text-2xl font-black text-center tracking-wider focus:outline-hidden focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 transition shadow-inner"
+            />
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2 text-center">
+            Masukkan lengkap <strong class="text-emerald-400">16 digit NIK KTP</strong> untuk memeriksa jatah 1 tabung Gas LPG 3kg per 7 hari
           </p>
         </div>
 
@@ -123,7 +169,7 @@
         <div class="space-y-1">
           <h3 class="text-sm font-bold text-white">Gas LPG 3kg</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Maksimal <strong class="text-emerald-300">5 tabung per KK</strong> dalam 1 siklus pengambilan 30 hari.
+            Maksimal <strong class="text-emerald-300">1 tabung per NIK KTP</strong> dalam 1 siklus bergulir 7 hari.
           </p>
         </div>
       </div>
@@ -189,8 +235,50 @@
       }
     }
 
+    let publicTrackMode = 'beras';
+
+    function switchPublicTrack(mode) {
+      publicTrackMode = mode === 'gas' ? 'gas' : 'beras';
+      const tabBeras = document.getElementById('pub-tab-beras');
+      const tabGas = document.getElementById('pub-tab-gas');
+      const panelBeras = document.getElementById('pub-panel-beras');
+      const panelGas = document.getElementById('pub-panel-gas');
+      if (publicTrackMode === 'gas') {
+        tabBeras.className = 'py-2.5 px-3 rounded-xl text-slate-300 hover:text-white font-bold text-xs sm:text-sm transition cursor-pointer';
+        tabGas.className = 'py-2.5 px-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer';
+        panelBeras.classList.add('hidden');
+        panelGas.classList.remove('hidden');
+        document.getElementById('input-nik')?.focus();
+      } else {
+        tabBeras.className = 'py-2.5 px-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer';
+        tabGas.className = 'py-2.5 px-3 rounded-xl text-slate-300 hover:text-white font-bold text-xs sm:text-sm transition cursor-pointer';
+        panelBeras.classList.remove('hidden');
+        panelGas.classList.add('hidden');
+        document.getElementById('input-token')?.focus();
+      }
+    }
+
     function handleCekKuota(e) {
       e.preventDefault();
+      const lastTs = Number(sessionStorage.getItem('kiosk_last_check_ts')) || 0;
+      if (Date.now() - lastTs < 3000) {
+        alert('Mohon tunggu 3 detik sebelum melakukan pengecekan ulang.');
+        return;
+      }
+
+      if (publicTrackMode === 'gas') {
+        const nikInput = document.getElementById('input-nik');
+        const nikVal = (nikInput ? nikInput.value : '').replace(/\D/g, '').trim();
+        if (nikVal.length !== 16) {
+          alert('Mohon masukkan lengkap 16 digit NIK KTP Anda.');
+          if (nikInput) nikInput.focus();
+          return;
+        }
+        sessionStorage.setItem('kiosk_last_check_ts', String(Date.now()));
+        window.location.href = '/kuota?nik=' + encodeURIComponent(nikVal);
+        return;
+      }
+
       const input = document.getElementById('input-token');
       let val = (input ? input.value : '').replace(/\D/g, '').trim();
       if (!val) {
@@ -206,18 +294,6 @@
         return;
       }
 
-      const btn = document.getElementById('btn-submit');
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mencari Data Pelanggan...</span>`;
-        safeCreateIcons();
-      }
-
-      const lastTs = Number(sessionStorage.getItem('kiosk_last_check_ts')) || 0;
-      if (Date.now() - lastTs < 3000) {
-        alert('Mohon tunggu 3 detik sebelum melakukan pengecekan ulang.');
-        return;
-      }
       sessionStorage.setItem('kiosk_last_check_ts', String(Date.now()));
       window.location.href = '/kuota?id=' + encodeURIComponent(val);
     }

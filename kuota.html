@@ -214,6 +214,7 @@
     const KIOSK_TIMEOUT_MS = 2800;
 
     let currentToken = '';
+    let currentNik = '';
     let lastQuotaPayload = null;
 
     function getKioskSupabaseConfig() {
@@ -250,6 +251,103 @@
         return `Pemulihan kuota: ${dateText} (${daysLeft} hr)`;
       }
       return `Kuota Baru: ${dateText} (${daysLeft} hr)`;
+    }
+
+    function getNikFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const rawNik = (params.get('nik') || '').replace(/\D/g, '');
+      if (rawNik.length === 16) {
+        try {
+          sessionStorage.setItem('kiosk_active_nik', rawNik);
+          sessionStorage.removeItem('kiosk_active_token');
+          window.history.replaceState(null, '', '/kuota');
+        } catch (e) {}
+        return rawNik;
+      }
+      if (params.get('t') || params.get('token') || params.get('id')) {
+        try { sessionStorage.removeItem('kiosk_active_nik'); } catch (e) {}
+        return '';
+      }
+      try {
+        const stored = (sessionStorage.getItem('kiosk_active_nik') || '').replace(/\D/g, '');
+        return stored.length === 16 ? stored : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function fetchPublicGasQuotaByNik(nik) {
+      const cleanNik = String(nik || '').replace(/\D/g, '');
+      if (cleanNik.length !== 16) {
+        return { status: 'ERR_INVALID_NIK', message: 'NIK KTP harus tepat 16 digit angka.' };
+      }
+      const { url, key } = getKioskSupabaseConfig();
+      if (!url || !key) {
+        const cfgErr = new Error('Konfigurasi runtime config.js (Supabase URL / Anon Key) belum tersedia.');
+        cfgErr.code = 'CONFIG_MISSING';
+        throw cfgErr;
+      }
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), KIOSK_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(`${url}/rest/v1/rpc/get_public_gas_quota_by_nik`, {
+          method: 'POST',
+          headers: {
+            'apikey': key,
+            'Authorization': `Bearer ${key}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ p_nik: cleanNik }),
+          signal: controller ? controller.signal : undefined,
+        });
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        return await res.json();
+      } finally {
+        if (timerId) clearTimeout(timerId);
+      }
+    }
+
+    function renderGasNikQuotaData(payload) {
+      lastQuotaPayload = payload;
+      const revAlert = document.getElementById('kiosk-revoked-alert');
+      if (revAlert) revAlert.classList.add('hidden');
+
+      const titleEl = document.getElementById('kiosk-status-title');
+      if (titleEl) titleEl.textContent = 'Status Kuota Gas LPG 3kg (NIK KTP)';
+
+      const refDateEl = document.getElementById('kiosk-ref-date');
+      if (refDateEl) {
+        const refText = payload.reference_date ? formatShortDateID(payload.reference_date) : 'Hari ini';
+        refDateEl.textContent = `Referensi: ${refText} • Siklus bergulir 7 hari (1 tabung/minggu)`;
+      }
+
+      const berasCard = document.getElementById('kiosk-beras-card');
+      if (berasCard) berasCard.classList.add('hidden');
+
+      const gas = payload.gas || { used: 0, remaining: 1, max: 1, days_left: 7, recovery_date: null };
+      const gasCard = document.getElementById('kiosk-gas-card');
+      const gasUsed = document.getElementById('kiosk-gas-used');
+      const gasBadge = document.getElementById('kiosk-gas-badge');
+      const gasLabelText = document.getElementById('kiosk-gas-label-text');
+
+      gasUsed.textContent = `Terpakai: ${gas.used} / 1 tabung (Siklus 7 Hari)`;
+      gasLabelText.textContent = formatItemLabel(gas);
+
+      if (Number(gas.remaining) === 0) {
+        gasCard.className = 'p-3.5 rounded-2xl border border-rose-200 bg-rose-50/70 transition-all';
+        gasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300';
+        gasBadge.textContent = '0 tabung (Masa Tunggu)';
+      } else {
+        gasCard.className = 'p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 transition-all';
+        gasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        gasBadge.textContent = '1 tabung (Tersedia)';
+      }
+
+      document.getElementById('view-loading').classList.add('hidden');
+      document.getElementById('view-error').classList.add('hidden');
+      document.getElementById('view-exit').classList.add('hidden');
+      document.getElementById('view-content').classList.remove('hidden');
+      safeCreateIcons();
     }
 
     function getTokenFromURL() {
@@ -436,6 +534,23 @@
     }
 
     async function init() {
+      currentNik = getNikFromURL();
+      if (currentNik) {
+        try {
+          const gasPayload = await fetchPublicGasQuotaByNik(currentNik);
+          if (gasPayload && gasPayload.status === 'OK') {
+            renderGasNikQuotaData(gasPayload);
+          } else if (gasPayload && gasPayload.status === 'RATE_LIMITED') {
+            showKioskErrorView('Batas Pengecekan Sementara', gasPayload.message || 'Silakan tunggu 1 menit.');
+          } else {
+            showKioskErrorView('NIK Tidak Valid', (gasPayload && gasPayload.message) || 'Pastikan NIK KTP 16 digit.');
+          }
+        } catch (err) {
+          showKioskErrorView('Kendala Koneksi Server', 'Gagal memeriksa kuota Gas. Periksa koneksi internet Anda.');
+        }
+        return;
+      }
+
       currentToken = getTokenFromURL();
       if (!currentToken) {
         showKioskErrorView(
@@ -471,6 +586,13 @@
       safeCreateIcons();
 
       try {
+        if (currentNik) {
+          const gasPayload = await fetchPublicGasQuotaByNik(currentNik);
+          if (gasPayload && gasPayload.status === 'OK') {
+            renderGasNikQuotaData(gasPayload);
+          }
+          return;
+        }
         const payload = await fetchPublicKioskQuota(currentToken);
         applyKioskPayload(payload);
       } catch (err) {

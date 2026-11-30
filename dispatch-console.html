@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catat Kuota KK â€” Pencatatan No. KK, Siklus 30 Hari &amp; Stok Gudang</title>
+  <title>Catat Kuota KK — Pencatatan No. KK, Siklus 30 Hari &amp; Stok Gudang</title>
   <script>
     (function () {
       try {
@@ -1451,7 +1451,7 @@
                 <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-ink">Saldo Stok Gudang</h3>
-                    <button type="button" id="btn-dash-manage-warehouse" onclick="switchTab('warehouse')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Kelola Gudang â†’</button>
+                    <button type="button" id="btn-dash-manage-warehouse" onclick="switchTab('warehouse')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Kelola Gudang →</button>
                   </div>
       
                   <div class="divide-y divide-slate-100">
@@ -1512,7 +1512,7 @@
                 <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-ink">Aktivitas Terakhir</h3>
-                    <button type="button" id="btn-dash-view-all" onclick="switchTab('history')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Lihat Semua â†’</button>
+                    <button type="button" id="btn-dash-view-all" onclick="switchTab('history')" class="px-2.5 py-1 -mr-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition cursor-pointer">Lihat Semua →</button>
                   </div>
                   <div id="dash-recent-activity" class="divide-y divide-slate-100"></div>
                 </div>
@@ -1521,12 +1521,49 @@
       
             <section id="tab-view-record" class="tab-view hidden animate-fade-in w-full space-y-2.5">
 
-        <!-- LANGKAH 1: IDENTITAS KARTU KELUARGA (3-WAY SMART LOOKUP + MASKING) -->
+        <!-- PEMILIH JALUR TRANSAKSI TERPISAH (BERAS NO. KK 30 HARI vs GAS NIK KTP 7 HARI) -->
+        <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-2 sm:p-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="btn-track-beras"
+              onclick="switchRecordTrackMode('beras')"
+              class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/90 text-slate-900 font-bold text-left transition cursor-pointer"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span class="text-xs sm:text-sm font-extrabold truncate">Beras 5kg (No. KK)</span>
+                </div>
+                <p class="text-[11px] font-semibold text-amber-900/80 truncate mt-0.5">Siklus 30 Hari • Maks. 5 Karung</p>
+              </div>
+              <span id="badge-track-beras-active" class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-extrabold uppercase shrink-0">Aktif</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-track-gas"
+              onclick="switchRecordTrackMode('gas')"
+              class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/60 text-slate-700 font-bold text-left transition cursor-pointer"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                  <span class="text-xs sm:text-sm font-extrabold truncate">Gas LPG 3kg (NIK KTP)</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-500 truncate mt-0.5">Siklus 7 Hari • Maks. 1 Tabung</p>
+              </div>
+              <span id="badge-track-gas-active" class="hidden px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[10px] font-extrabold uppercase shrink-0">Aktif</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LANGKAH 1: IDENTITAS PENERIMA (NO. KK UNTUK BERAS / NIK KTP UNTUK GAS) -->
         <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-3.5 sm:px-4 sm:py-3">
           <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200/80">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-6 h-6 rounded-lg bg-brand-dark text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">1</span>
-              <h2 id="record-step1-title" class="text-sm sm:text-base font-extrabold tracking-tight text-ink">Identitas Kartu Keluarga</h2>
+              <h2 id="record-step1-title" class="text-sm sm:text-base font-extrabold tracking-tight text-ink">Identitas Kartu Keluarga (Beras)</h2>
             </div>
             <span id="kk-digit-counter" role="status" aria-live="polite" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 shrink-0 whitespace-nowrap">
               Siap Ketik / Scan
@@ -1624,7 +1661,7 @@
             <i data-lucide="octagon-alert" class="w-5 h-5 text-rose-700 shrink-0 mt-0.5 animate-pulse"></i>
             <div class="min-w-0">
               <p class="text-sm font-black text-rose-900">
-                KUOTA SIKLUS 30 HARI HABIS â€” Pengambilan diblokir otomatis
+                KUOTA SIKLUS 30 HARI HABIS — Pengambilan diblokir otomatis
               </p>
               <p id="record-blocked-reset-note" class="text-xs font-semibold text-rose-800 mt-0.5">
                 Jatah Beras dan Gas LPG pada siklus 30 hari berjalan sudah terpenuhi seluruhnya.
@@ -1695,7 +1732,7 @@
 
               <div class="space-y-1.5">
                 <div id="pips-beras" class="flex items-center gap-1.5 pt-0.5" aria-hidden="true"></div>
-                <p id="hint-beras-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - â€¢ Siklus 30 Hari</p>
+                <p id="hint-beras-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - • Siklus 30 Hari</p>
               </div>
             </div>
 
@@ -1752,7 +1789,7 @@
 
               <div class="space-y-1.5">
                 <div id="pips-gas" class="flex items-center gap-1.5 pt-0.5" aria-hidden="true"></div>
-                <p id="hint-gas-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - â€¢ Siklus 30 Hari</p>
+                <p id="hint-gas-cycle" class="text-xs font-semibold text-ink-secondary truncate">Sisa Kuota: - • Siklus 30 Hari</p>
               </div>
             </div>
           </div>
@@ -1792,20 +1829,59 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- TAB 2: DATA KK (COMPACT 5-COLUMN SINGLE ROW + MOBILE CARDS)        -->
+      <!-- TAB 2: DATA PELANGGAN (NO. KK BERAS 30 HARI & NIK GAS 7 HARI)     -->
       <!-- ================================================================= -->
       <section id="tab-view-customers" class="tab-view hidden space-y-4">
         <div class="saas-card bg-white rounded-xl border border-slate-200/90 p-4 sm:p-5 transition-all">
-          <div class="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-200/80">
-            <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-ink truncate">Data Kartu Keluarga</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-slate-200/80">
+            <div class="min-w-0">
+              <h2 id="customers-tab-title" class="text-base sm:text-lg font-extrabold tracking-tight text-ink truncate">Data Kartu Keluarga (Beras 5kg)</h2>
+              <p id="customers-tab-subtitle" class="text-xs text-ink-secondary mt-0.5">Master No. KK penerima Beras 5kg • Siklus 30 hari (maks. 5 karung)</p>
+            </div>
 
             <button
               type="button"
-              onclick="openAddCustomerModal()"
-              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0 whitespace-nowrap"
+              id="btn-open-add-customer"
+              onclick="openAddCustomerModal(state.customerTabTrack)"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0 whitespace-nowrap cursor-pointer"
             >
               <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>Tambah KK</span>
+              <span id="btn-open-add-customer-label">Tambah KK</span>
+            </button>
+          </div>
+
+          <!-- Switcher Master Pelanggan: No. KK (Beras) vs NIK KTP (Gas LPG 3kg) -->
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="btn-cust-track-beras"
+              onclick="switchCustomerTabTrack('beras')"
+              class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/90 text-slate-900 font-bold text-left transition cursor-pointer"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span class="text-xs sm:text-sm font-extrabold truncate">No. KK (Beras 5kg)</span>
+                </div>
+                <p class="text-[11px] font-semibold text-amber-900/80 truncate">Siklus 30 Hari • Maks. 5 Karung</p>
+              </div>
+              <span id="badge-cust-track-beras" class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-extrabold uppercase shrink-0">Aktif</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-cust-track-gas"
+              onclick="switchCustomerTabTrack('gas')"
+              class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/60 text-slate-700 font-bold text-left transition cursor-pointer"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                  <span class="text-xs sm:text-sm font-extrabold truncate">NIK KTP (Gas LPG 3kg)</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-500 truncate">Siklus 7 Hari • Maks. 1 Tabung</p>
+              </div>
+              <span id="badge-cust-track-gas" class="hidden px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[10px] font-extrabold uppercase shrink-0">Aktif</span>
             </button>
           </div>
 
@@ -1843,16 +1919,16 @@
               class="w-full min-h-[42px] px-3 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
             >
               <option value="all">Semua Status Kuota</option>
-              <option value="available">â— Kuota Tersedia</option>
-              <option value="partial">â— Masa Tunggu / Sebagian</option>
-              <option value="exhausted">â— Kuota Habis</option>
+              <option value="available">● Kuota Tersedia</option>
+              <option value="partial">● Masa Tunggu / Sebagian</option>
+              <option value="exhausted">● Kuota Habis</option>
             </select>
           </div>
 
           <!-- DESKTOP VIEW: 5-COLUMN FIXED TABLE (TANPA SCROLL KANAN-KIRI) -->
           <div id="customers-desktop-table-wrapper" class="mt-4 overflow-x-auto rounded-xl border border-slate-200/90 bg-white">
             <table class="w-full table-fixed min-w-[760px] text-left border-collapse">
-              <thead>
+              <thead id="customers-table-head">
                 <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-50">
                   <th class="py-3 px-3.5 w-[27%]">NO. KK &amp; KEPALA KELUARGA</th>
                   <th class="py-3 px-3.5 w-[25%]">ALAMAT</th>
@@ -2038,7 +2114,7 @@
           </div>
           <div>
             <h3 class="text-sm font-extrabold text-ink tracking-tight">Otorisasi Admin</h3>
-            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Admin (4â€“8 digit) untuk mengelola stok</p>
+            <p class="text-xs text-ink-secondary mt-1">Masukkan PIN Admin (4–8 digit) untuk mengelola stok</p>
           </div>
           <div class="space-y-2.5">
             <input
@@ -2137,7 +2213,7 @@
                   onclick="setWarehouseFormType('GI-MANUAL')"
                   class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-ink transition whitespace-nowrap"
                 >
-                  âˆ’ GI Manual (Keluar)
+                  − GI Manual (Keluar)
                 </button>
               </div>
             </div>
@@ -2409,7 +2485,7 @@
             <div id="set-row-pin" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
               <label for="set-admin-pin" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
-                <span>PIN Admin (4â€“8 Digit)</span>
+                <span>PIN Admin (4–8 Digit)</span>
               </label>
               <div id="set-pin-wrap" class="relative flex items-center w-full">
                 <input
@@ -2540,7 +2616,7 @@
                   id="acct-mgmt-password"
                   minlength="6"
                   autocomplete="new-password"
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••"
                   class="w-full min-h-[40px] px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
@@ -2821,7 +2897,7 @@
             id="auth-password-input"
             required
             autocomplete="current-password"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2907,7 +2983,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2920,7 +2996,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2972,7 +3048,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -2985,7 +3061,7 @@
             required
             minlength="6"
             autocomplete="new-password"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -3121,7 +3197,7 @@
                       <p id="qr-card-header-title" class="text-[10px] font-black uppercase tracking-wider text-white" style="color: #ffffff !important; margin: 0;">KARTU KENDALI KUOTA</p>
                     </div>
                     <span class="text-[8px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full bg-white/20 text-white shadow-2xs" style="background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;">
-                      BERAS 5KG â€¢ GAS 3KG
+                      BERAS 5KG • GAS 3KG
                     </span>
                   </div>
 
@@ -3200,7 +3276,7 @@
 
               <!-- Garis Lipat Tengah (Hanya Tampil Saat Dicetak pada Kertas A4) -->
               <div id="print-fold-guide" class="text-[8px] text-slate-400 text-center my-3 font-mono tracking-tight hidden">
-                âœ‚ï¸ - - - - - - - - - - - - LIPAT DI SINI - - - - - - - - - - - - âœ‚ï¸
+                ✂️ - - - - - - - - - - - - LIPAT DI SINI - - - - - - - - - - - - ✂️
               </div>
 
               <!-- ========================================================= -->
@@ -3266,7 +3342,7 @@
 
             <!-- Panduan Potong Luar (Hanya Muncul Saat Print A4) -->
             <p class="print-cut-line text-[8px] text-slate-400 text-center mt-3 font-mono tracking-tight hidden">
-              âœ‚ï¸ Standar Ukuran KTP/ATM (85.6mm x 53.98mm) â€” Gunting batas luar lalu lipat menjadi dua
+              ✂️ Standar Ukuran KTP/ATM (85.6mm x 53.98mm) — Gunting batas luar lalu lipat menjadi dua
             </p>
           </div>
         </div>
@@ -3517,7 +3593,7 @@
         <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600"></i>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">Tambah Kartu Keluarga Baru</h3>
+            <h3 id="modal-add-cust-title" class="text-sm sm:text-base font-bold text-slate-900">Tambah Kartu Keluarga Baru</h3>
           </div>
           <button type="button" onclick="closeAddCustomerModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
             <i data-lucide="x" class="w-4 h-4"></i>
@@ -3525,9 +3601,29 @@
         </div>
 
         <div class="p-4 sm:p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+          <!-- Switcher Jalur Pendaftaran di dalam Modal -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button
+              type="button"
+              id="modal-track-btn-beras"
+              onclick="setModalAddTrack('beras')"
+              class="py-2 px-2.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+            >
+              No. KK (Beras 5kg)
+            </button>
+            <button
+              type="button"
+              id="modal-track-btn-gas"
+              onclick="setModalAddTrack('gas')"
+              class="py-2 px-2.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition cursor-pointer"
+            >
+              NIK KTP (Gas LPG 3kg)
+            </button>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="new-kk-number" class="block text-xs font-bold text-slate-700 mb-1">
+              <label id="modal-add-cust-id-label" for="new-kk-number" class="block text-xs font-bold text-slate-700 mb-1">
                 Nomor KK (16 Digit Angka) <span class="text-rose-500">*</span>
               </label>
               <input
@@ -3543,7 +3639,7 @@
             </div>
 
             <div>
-              <label for="new-kk-name" class="block text-xs font-bold text-slate-700 mb-1">
+              <label id="modal-add-cust-name-label" for="new-kk-name" class="block text-xs font-bold text-slate-700 mb-1">
                 Nama Kepala Keluarga <span class="text-rose-500">*</span>
               </label>
               <input
@@ -5297,8 +5393,12 @@ const INDONESIA_REGIONS = {
       currentTab: (() => { try { const t = sessionStorage.getItem('catatkuota_active_tab'); return ['dashboard', 'record', 'customers', 'history', 'warehouse', 'settings'].includes(t) ? t : 'dashboard'; } catch (e) { return 'dashboard'; } })(),
       dashboardPeriod: 'today',
       viewMode: 'desktop',
+      customerTabTrack: 'beras', // 'beras' (No. KK • 30 Hari) | 'gas' (NIK KTP • 7 Hari)
+      modalAddTrack: 'beras',
+      gasCustomers: (() => { try { const g = JSON.parse(localStorage.getItem('catatkuota_gas_customers_v1') || '[]'); return Array.isArray(g) ? g : []; } catch (e) { return []; } })(),
       revealedRows: {},
       record: {
+        trackMode: 'beras', // 'beras' (No. KK • 30 Hari) | 'gas' (NIK KTP • 7 Hari)
         kkInput: '',
         searchText: '',
         revealKKInput: false,
@@ -5420,7 +5520,7 @@ const INDONESIA_REGIONS = {
 
     function formatKKMasked(kk) {
       if (!kk || kk.length < 16) return kk || '-';
-      return `${kk.slice(0, 4)} â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ ${kk.slice(12, 16)}`;
+      return `${kk.slice(0, 4)} •••• •••• ${kk.slice(12, 16)}`;
     }
 
     function formatCustomerFullAddress(cust) {
@@ -5447,22 +5547,22 @@ const INDONESIA_REGIONS = {
       if (!cust) return '-';
       let rtRwMasked = '';
       if (cust.rt && cust.rw) {
-        rtRwMasked = `RT ${cust.rt}/â€¢â€¢â€¢`;
+        rtRwMasked = `RT ${cust.rt}/•••`;
       } else if (cust.rt) {
         rtRwMasked = `RT ${cust.rt}`;
       }
       let maskedDetail = '';
       if (cust.detail) {
         maskedDetail = cust.detail
-          .replace(/RT\s*(\d+)\s*\/\s*\d+/gi, 'RT $1/â€¢â€¢â€¢')
-          .replace(/BLOK\s*[A-Z0-9-]+/gi, 'BLOK â€¢â€¢');
+          .replace(/RT\s*(\d+)\s*\/\s*\d+/gi, 'RT $1/•••')
+          .replace(/BLOK\s*[A-Z0-9-]+/gi, 'BLOK ••');
       }
       const prefix = [maskedDetail, rtRwMasked].filter(Boolean).join(', ');
       if (prefix) {
-        return `${prefix}, â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢`;
+        return `${prefix}, ••••••••`;
       }
       if (cust.desa) {
-        return `${cust.desa}, â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢`;
+        return `${cust.desa}, ••••••••`;
       }
       return 'ALAMAT DISEMBUNYIKAN';
     }
@@ -5739,7 +5839,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'beras',
           qty: 5,
-          ref: 'AHMAD SUPRIYADI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0001)',
+          ref: 'AHMAD SUPRIYADI (3201 •••• •••• 0001)',
           logId: 'LOG-1001',
         },
         {
@@ -5748,7 +5848,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'gas',
           qty: 5,
-          ref: 'AHMAD SUPRIYADI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0001)',
+          ref: 'AHMAD SUPRIYADI (3201 •••• •••• 0001)',
           logId: 'LOG-1001',
         },
         {
@@ -5757,7 +5857,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'beras',
           qty: 5,
-          ref: 'SITI AMINAH (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0002)',
+          ref: 'SITI AMINAH (3201 •••• •••• 0002)',
           logId: 'LOG-1002',
         },
         {
@@ -5766,7 +5866,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'gas',
           qty: 2,
-          ref: 'SITI AMINAH (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0002)',
+          ref: 'SITI AMINAH (3201 •••• •••• 0002)',
           logId: 'LOG-1003',
         },
         {
@@ -5775,7 +5875,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'beras',
           qty: 2,
-          ref: 'RATNA DEWI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0004)',
+          ref: 'RATNA DEWI (3201 •••• •••• 0004)',
           logId: 'LOG-1004',
         },
         {
@@ -5784,7 +5884,7 @@ const INDONESIA_REGIONS = {
           type: 'GI-WARGA',
           item: 'gas',
           qty: 3,
-          ref: 'RATNA DEWI (3201 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 0004)',
+          ref: 'RATNA DEWI (3201 •••• •••• 0004)',
           logId: 'LOG-1005',
         },
       ];
@@ -6859,15 +6959,20 @@ const INDONESIA_REGIONS = {
     // dari hari ini. Model ini disebut "siklus 30 hari per item" dan sesuai
     // dengan label UI yang dipakai aplikasi.
     // =========================================================================
-    function computeItemCycleStatusFromLogs(logsList, noKK, itemType, refDateISO = state.simDate) {
-      const cycleDays = Math.max(1, Number(state.settings.cycleDays) || 30);
-      const maxQuota = itemType === 'beras'
-        ? (Number(state.settings.maxBerasPerCycle) || 5)
-        : (Number(state.settings.maxGasPerCycle) || 5);
-      const qtyKey = itemType === 'beras' ? 'qty_beras' : 'qty_gas';
+    function computeItemCycleStatusFromLogs(logsList, identifier, itemType, refDateISO = state.simDate) {
+      const isGas = itemType === 'gas';
+      const cycleDays = isGas ? 7 : Math.max(1, Number(state.settings.cycleDays) || 30);
+      const maxQuota = isGas ? 1 : (Number(state.settings.maxBerasPerCycle) || 5);
+      const qtyKey = isGas ? 'qty_gas' : 'qty_beras';
 
       const customerLogs = (logsList || [])
-        .filter((l) => l.no_kk === noKK && (Number(l[qtyKey]) || 0) > 0 && l.date <= refDateISO)
+        .filter((l) => {
+          if (!l || l.status === 'CANCELLED' || l.status === 'REFUNDED' || l.status === 'CONFLICT_RECONCILIATION_REQUIRED') return false;
+          const matchId = isGas
+            ? (l.nik === identifier || (!l.nik && l.no_kk === identifier))
+            : (l.no_kk === identifier);
+          return matchId && (Number(l[qtyKey]) || 0) > 0 && l.date <= refDateISO;
+        })
         .sort((a, b) => a.date.localeCompare(b.date));
 
       let cycleStartISO = null;
@@ -6929,8 +7034,16 @@ const INDONESIA_REGIONS = {
       };
     }
 
-    function getItemCycleStatus(noKK, itemType, refDateISO = state.simDate) {
-      return computeItemCycleStatusFromLogs(state.logs, noKK, itemType, refDateISO);
+    function getItemCycleStatus(identifier, itemType, refDateISO = state.simDate) {
+      return computeItemCycleStatusFromLogs(state.logs, identifier, itemType, refDateISO);
+    }
+
+    function getGasQuotaStatsByNik(nik, refDateISO = state.simDate) {
+      const gas = getItemCycleStatus(nik, 'gas', refDateISO);
+      return {
+        gas,
+        isExhausted: gas.remaining === 0,
+      };
     }
 
     function getCustomerQuotaStats(noKK, refDateISO = state.simDate) {
@@ -7400,7 +7513,7 @@ const INDONESIA_REGIONS = {
       
             const priceBanner = document.getElementById('dash-price-banner');
             if (priceBanner) {
-              priceBanner.textContent = `HARGA JUAL: Beras ${formatRupiahID(hargaBeras)} â€¢ Gas ${formatRupiahID(hargaGas)}`;
+              priceBanner.textContent = `HARGA JUAL: Beras ${formatRupiahID(hargaBeras)} • Gas ${formatRupiahID(hargaGas)}`;
             }
       
             document.querySelectorAll('.dash-period-btn').forEach((btn) => {
@@ -7513,10 +7626,10 @@ const INDONESIA_REGIONS = {
               if (berasBarEl) { berasBarEl.style.width = `${berasPct}%`; berasBarEl.className = 'h-full bg-amber-400 transition-all duration-300'; }
               if (pGas > pBeras) {
                 if (topNameEl) topNameEl.textContent = 'Gas LPG 3kg';
-                if (topBadgeEl) topBadgeEl.textContent = `Terlaris â€¢ ${gasPct}%`;
+                if (topBadgeEl) topBadgeEl.textContent = `Terlaris • ${gasPct}%`;
               } else if (pBeras > pGas) {
                 if (topNameEl) topNameEl.textContent = 'Beras 5kg';
-                if (topBadgeEl) topBadgeEl.textContent = `Terlaris â€¢ ${berasPct}%`;
+                if (topBadgeEl) topBadgeEl.textContent = `Terlaris • ${berasPct}%`;
               } else {
                 if (topNameEl) topNameEl.textContent = 'Seimbang';
                 if (topBadgeEl) topBadgeEl.textContent = '50% : 50%';
@@ -7546,7 +7659,7 @@ const INDONESIA_REGIONS = {
                   ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200'
                   : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
               }
-              setTxt('dash-stock-beras-est', avgBeras > 0 ? `Estimasi cukup Â±${Math.max(1, Math.floor(wh.berasStock / avgBeras))} hari` : 'Belum ada pemakaian 7 hari');
+              setTxt('dash-stock-beras-est', avgBeras > 0 ? `Estimasi cukup ±${Math.max(1, Math.floor(wh.berasStock / avgBeras))} hari` : 'Belum ada pemakaian 7 hari');
       
               setTxt('dash-stock-gas-val', `${wh.gasStock} pcs`);
               const gBadge = document.getElementById('dash-stock-gas-badge');
@@ -7556,7 +7669,7 @@ const INDONESIA_REGIONS = {
                   ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200'
                   : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
               }
-              setTxt('dash-stock-gas-est', avgGas > 0 ? `Estimasi cukup Â±${Math.max(1, Math.floor(wh.gasStock / avgGas))} hari` : 'Belum ada pemakaian 7 hari');
+              setTxt('dash-stock-gas-est', avgGas > 0 ? `Estimasi cukup ±${Math.max(1, Math.floor(wh.gasStock / avgGas))} hari` : 'Belum ada pemakaian 7 hari');
             }
       
             // Aktivitas Terakhir
@@ -7572,15 +7685,15 @@ const INDONESIA_REGIONS = {
                 recentEl.innerHTML = sortedLogs.map((l) => {
                   const qB = Number(l.qty_beras) || 0;
                   const qG = Number(l.qty_gas) || 0;
-                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 whitespace-nowrap">Gas LPG 3kg â€¢ ${qG}</span>` : '';
-                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 whitespace-nowrap">Beras 5kg â€¢ ${qB}</span>` : '';
+                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 whitespace-nowrap">Gas LPG 3kg • ${qG}</span>` : '';
+                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 whitespace-nowrap">Beras 5kg • ${qB}</span>` : '';
                   const syncHtml = l.is_dirty
                     ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 whitespace-nowrap">Lokal</span>'
                     : '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 whitespace-nowrap">Tersinkron</span>';
                   return `
                     <div class="py-2.5 flex items-center justify-between gap-2 min-w-0">
                       <div class="flex items-center gap-2 min-w-0 flex-1">
-                        <span class="font-mono text-xs font-bold text-ink-secondary shrink-0">${escapeHtml(l.time || '--:--')} â€¢</span>
+                        <span class="font-mono text-xs font-bold text-ink-secondary shrink-0">${escapeHtml(l.time || '--:--')} •</span>
                         <span class="text-xs font-extrabold text-ink truncate">${escapeHtml(l.nama || '-')}</span>
                       </div>
                       <div class="flex items-center gap-1.5 shrink-0">
@@ -7758,6 +7871,13 @@ const INDONESIA_REGIONS = {
       syncKKInputVisual();
     }
 
+    function switchRecordTrackMode(mode) {
+      const nextMode = mode === 'gas' ? 'gas' : 'beras';
+      if (state.record.trackMode === nextMode) return;
+      state.record.trackMode = nextMode;
+      clearActiveKK();
+    }
+
     function clearActiveKK() {
       state.record.kkInput = '';
       state.record.searchText = '';
@@ -7785,7 +7905,7 @@ const INDONESIA_REGIONS = {
       }
       const trimmed = sanitized.trim();
 
-      if (state.record.kkInput.length === 16 && trimmed.includes('â€¢')) {
+      if (state.record.kkInput.length === 16 && trimmed.includes('•')) {
         return;
       }
 
@@ -7820,20 +7940,24 @@ const INDONESIA_REGIONS = {
       renderRecordTab();
 
       const q = trimmed.toUpperCase();
-      const matches = state.customers.filter(
-        (c) =>
-          c.nama.includes(q) ||
-          c.no_kk.endsWith(q) ||
-          c.no_kk.includes(q) ||
+      const isGasTrack = state.record.trackMode === 'gas';
+      const sourceList = isGasTrack ? (state.gasCustomers || []) : (state.customers || []);
+      const matches = sourceList.filter((c) => {
+        const idVal = isGasTrack ? (c.nik || '') : (c.no_kk || '');
+        return (
+          (c.nama && c.nama.includes(q)) ||
+          idVal.endsWith(q) ||
+          idVal.includes(q) ||
           (c.member_id && c.member_id.includes(q))
-      );
+        );
+      });
 
       if (!dropdown) return;
       if (matches.length === 0) {
         dropdown.innerHTML = `
           <div class="p-3 text-xs text-slate-500 flex items-center justify-between">
-            <span>Tidak ditemukan pelanggan dengan kata kunci "<strong>${escapeHtml(q)}</strong>".</span>
-            <span class="text-[11px] text-emerald-700 font-semibold">Ketik 16 digit No. KK untuk daftar baru</span>
+            <span>Tidak ditemukan ${isGasTrack ? 'pembeli Gas' : 'pelanggan'} dengan kata kunci "<strong>${escapeHtml(q)}</strong>".</span>
+            <span class="text-[11px] text-emerald-700 font-semibold">Ketik 16 digit ${isGasTrack ? 'NIK KTP' : 'No. KK'} untuk daftar baru</span>
           </div>
         `;
         dropdown.classList.remove('hidden');
@@ -7843,20 +7967,38 @@ const INDONESIA_REGIONS = {
       dropdown.innerHTML = matches
         .slice(0, 6)
         .map((c) => {
-          const stats = getCustomerQuotaStats(c.no_kk);
+          const idVal = isGasTrack ? c.nik : c.no_kk;
+          if (isGasTrack) {
+            const gStats = getGasQuotaStatsByNik(idVal);
+            return `
+              <button
+                type="button"
+                onclick="selectCustomerFromSmartLookup('${escapeHtml(idVal)}')"
+                class="w-full px-3.5 py-2.5 text-left hover:bg-emerald-50/80 flex items-center justify-between gap-2 transition"
+              >
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(c.nama)}</p>
+                  <p class="font-mono text-[11px] text-slate-500 truncate">NIK ${formatKKMasked(idVal)} • ${escapeHtml(formatCustomerMaskedAddress(c))}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold ${gStats.gas.remaining > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">Gas:${gStats.gas.remaining}/1 (7h)</span>
+                </div>
+              </button>
+            `;
+          }
+          const stats = getCustomerQuotaStats(idVal);
           return `
             <button
               type="button"
-              onclick="selectCustomerFromSmartLookup('${escapeHtml(c.no_kk)}')"
+              onclick="selectCustomerFromSmartLookup('${escapeHtml(idVal)}')"
               class="w-full px-3.5 py-2.5 text-left hover:bg-emerald-50/80 flex items-center justify-between gap-2 transition"
             >
               <div class="min-w-0">
                 <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(c.nama)}</p>
-                <p class="font-mono text-[11px] text-slate-500 truncate">${formatKKMasked(c.no_kk)} â€¢ ${escapeHtml(formatCustomerMaskedAddress(c))}</p>
+                <p class="font-mono text-[11px] text-slate-500 truncate">${formatKKMasked(idVal)} • ${escapeHtml(formatCustomerMaskedAddress(c))}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold bg-amber-100 text-amber-800">B:${stats.beras.remaining}</span>
-                <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold bg-emerald-100 text-emerald-800">G:${stats.gas.remaining}</span>
+                <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold bg-amber-100 text-amber-800">Beras:${stats.beras.remaining}/5</span>
               </div>
             </button>
           `;
@@ -7876,18 +8018,98 @@ const INDONESIA_REGIONS = {
       renderRecordTab();
     }
 
-    function selectQuickCustomer(noKK) {
+    function selectQuickCustomer(idVal, trackMode) {
+      if (trackMode === 'gas' || trackMode === 'beras') {
+        state.record.trackMode = trackMode;
+      }
       switchTab('record');
-      selectCustomerFromSmartLookup(noKK);
+      selectCustomerFromSmartLookup(idVal);
     }
 
     function renderRecordTab() {
       syncKKInputVisual();
       const isMobileLayout = state.viewMode === 'mobile' || window.innerWidth < 768;
+      const isGasTrack = state.record.trackMode === 'gas';
+
+      const btnBeras = document.getElementById('btn-track-beras');
+      const btnGas = document.getElementById('btn-track-gas');
+      const badgeBerasAct = document.getElementById('badge-track-beras-active');
+      const badgeGasAct = document.getElementById('badge-track-gas-active');
+      const step1Title = document.getElementById('record-step1-title');
+      const inputEl = document.getElementById('record-kk-input');
+      const cardItemBeras = document.getElementById('card-item-beras');
+      const cardItemGas = document.getElementById('card-item-gas');
+      const itemsGrid = document.getElementById('record-items-grid');
+
+      if (btnBeras && btnGas) {
+        if (isGasTrack) {
+          btnBeras.className = 'flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50/60 text-slate-700 font-bold text-left transition cursor-pointer';
+          btnGas.className = 'flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/90 text-slate-900 font-bold text-left transition cursor-pointer';
+          if (badgeBerasAct) badgeBerasAct.classList.add('hidden');
+          if (badgeGasAct) badgeGasAct.classList.remove('hidden');
+        } else {
+          btnBeras.className = 'flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/90 text-slate-900 font-bold text-left transition cursor-pointer';
+          btnGas.className = 'flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/60 text-slate-700 font-bold text-left transition cursor-pointer';
+          if (badgeBerasAct) badgeBerasAct.classList.remove('hidden');
+          if (badgeGasAct) badgeGasAct.classList.add('hidden');
+        }
+      }
+
+      if (step1Title) {
+        step1Title.textContent = isGasTrack
+          ? 'Identitas Pembeli Gas (NIK KTP • Siklus 7 Hari)'
+          : 'Identitas Kartu Keluarga (Beras • Siklus 30 Hari)';
+      }
+      if (inputEl) {
+        inputEl.placeholder = isGasTrack
+          ? 'Ketik 16 digit NIK KTP, Nama, atau 4 digit akhir...'
+          : 'Ketik 16 digit No. KK, Nama, atau 4 digit akhir...';
+      }
+      if (cardItemBeras) cardItemBeras.classList.toggle('hidden', isGasTrack);
+      if (cardItemGas) cardItemGas.classList.toggle('hidden', !isGasTrack);
+      if (itemsGrid) itemsGrid.className = 'grid grid-cols-1 gap-3';
 
       const quickPickEl = document.getElementById('record-quick-pick-list');
       if (quickPickEl) {
-        if (state.customers.length === 0) {
+        if (isGasTrack) {
+          const gasList = state.gasCustomers || [];
+          if (gasList.length === 0) {
+            quickPickEl.innerHTML = `<span class="text-xs text-slate-500 italic">Belum ada data NIK Gas tersimpan.</span>`;
+          } else {
+            quickPickEl.innerHTML = gasList
+              .slice(0, 6)
+              .map((c) => {
+                const gStats = getGasQuotaStatsByNik(c.nik);
+                const isSelected = state.record.kkInput === c.nik;
+                const statusDot = gStats.isExhausted ? 'bg-rose-600' : 'bg-emerald-600';
+                const shortTag = gStats.isExhausted
+                  ? `Habis (${gStats.gas.daysLeft}h)`
+                  : `Gas:${gStats.gas.remaining}/1`;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectQuickCustomer('${c.nik}')"
+                    class="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                      isSelected
+                        ? 'bg-brand text-white border-brand shadow-sm'
+                        : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300'
+                    }"
+                  >
+                    <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : statusDot}"></span>
+                    <span>${escapeHtml(c.nama)}</span>
+                    <span class="font-mono text-xs px-1.5 py-0.5 rounded-full font-bold ${
+                      isSelected
+                        ? 'bg-brand-dark text-white'
+                        : gStats.isExhausted
+                          ? 'bg-status-danger-bg text-status-danger-text'
+                          : 'bg-status-ok-bg text-status-ok-text'
+                    }">${shortTag}</span>
+                  </button>
+                `;
+              })
+              .join('');
+          }
+        } else if (state.customers.length === 0) {
           quickPickEl.innerHTML = `<span class="text-xs text-slate-500 italic">Belum ada data KK tersimpan.</span>`;
         } else {
           quickPickEl.innerHTML = state.customers
@@ -7895,14 +8117,10 @@ const INDONESIA_REGIONS = {
             .map((c) => {
               const stats = getCustomerQuotaStats(c.no_kk);
               const isSelected = state.record.kkInput === c.no_kk;
-              const statusDot = stats.isFullyExhausted
-                ? 'bg-rose-600'
-                : stats.isPartiallyExhausted
-                  ? 'bg-amber-600'
-                  : 'bg-emerald-600';
-              const shortTag = stats.isFullyExhausted
-                ? `Habis (${Math.min(stats.beras.daysLeft, stats.gas.daysLeft)}h)`
-                : `B:${stats.beras.remaining} G:${stats.gas.remaining}`;
+              const statusDot = stats.beras.remaining === 0 ? 'bg-rose-600' : 'bg-emerald-600';
+              const shortTag = stats.beras.remaining === 0
+                ? `Habis (${stats.beras.daysLeft}h)`
+                : `Beras:${stats.beras.remaining}/5`;
 
               return `
                 <button
@@ -7919,11 +8137,9 @@ const INDONESIA_REGIONS = {
                   <span class="font-mono text-xs px-1.5 py-0.5 rounded-full font-bold ${
                     isSelected
                       ? 'bg-brand-dark text-white'
-                      : stats.isFullyExhausted
+                      : stats.beras.remaining === 0
                         ? 'bg-status-danger-bg text-status-danger-text'
-                        : stats.isPartiallyExhausted
-                          ? 'bg-status-warn-bg text-status-warn-text'
-                          : 'bg-status-ok-bg text-status-ok-text'
+                        : 'bg-status-ok-bg text-status-ok-text'
                   }">${shortTag}</span>
                 </button>
               `;
@@ -7932,18 +8148,26 @@ const INDONESIA_REGIONS = {
         }
       }
 
-      const kk = state.record.kkInput;
-      const isCompleteKK = kk.length === 16;
-      const existingCustomer = isCompleteKK ? state.customers.find((c) => c.no_kk === kk) : null;
-      const pendingOutboxCust = isCompleteKK
+      const idVal = state.record.kkInput;
+      const isCompleteID = idVal.length === 16;
+      const existingCustomer = isCompleteID
+        ? (isGasTrack
+            ? (state.gasCustomers || []).find((c) => c.nik === idVal)
+            : (state.customers || []).find((c) => c.no_kk === idVal))
+        : null;
+      const pendingOutboxCust = isCompleteID
         ? (typeof OutboxManager !== 'undefined' && OutboxManager.getEntries
-            ? OutboxManager.getEntries().find((item) => item.type === 'register_customer' && item.payload && item.payload.p_no_kk === kk && item.status !== 'failed_terminal')
+            ? OutboxManager.getEntries().find((item) =>
+                isGasTrack
+                  ? (item.type === 'register_gas_customer' && item.payload && item.payload.p_nik === idVal && item.status !== 'failed_terminal')
+                  : (item.type === 'register_customer' && item.payload && item.payload.p_no_kk === idVal && item.status !== 'failed_terminal')
+              )
             : null)
         : null;
       const statusArea = document.getElementById('record-customer-status-area');
       const stockSummary = getWarehouseStockSummary();
 
-      if (!isCompleteKK) {
+      if (!isCompleteID) {
         statusArea.innerHTML = '';
         setRecordItemsDisabledState({
           berasRemaining: 0,
@@ -7951,14 +8175,198 @@ const INDONESIA_REGIONS = {
           berasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.berasStock,
           gasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.gasStock,
           berasCycleText: `Siklus ${state.settings.cycleDays} hari dari beli pertama`,
-          gasCycleText: `Siklus ${state.settings.cycleDays} hari dari beli pertama`,
+          gasCycleText: 'Siklus 7 hari dari beli terakhir (maks. 1 tabung)',
           isLocked: true,
         });
-        document.getElementById('record-quota-hint').textContent = 'Pilih atau ketik 16 digit No. KK dulu';
+        document.getElementById('record-quota-hint').textContent = isGasTrack
+          ? 'Pilih atau ketik 16 digit NIK KTP dulu'
+          : 'Pilih atau ketik 16 digit No. KK dulu';
         document.getElementById('record-quota-blocked-banner').classList.add('hidden');
         updateRecordSummaryBar(0, 0);
         return;
       }
+
+      if (isGasTrack) {
+        if (existingCustomer) {
+          const gStats = getGasQuotaStatsByNik(idVal);
+          statusArea.innerHTML = `
+            <div class="px-3 py-2 rounded-xl ${
+              gStats.isExhausted
+                ? 'bg-rose-50/90 border border-status-danger-border'
+                : 'bg-emerald-50/70 border border-status-ok-border'
+            } flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 animate-fade-in">
+              <div class="flex items-center gap-2.5 min-w-0 lg:w-[36%] shrink-0">
+                <div class="w-9 h-9 rounded-lg ${gStats.isExhausted ? 'bg-rose-600' : 'bg-brand'} text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="${gStats.isExhausted ? 'shield-alert' : 'user-check'}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md text-xs font-bold uppercase ${
+                      gStats.isExhausted ? 'bg-status-danger-bg text-status-danger-text' : 'bg-status-ok-bg text-status-ok-text'
+                    }">NIK Terdaftar</span>
+                    <span class="font-mono text-xs font-bold text-slate-700">${formatKKMasked(existingCustomer.nik)}</span>
+                  </div>
+                  <h3 class="text-sm font-extrabold text-ink mt-0.5 truncate">${escapeHtml(existingCustomer.nama)}</h3>
+                  <p class="text-xs text-ink-secondary truncate">${escapeHtml(formatCustomerMaskedAddress(existingCustomer))}</p>
+                </div>
+              </div>
+
+              <div class="flex-1 min-w-0 pt-2 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-200/60 lg:pl-3">
+                <div class="px-3 py-2.5 rounded-xl bg-white/95 border ${gStats.gas.remaining === 0 ? 'border-status-danger-border bg-rose-50/60' : 'border-status-ok-border'} flex items-center min-h-[50px]">
+                  <div class="flex items-center gap-2.5 min-w-0 w-full">
+                    ${getGasMaterialSVG('w-5 h-5 shrink-0 text-lime-700')}
+                    <div class="min-w-0 flex-1">
+                      ${
+                        gStats.gas.remaining > 0
+                          ? `<p class="text-xs font-bold text-ink leading-tight">Kuota Gas 7 Hari: <span class="text-brand-dark font-extrabold">Tersedia 1 Tabung</span></p>
+                             <p class="text-xs font-medium text-ink-secondary leading-tight mt-0.5">Aturan: 1 tabung per 7 hari bergulir</p>`
+                          : `<p class="text-xs font-bold text-rose-700 leading-tight">Kuota Gas 7 Hari: 0 (Sudah Terpakai)</p>
+                             <p class="text-xs font-semibold text-rose-700 leading-tight mt-0.5">Bisa beli lagi mulai ${formatShortDateID(gStats.gas.nextCycleDate)} (${gStats.gas.daysLeft} hari lagi)</p>`
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const blockedBanner = document.getElementById('record-quota-blocked-banner');
+          const blockedNote = document.getElementById('record-blocked-reset-note');
+          if (gStats.isExhausted) {
+            blockedBanner.classList.remove('hidden');
+            if (blockedNote) {
+              blockedNote.textContent = `NIK ini sudah membeli 1 tabung Gas LPG 3kg dalam 7 hari terakhir. Dapat membeli kembali pada ${formatShortDateID(gStats.gas.nextCycleDate)}.`;
+            }
+          } else {
+            blockedBanner.classList.add('hidden');
+          }
+
+          document.getElementById('record-quota-hint').textContent = `Sisa jatah Gas: ${gStats.gas.remaining} Tabung (Siklus 7 Hari)`;
+          setRecordItemsDisabledState({
+            berasRemaining: 0,
+            gasRemaining: gStats.gas.remaining,
+            berasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.berasStock,
+            gasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.gasStock,
+            berasCycleText: 'Khusus jalur No. KK',
+            gasCycleText: gStats.gas.hasActiveCycle
+              ? `Pulih ${formatShortDateID(gStats.gas.nextCycleDate)} (7 Hari)`
+              : 'Siklus 7 Hari (Maks. 1 Tabung)',
+            isLocked: false,
+          });
+          updateRecordSummaryBar(0, gStats.gas.remaining);
+        } else if (pendingOutboxCust) {
+          const custName = (pendingOutboxCust.payload && pendingOutboxCust.payload.p_nama) || 'WARGA';
+          statusArea.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-300 space-y-2 animate-fade-in">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-amber-200 text-amber-900">NIK MENUNGGU SINKRONISASI</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(custName)} (NIK ${formatKKMasked(idVal)})</h3>
+                </div>
+                <button type="button" onclick="syncWithSupabase()" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold">Sinkronkan</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('record-quota-blocked-banner').classList.add('hidden');
+          setRecordItemsDisabledState({
+            berasRemaining: 0,
+            gasRemaining: 0,
+            berasStock: stockSummary.berasStock,
+            gasStock: stockSummary.gasStock,
+            berasCycleText: '-',
+            gasCycleText: 'Menunggu Sinkronisasi Cloud',
+            isLocked: true,
+          });
+          updateRecordSummaryBar(0, 0);
+        } else {
+          const defReg = getDefaultRegionHierarchy();
+          if (!state.record.newCustomerProv) {
+            state.record.newCustomerProv = defReg.prov;
+            state.record.newCustomerKab = defReg.kab;
+            state.record.newCustomerKec = defReg.kec;
+            state.record.newCustomerDesa = defReg.desa;
+          }
+
+          statusArea.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2.5 animate-fade-in">
+              <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="user-plus" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-200/80 text-emerald-900">NIK Baru (Gas LPG)</span>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">Pendaftaran Otomatis Pembeli Gas Baru</h3>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Pembeli (Sesuai KTP) <span class="text-rose-500">*</span></label>
+                  <input
+                    type="text"
+                    id="inline-new-name"
+                    value="${escapeHtml(state.record.newCustomerName)}"
+                    oninput="this.value = this.value.toUpperCase(); state.record.newCustomerName = this.value; updateRecordSummaryBar(0, 1);"
+                    placeholder="CONTOH: SITI AMINAH"
+                    class="auto-uppercase w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Provinsi</label>
+                  <select id="inline-reg-prov" onchange="onRegionSelectChange('inline', 'prov')" class="w-full px-2.5 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-800"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Kabupaten / Kota</label>
+                  <select id="inline-reg-kab" onchange="onRegionSelectChange('inline', 'kab')" class="w-full px-2.5 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-800"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Kecamatan</label>
+                  <select id="inline-reg-kec" onchange="onRegionSelectChange('inline', 'kec')" class="w-full px-2.5 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-800"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Desa / Kelurahan</label>
+                  <select id="inline-reg-desa" onchange="state.record.newCustomerDesa = this.value" class="w-full px-2.5 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-800"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Detail Jalan / RT-RW</label>
+                  <input
+                    type="text"
+                    id="inline-new-detail"
+                    value="${escapeHtml(state.record.newCustomerDetail)}"
+                    oninput="this.value = this.value.toUpperCase(); state.record.newCustomerDetail = this.value;"
+                    placeholder="JL. MELATI NO. 10, RT 01/02"
+                    class="auto-uppercase w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+              </div>
+            </div>
+          `;
+
+          populateRegionDropdowns('inline', {
+            prov: state.record.newCustomerProv,
+            kab: state.record.newCustomerKab,
+            kec: state.record.newCustomerKec,
+            desa: state.record.newCustomerDesa,
+          });
+
+          document.getElementById('record-quota-blocked-banner').classList.add('hidden');
+          document.getElementById('record-quota-hint').textContent = 'Sisa jatah Gas: 1 Tabung (Siklus 7 Hari)';
+          setRecordItemsDisabledState({
+            berasRemaining: 0,
+            gasRemaining: 1,
+            berasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.berasStock,
+            gasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.gasStock,
+            berasCycleText: '-',
+            gasCycleText: 'Belum mulai siklus 7 hari',
+            isLocked: false,
+          });
+          updateRecordSummaryBar(0, 1);
+        }
+        safeCreateIcons();
+        return;
+      }
+
+      const kk = idVal;
 
       if (existingCustomer) {
         const stats = getCustomerQuotaStats(kk);
@@ -8054,7 +8462,7 @@ const INDONESIA_REGIONS = {
         if (stats.isFullyExhausted) {
           blockedBanner.classList.remove('hidden');
           if (blockedNote) {
-            blockedNote.textContent = `Beras (${stats.beras.contextualLabel}) â€¢ Gas LPG (${stats.gas.contextualLabel}).`;
+            blockedNote.textContent = `Beras (${stats.beras.contextualLabel}) • Gas LPG (${stats.gas.contextualLabel}).`;
           }
         } else {
           blockedBanner.classList.add('hidden');
@@ -8066,18 +8474,16 @@ const INDONESIA_REGIONS = {
 
         setRecordItemsDisabledState({
           berasRemaining: stats.beras.remaining,
-          gasRemaining: stats.gas.remaining,
+          gasRemaining: 0,
           berasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.berasStock,
           gasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.gasStock,
           berasCycleText: stats.beras.hasActiveCycle
             ? (stats.beras.remaining > 0 ? `Pulih ${formatShortDateID(stats.beras.lastValidDate)}` : `Kuota Baru ${formatShortDateID(stats.beras.nextCycleDate)}`)
             : `Siklus ${state.settings.cycleDays} Hari`,
-          gasCycleText: stats.gas.hasActiveCycle
-            ? (stats.gas.remaining > 0 ? `Pulih ${formatShortDateID(stats.gas.lastValidDate)}` : `Kuota Baru ${formatShortDateID(stats.gas.nextCycleDate)}`)
-            : `Siklus ${state.settings.cycleDays} Hari`,
+          gasCycleText: 'Gunakan tab Gas LPG 3kg (NIK KTP)',
           isLocked: false,
         });
-        updateRecordSummaryBar(stats.beras.remaining, stats.gas.remaining);
+        updateRecordSummaryBar(stats.beras.remaining, 0);
       } else if (pendingOutboxCust) {
         const custName = (pendingOutboxCust.payload && pendingOutboxCust.payload.p_nama) || (pendingOutboxCust.metadata && pendingOutboxCust.metadata.nama) || 'WARGA';
         const desa = (pendingOutboxCust.payload && pendingOutboxCust.payload.p_desa) || '';
@@ -8212,14 +8618,14 @@ const INDONESIA_REGIONS = {
 
         setRecordItemsDisabledState({
           berasRemaining: bMax,
-          gasRemaining: gMax,
+          gasRemaining: 0,
           berasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.berasStock,
           gasStock: stockSummary.stockRestricted ? 'Validasi Server' : stockSummary.gasStock,
           berasCycleText: 'Belum mulai siklus',
-          gasCycleText: 'Belum mulai siklus',
+          gasCycleText: 'Gunakan tab Gas LPG 3kg (NIK KTP)',
           isLocked: false,
         });
-        updateRecordSummaryBar(bMax, gMax);
+        updateRecordSummaryBar(bMax, 0);
       }
 
       safeCreateIcons();
@@ -8266,8 +8672,8 @@ const INDONESIA_REGIONS = {
         if (badgeGas) badgeGas.className = 'hidden';
         if (pipsBeras) pipsBeras.innerHTML = idleDot.repeat(maxBerasCap);
         if (pipsGas) pipsGas.innerHTML = idleDot.repeat(maxGasCap);
-        if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - â€¢ Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
-        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - â€¢ Siklus ${state.settings.cycleDays} Hari`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
         if (cardBeras) cardBeras.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
         if (cardGas) cardGas.className = `${cardBaseCls} border-slate-200 bg-slate-50/80`;
       } else {
@@ -8278,21 +8684,21 @@ const INDONESIA_REGIONS = {
 
         if (berasRemaining <= 0) {
           if (badgeBeras) { badgeBeras.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeBeras.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
-          if (cycleBeras) { cycleBeras.textContent = `0 / ${maxBerasCap} â€¢ Masa Tunggu (${berasCycleText})`; cycleBeras.className = 'text-xs font-bold text-rose-700 truncate'; }
+          if (cycleBeras) { cycleBeras.textContent = `0 / ${maxBerasCap} • Masa Tunggu (${berasCycleText})`; cycleBeras.className = 'text-xs font-bold text-rose-700 truncate'; }
           if (cardBeras) cardBeras.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
         } else {
           if (badgeBeras) badgeBeras.className = 'hidden';
-          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} â€¢ ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 truncate'; }
+          if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: ${berasRemaining} / ${maxBerasCap} • ${berasCycleText}`; cycleBeras.className = 'text-xs font-bold text-amber-900 truncate'; }
           if (cardBeras) cardBeras.className = `${cardBaseCls} border-amber-200/80 bg-amber-50/30`;
         }
 
         if (gasRemaining <= 0) {
           if (badgeGas) { badgeGas.innerHTML = '<i data-lucide="x-circle" class="w-3.5 h-3.5"></i><span>HABIS</span>'; badgeGas.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border'; }
-          if (cycleGas) { cycleGas.textContent = `0 / ${maxGasCap} â€¢ Masa Tunggu (${gasCycleText})`; cycleGas.className = 'text-xs font-bold text-rose-700 truncate'; }
+          if (cycleGas) { cycleGas.textContent = `0 / ${maxGasCap} • Masa Tunggu (${gasCycleText})`; cycleGas.className = 'text-xs font-bold text-rose-700 truncate'; }
           if (cardGas) cardGas.className = `${cardBaseCls} border-status-danger-border bg-rose-50/50`;
         } else {
           if (badgeGas) badgeGas.className = 'hidden';
-          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} â€¢ ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 truncate'; }
+          if (cycleGas) { cycleGas.textContent = `Sisa Kuota: ${gasRemaining} / ${maxGasCap} • ${gasCycleText}`; cycleGas.className = 'text-xs font-bold text-emerald-900 truncate'; }
           if (cardGas) cardGas.className = `${cardBaseCls} border-emerald-200/80 bg-emerald-50/30`;
         }
       }
@@ -8348,11 +8754,16 @@ const INDONESIA_REGIONS = {
     }
 
     function updateRecordSummaryBar(berasRemaining, gasRemaining) {
+      const isGasTrack = state.record.trackMode === 'gas';
       const kk = state.record.kkInput;
       const isCompleteKK = kk.length === 16;
-      const existing = isCompleteKK ? state.customers.find((c) => c.no_kk === kk) : null;
-      const qBeras = state.record.qtyBeras;
-      const qGas = state.record.qtyGas;
+      const existing = isCompleteKK
+        ? (isGasTrack
+            ? (state.gasCustomers || []).find((c) => c.nik === kk)
+            : (state.customers || []).find((c) => c.no_kk === kk))
+        : null;
+      const qBeras = isGasTrack ? 0 : state.record.qtyBeras;
+      const qGas = isGasTrack ? state.record.qtyGas : 0;
       const totalSelected = qBeras + qGas;
 
       const summaryEl = document.getElementById('record-summary-line');
@@ -8396,7 +8807,7 @@ const INDONESIA_REGIONS = {
         if (!existing) {
           saveBtn.disabled = false;
           saveBtn.className = 'w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-sm shadow-sm transition shrink-0';
-          saveBtn.innerHTML = `<i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i><span>Simpan Pendaftaran KK Baru</span>`;
+          saveBtn.innerHTML = `<i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i><span>${isGasTrack ? 'Simpan Pendaftaran NIK Baru' : 'Simpan Pendaftaran KK Baru'}</span>`;
         } else {
           saveBtn.disabled = false;
           saveBtn.className = 'w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 border border-slate-300 font-bold text-sm transition shrink-0';
@@ -8418,14 +8829,253 @@ const INDONESIA_REGIONS = {
         return;
       }
 
-      const kk = state.record.kkInput;
-      const qBeras = Number(state.record.qtyBeras);
-      const qGas = Number(state.record.qtyGas);
+      const isGasTrack = state.record.trackMode === 'gas';
+      const idVal = state.record.kkInput;
+      const qBeras = isGasTrack ? 0 : Number(state.record.qtyBeras);
+      const qGas = isGasTrack ? Number(state.record.qtyGas) : 0;
 
-      if (!/^\d{16}$/.test(kk)) {
-        showToast('Nomor KK harus tepat 16 digit angka.', 'error');
+      if (!/^\d{16}$/.test(idVal)) {
+        showToast(isGasTrack ? 'NIK KTP harus tepat 16 digit angka.' : 'Nomor KK harus tepat 16 digit angka.', 'error');
         return;
       }
+
+      if (isGasTrack) {
+        if (!Number.isInteger(qGas) || qGas < 0 || qGas > 1) {
+          showToast('Pembelian Gas LPG 3kg maksimal 1 tabung per 7 hari.', 'error');
+          return;
+        }
+        let gasCustomer = (state.gasCustomers || []).find((c) => c.nik === idVal);
+        const isNewGasCustomer = !gasCustomer;
+
+        if (isNewGasCustomer) {
+          const newName = (state.record.newCustomerName || '').trim().toUpperCase();
+          if (!newName) {
+            showToast('Nama pembeli wajib diisi untuk NIK baru.', 'error');
+            document.getElementById('inline-new-name')?.focus();
+            return;
+          }
+          const defReg = getDefaultRegionHierarchy();
+          gasCustomer = {
+            member_id: 'GAS-NIK-' + idVal.slice(-6) + '-' + String(Math.floor(1000 + Math.random() * 9000)),
+            nik: idVal,
+            nama: newName,
+            provinsi: state.record.newCustomerProv || defReg.prov,
+            kabupaten: state.record.newCustomerKab || defReg.kab,
+            kecamatan: state.record.newCustomerKec || defReg.kec,
+            desa: state.record.newCustomerDesa || defReg.desa,
+            detail: (state.record.newCustomerDetail || '').trim().toUpperCase(),
+            created_at: new Date().toISOString(),
+          };
+        }
+
+        if (qGas <= 0) {
+          if (!isNewGasCustomer) {
+            showToast('Silakan klik tombol (+) pada Gas LPG 3kg di Langkah 2.', 'warning');
+            return;
+          }
+          openConfirmModal(
+            'Daftarkan NIK Pembeli Gas Baru?',
+            `Daftarkan ${gasCustomer.nama} (NIK ${formatKKMasked(gasCustomer.nik)}) ke basis data cloud tanpa transaksi Gas saat ini?`,
+            async () => {
+              const { url, key } = getSupabaseConfig();
+              const isCloud = Boolean(url && key);
+              if (!Array.isArray(state.gasCustomers)) state.gasCustomers = [];
+              if (isCloud) {
+                try {
+                  const resData = await pushSingleGasCustomerToSupabase(gasCustomer);
+                  if (!state.gasCustomers.some((c) => c.nik === gasCustomer.nik)) {
+                    gasCustomer.is_dirty = false;
+                    if (resData && resData.gas_customer && resData.gas_customer.member_id) {
+                      gasCustomer.member_id = resData.gas_customer.member_id;
+                    }
+                    state.gasCustomers.unshift(gasCustomer);
+                  }
+                  try { localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers)); } catch (e) {}
+                  state.record.newCustomerName = '';
+                  state.record.newCustomerDetail = '';
+                  persistState();
+                  refreshAllUI();
+                  showToast(`Data NIK ${gasCustomer.nama} berhasil didaftarkan ke cloud!`, 'success');
+                } catch (err) {
+                  refreshAllUI();
+                  showToast(`Gagal mendaftarkan NIK: ${err.message || 'Periksa koneksi'}`, 'error');
+                }
+              } else {
+                gasCustomer.is_dirty = true;
+                state.gasCustomers.unshift(gasCustomer);
+                try { localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers)); } catch (e) {}
+                state.record.newCustomerName = '';
+                state.record.newCustomerDetail = '';
+                persistState();
+                refreshAllUI();
+                showToast(`Data NIK ${gasCustomer.nama} disimpan lokal.`, 'info');
+              }
+            }
+          );
+          return;
+        }
+
+        const todayISO = todayLocalISO();
+        const customDateVal = String(document.getElementById('record-tx-date')?.value || '').trim();
+        const isCloud = typeof isCloudModeActive === 'function' && isCloudModeActive();
+        const txDateStr = customDateVal || (isCloud ? todayISO : state.simDate) || todayISO;
+        if (txDateStr > todayISO) {
+          showToast(`Tanggal transaksi (${formatShortDateID(txDateStr)}) tidak boleh melebihi hari ini.`, 'error');
+          return;
+        }
+
+        const gStats = getGasQuotaStatsByNik(idVal, txDateStr);
+        if (qGas > gStats.gas.remaining) {
+          showToast(`NIK ini sudah mengambil Gas dalam 7 hari terakhir! Dapat membeli kembali mulai ${formatShortDateID(gStats.gas.nextCycleDate)}.`, 'error');
+          renderRecordTab();
+          return;
+        }
+
+        const stockGuard = getWarehouseStockSummary();
+        if (!stockGuard.stockRestricted && qGas > stockGuard.gasStock) {
+          showToast(`Stok Gas gudang tidak cukup (tersedia ${stockGuard.gasStock}, diminta ${qGas}).`, 'error');
+          return;
+        }
+
+        openConfirmModal(
+          'Simpan Pencatatan Gas LPG 3kg?',
+          `Konfirmasi pengambilan 1 tabung Gas LPG 3kg untuk ${gasCustomer.nama} (NIK ${formatKKMasked(gasCustomer.nik)}). Siklus 7 hari aktif sejak tanggal transaksi.`,
+          async () => {
+            if (isSubmittingRecord) return;
+            isSubmittingRecord = true;
+            try {
+              const { url, key } = getSupabaseConfig();
+              const isCloudConnected = Boolean(url && key);
+              if (!Array.isArray(state.gasCustomers)) state.gasCustomers = [];
+              if (!state.gasCustomers.some((c) => c.nik === gasCustomer.nik)) {
+                state.gasCustomers.unshift(gasCustomer);
+                try { localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers)); } catch (e) {}
+              }
+
+              const requestId = generateRequestId();
+              const newLogId = generateSecureTxId('LOG');
+              const now = new Date();
+              const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+              const nowISO = now.toISOString();
+              const memberId = gasCustomer.member_id || ('GAS-NIK-' + gasCustomer.nik.slice(-6));
+
+              if (isCloudConnected) {
+                const dispensePayload = {
+                  p_request_id: requestId,
+                  p_no_kk: '',
+                  p_nama: gasCustomer.nama,
+                  p_member_id: memberId,
+                  p_qty_beras: 0,
+                  p_qty_gas: qGas,
+                  p_tx_date: txDateStr,
+                  p_operator_id: state.operatorName || 'OPERATOR',
+                  p_custom_log_id: newLogId,
+                  p_provinsi: gasCustomer.provinsi || '',
+                  p_kabupaten: gasCustomer.kabupaten || '',
+                  p_kecamatan: gasCustomer.kecamatan || '',
+                  p_desa: gasCustomer.desa || '',
+                  p_detail: gasCustomer.detail || '',
+                  p_nik: gasCustomer.nik,
+                };
+                OutboxManager.add('process_quota_dispense', requestId, dispensePayload);
+                OutboxManager.markInFlight(requestId);
+                try {
+                  const rpcResult = await callProcessQuotaDispenseRPC(dispensePayload);
+                  OutboxManager.remove(requestId);
+                  const serverLog = rpcResult.log || {};
+                  const opMeta = getCurrentOperatorMeta();
+                  state.logs.unshift({
+                    id: serverLog.id || newLogId,
+                    request_id: serverLog.request_id || requestId,
+                    operator_id: serverLog.operator_id || opMeta.operator_id,
+                    operator_email: serverLog.operator_email || opMeta.operator_email,
+                    operator_role: serverLog.operator_role || opMeta.operator_role,
+                    date: serverLog.date || txDateStr,
+                    time: resolveDisplayLogTime(serverLog.time, serverLog.created_at || nowISO),
+                    member_id: memberId,
+                    no_kk: '',
+                    nik: gasCustomer.nik,
+                    nama: gasCustomer.nama,
+                    qty_beras: 0,
+                    qty_gas: qGas,
+                    total_pcs: qGas,
+                    status: 'COMPLETED',
+                    revisi_note: '',
+                    created_at: serverLog.created_at || nowISO,
+                    is_dirty: false,
+                  });
+                } catch (err) {
+                  if (isTerminalRpcError(err)) {
+                    OutboxManager.remove(requestId);
+                    showToast(err.message || 'Transaksi Gas ditolak server.', 'error');
+                    return;
+                  }
+                  OutboxManager.markFailed(requestId, err, false);
+                  state.logs.unshift({
+                    id: newLogId,
+                    request_id: requestId,
+                    date: txDateStr,
+                    time: timeStr,
+                    member_id: memberId,
+                    no_kk: '',
+                    nik: gasCustomer.nik,
+                    nama: gasCustomer.nama,
+                    qty_beras: 0,
+                    qty_gas: qGas,
+                    total_pcs: qGas,
+                    status: 'PENDING_SYNC',
+                    revisi_note: '',
+                    created_at: nowISO,
+                    is_dirty: true,
+                  });
+                }
+              } else {
+                state.logs.unshift({
+                  id: newLogId,
+                  request_id: requestId,
+                  date: txDateStr,
+                  time: timeStr,
+                  member_id: memberId,
+                  no_kk: '',
+                  nik: gasCustomer.nik,
+                  nama: gasCustomer.nama,
+                  qty_beras: 0,
+                  qty_gas: qGas,
+                  total_pcs: qGas,
+                  status: 'COMPLETED',
+                  revisi_note: '',
+                  created_at: nowISO,
+                  is_dirty: true,
+                });
+              }
+
+              state.warehouseLogs.unshift({
+                id: `WH-GI-${newLogId}-GAS`,
+                date: txDateStr,
+                type: 'GI-WARGA',
+                item: 'gas',
+                qty: qGas,
+                ref: `${gasCustomer.nama} (NIK ${formatKKMasked(gasCustomer.nik)})`,
+                logId: newLogId,
+                created_at: nowISO,
+                is_dirty: !isCloudConnected,
+              });
+
+              state.record.qtyGas = 0;
+              state.record.newCustomerName = '';
+              state.record.newCustomerDetail = '';
+              persistState();
+              refreshAllUI();
+              showToast(`Transaksi Gas 1 tabung untuk ${gasCustomer.nama} berhasil dicatat!`, 'success');
+            } finally {
+              isSubmittingRecord = false;
+            }
+          }
+        );
+        return;
+      }
+
+      const kk = idVal;
 
       if (!Number.isInteger(qBeras) || qBeras < 0 || !Number.isInteger(qGas) || qGas < 0) {
         showToast('Jumlah Beras dan Gas harus berupa bilangan bulat positif (0 atau lebih).', 'error');
@@ -8658,6 +9308,7 @@ const INDONESIA_REGIONS = {
               p_kecamatan: customer.kecamatan || '',
               p_desa: customer.desa || '',
               p_detail: customer.detail || '',
+              p_nik: null,
             };
             OutboxManager.add('process_quota_dispense', requestId, dispensePayload);
             OutboxManager.markInFlight(requestId);
@@ -9073,12 +9724,86 @@ const INDONESIA_REGIONS = {
       closeAllRowActionMenus();
     }, { passive: true, capture: true });
 
+    function switchCustomerTabTrack(mode) {
+      state.customerTabTrack = mode === 'gas' ? 'gas' : 'beras';
+      const tbody = document.getElementById('customers-table-body');
+      if (tbody) tbody.dataset.lastHtml = '';
+      renderCustomersTab();
+    }
+
     function renderCustomersTab() {
       closeAllRowActionMenus();
+      const isGasTab = state.customerTabTrack === 'gas';
       const searchVal = (document.getElementById('customer-search-input')?.value || '').trim().toUpperCase();
       const statusFilter = document.getElementById('customer-status-filter')?.value || 'all';
 
-      const filtered = state.customers.filter((c) => {
+      const tabTitle = document.getElementById('customers-tab-title');
+      const tabSubtitle = document.getElementById('customers-tab-subtitle');
+      const addBtnLabel = document.getElementById('btn-open-add-customer-label');
+      const searchInput = document.getElementById('customer-search-input');
+      const btnBeras = document.getElementById('btn-cust-track-beras');
+      const btnGas = document.getElementById('btn-cust-track-gas');
+      const badgeBeras = document.getElementById('badge-cust-track-beras');
+      const badgeGas = document.getElementById('badge-cust-track-gas');
+      const thead = document.getElementById('customers-table-head');
+
+      if (btnBeras && btnGas) {
+        if (isGasTab) {
+          btnBeras.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50/60 text-slate-700 font-bold text-left transition cursor-pointer';
+          btnGas.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-50/90 text-slate-900 font-bold text-left transition cursor-pointer';
+          if (badgeBeras) badgeBeras.classList.add('hidden');
+          if (badgeGas) badgeGas.classList.remove('hidden');
+        } else {
+          btnBeras.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/90 text-slate-900 font-bold text-left transition cursor-pointer';
+          btnGas.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/60 text-slate-700 font-bold text-left transition cursor-pointer';
+          if (badgeBeras) badgeBeras.classList.remove('hidden');
+          if (badgeGas) badgeGas.classList.add('hidden');
+        }
+      }
+
+      if (tabTitle) tabTitle.textContent = isGasTab ? 'Data Pembeli Gas LPG 3kg (NIK KTP)' : 'Data Kartu Keluarga (Beras 5kg)';
+      if (tabSubtitle) tabSubtitle.textContent = isGasTab
+        ? 'Master NIK KTP penerima Gas LPG 3kg • Siklus bergulir 7 hari (maks. 1 tabung)'
+        : 'Master No. KK penerima Beras 5kg • Siklus bergulir 30 hari (maks. 5 karung)';
+      if (addBtnLabel) addBtnLabel.textContent = isGasTab ? 'Tambah NIK Gas' : 'Tambah KK';
+      if (searchInput) searchInput.placeholder = isGasTab
+        ? 'Cari NIK KTP, Nama Pembeli, atau 4 digit akhir...'
+        : 'Cari No. KK, Nama, atau 4 digit akhir...';
+
+      if (thead) {
+        thead.innerHTML = isGasTab
+          ? `<tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-50">
+              <th class="py-3 px-3.5 w-[27%]">NIK KTP &amp; NAMA PEMBELI</th>
+              <th class="py-3 px-3.5 w-[27%]">ALAMAT</th>
+              <th class="py-3 px-3.5 w-[20%]">KUOTA GAS (7 HARI)</th>
+              <th class="py-3 px-3.5 w-[14%]">ATURAN SIKLUS</th>
+              <th class="py-3 px-3.5 pr-4 text-left w-[12%]">AKSI</th>
+            </tr>`
+          : `<tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-50">
+              <th class="py-3 px-3.5 w-[27%]">NO. KK &amp; KEPALA KELUARGA</th>
+              <th class="py-3 px-3.5 w-[25%]">ALAMAT</th>
+              <th class="py-3 px-3.5 w-[17%]">KUOTA BERAS</th>
+              <th class="py-3 px-3.5 w-[17%]">KUOTA GAS LPG</th>
+              <th class="py-3 px-3.5 pr-4 text-left w-[14%]">AKSI</th>
+            </tr>`;
+      }
+
+      const sourceRows = isGasTab ? (state.gasCustomers || []) : (state.customers || []);
+      const filtered = sourceRows.filter((c) => {
+        if (isGasTab) {
+          const gStats = getGasQuotaStatsByNik(c.nik);
+          if (statusFilter === 'available' && gStats.isExhausted) return false;
+          if ((statusFilter === 'partial' || statusFilter === 'exhausted') && !gStats.isExhausted) return false;
+          if (!searchVal) return true;
+          const fullAddr = formatCustomerFullAddress(c);
+          return (
+            (c.nama && c.nama.includes(searchVal)) ||
+            (c.nik && (c.nik.includes(searchVal) || c.nik.endsWith(searchVal))) ||
+            fullAddr.includes(searchVal) ||
+            (c.member_id && c.member_id.includes(searchVal))
+          );
+        }
+
         const stats = getCustomerQuotaStats(c.no_kk);
         if (statusFilter === 'available' && !stats.isAllAvailable) return false;
         if (statusFilter === 'partial' && !stats.isPartiallyExhausted) return false;
@@ -9106,7 +9831,7 @@ const INDONESIA_REGIONS = {
         } else {
           searchBadge.classList.remove('hidden');
           if (filtered.length === 0) {
-            searchBadge.textContent = 'âœ• 0 Cocok';
+            searchBadge.textContent = '✕ 0 Cocok';
             searchBadge.className = 'text-xs font-sans font-bold px-2 py-0.5 rounded-md bg-status-danger-bg text-status-danger-text border border-status-danger-border shrink-0 whitespace-nowrap';
           } else if (/[A-Z]/i.test(searchVal)) {
             searchBadge.textContent = `Nama (${filtered.length})`;
@@ -9116,7 +9841,7 @@ const INDONESIA_REGIONS = {
               searchBadge.textContent = `4 Digit (${filtered.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-info-bg text-status-info-text border border-status-info-border shrink-0 whitespace-nowrap';
             } else if (searchVal.length === 16) {
-              searchBadge.textContent = `âœ“ 16 Digit (${filtered.length})`;
+              searchBadge.textContent = `✓ 16 Digit (${filtered.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-ok-bg text-status-ok-text border border-status-ok-border shrink-0 whitespace-nowrap';
             } else {
               searchBadge.textContent = `${searchVal.length} Dig (${filtered.length})`;
@@ -9136,11 +9861,99 @@ const INDONESIA_REGIONS = {
         const emptyHTML = `
           <div class="py-10 text-center text-slate-500">
             <i data-lucide="users" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
-            <p class="text-xs sm:text-sm font-medium">Tidak ada data Kartu Keluarga yang cocok.</p>
+            <p class="text-xs sm:text-sm font-medium">${isGasTab ? 'Tidak ada data NIK Pembeli Gas yang cocok.' : 'Tidak ada data Kartu Keluarga yang cocok.'}</p>
           </div>
         `;
-        if (tbody) tbody.innerHTML = `<tr><td colspan="5">${emptyHTML}</td></tr>`;
+        if (tbody) {
+          tbody.innerHTML = `<tr><td colspan="5">${emptyHTML}</td></tr>`;
+          tbody.dataset.lastHtml = '';
+        }
         if (mobileCards) mobileCards.innerHTML = emptyHTML;
+        safeCreateIcons();
+        return;
+      }
+
+      if (isGasTab) {
+        if (tbody) {
+          const gasRowsHtml = filtered
+            .map((c) => {
+              const gStats = getGasQuotaStatsByNik(c.nik);
+              const displayNik = formatKKMasked(c.nik);
+              const displayAddr = formatCustomerMaskedAddress(c);
+              const gasBadge = gStats.gas.remaining > 0
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-ok-bg text-status-ok-text border border-status-ok-border whitespace-nowrap"><i data-lucide="check-circle-2" class="w-3 h-3"></i>Tersedia (1/1)</span>`
+                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-status-danger-bg text-status-danger-text border border-status-danger-border whitespace-nowrap"><i data-lucide="clock" class="w-3 h-3"></i>Masa Tunggu (0/1)</span>`;
+
+              return `
+                <tr class="hover:bg-slate-50/90 transition align-middle">
+                  <td class="py-3 px-3.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono text-xs font-bold text-slate-800 truncate">${displayNik}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">NIK</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-ink mt-0.5 truncate">${escapeHtml(c.nama)}</p>
+                  </td>
+                  <td class="py-3 px-3.5">
+                    <span class="font-mono text-xs text-ink-secondary leading-snug truncate block w-full">${escapeHtml(displayAddr)}</span>
+                  </td>
+                  <td class="py-3 px-3.5">
+                    <div class="space-y-1 min-w-0">
+                      ${gasBadge}
+                      <p class="text-xs ${gStats.gas.remaining === 0 ? 'text-rose-700 font-semibold' : 'text-ink-secondary font-medium'} leading-tight truncate">
+                        ${gStats.gas.remaining === 0 ? `Pulih ${formatShortDateID(gStats.gas.nextCycleDate)} (${gStats.gas.daysLeft}h)` : 'Siap ambil 1 tabung'}
+                      </p>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3.5 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-bold">7 Hari / 1 Tabung</span>
+                  </td>
+                  <td class="py-3 px-3.5 pr-4 text-left whitespace-nowrap">
+                    <button
+                      type="button"
+                      onclick="selectQuickCustomer('${c.nik}', 'gas')"
+                      title="Catat Pengambilan Gas LPG 3kg"
+                      class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-brand hover:bg-brand-dark text-white font-bold text-xs shadow-sm transition cursor-pointer"
+                    >
+                      <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                      <span>Catat</span>
+                    </button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+          if (tbody.dataset.lastHtml !== gasRowsHtml) {
+            tbody.innerHTML = gasRowsHtml;
+            tbody.dataset.lastHtml = gasRowsHtml;
+          }
+        }
+
+        if (mobileCards) {
+          mobileCards.innerHTML = filtered
+            .map((c) => {
+              const gStats = getGasQuotaStatsByNik(c.nik);
+              return `
+                <div class="rounded-2xl border border-slate-200 bg-white p-3.5 space-y-2.5 shadow-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-bold text-slate-700">NIK ${formatKKMasked(c.nik)}</span>
+                      <h4 class="text-sm font-extrabold text-ink mt-0.5 truncate">${escapeHtml(c.nama)}</h4>
+                      <p class="font-mono text-xs text-ink-secondary truncate mt-0.5">${escapeHtml(formatCustomerMaskedAddress(c))}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="selectQuickCustomer('${c.nik}', 'gas')"
+                      class="px-3 py-1.5 rounded-lg bg-brand text-white font-bold text-xs shrink-0"
+                    >Catat Gas</button>
+                  </div>
+                  <div class="text-xs font-bold ${gStats.gas.remaining > 0 ? 'text-emerald-700' : 'text-rose-700'}">
+                    ${gStats.gas.remaining > 0 ? 'Kuota Gas 7 Hari: Tersedia 1 Tabung' : `Masa Tunggu s/d ${formatShortDateID(gStats.gas.nextCycleDate)} (${gStats.gas.daysLeft}h)`}
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
         safeCreateIcons();
         return;
       }
@@ -9411,7 +10224,40 @@ const INDONESIA_REGIONS = {
       safeCreateIcons();
     }
 
-    function openAddCustomerModal() {
+    function setModalAddTrack(mode) {
+      state.modalAddTrack = mode === 'gas' ? 'gas' : 'beras';
+      const isGas = state.modalAddTrack === 'gas';
+      const titleEl = document.getElementById('modal-add-cust-title');
+      const idLabel = document.getElementById('modal-add-cust-id-label');
+      const nameLabel = document.getElementById('modal-add-cust-name-label');
+      const numInput = document.getElementById('new-kk-number');
+      const nameInput = document.getElementById('new-kk-name');
+      const btnBeras = document.getElementById('modal-track-btn-beras');
+      const btnGas = document.getElementById('modal-track-btn-gas');
+      const submitBtn = document.querySelector('#modal-add-customer button[type="submit"]');
+
+      if (btnBeras && btnGas) {
+        if (isGas) {
+          btnBeras.className = 'py-2 px-2.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition cursor-pointer';
+          btnGas.className = 'py-2 px-2.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs transition cursor-pointer';
+        } else {
+          btnBeras.className = 'py-2 px-2.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs transition cursor-pointer';
+          btnGas.className = 'py-2 px-2.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition cursor-pointer';
+        }
+      }
+      if (titleEl) titleEl.textContent = isGas ? 'Tambah Pembeli Gas Baru (NIK KTP)' : 'Tambah Kartu Keluarga Baru';
+      if (idLabel) idLabel.innerHTML = isGas
+        ? 'NIK KTP (16 Digit Angka) <span class="text-rose-500">*</span>'
+        : 'Nomor KK (16 Digit Angka) <span class="text-rose-500">*</span>';
+      if (nameLabel) nameLabel.innerHTML = isGas
+        ? 'Nama Pembeli (Sesuai KTP) <span class="text-rose-500">*</span>'
+        : 'Nama Kepala Keluarga <span class="text-rose-500">*</span>';
+      if (numInput) numInput.placeholder = isGas ? '3201012345670001' : '3201011205880005';
+      if (nameInput) nameInput.placeholder = isGas ? 'SITI AMINAH' : 'BUDI SANTOSO';
+      if (submitBtn) submitBtn.textContent = isGas ? 'Simpan Data NIK Gas' : 'Simpan Data KK';
+    }
+
+    function openAddCustomerModal(trackMode) {
       document.getElementById('new-kk-number').value = '';
       document.getElementById('new-kk-name').value = '';
       const phoneEl = document.getElementById('new-kk-phone');
@@ -9420,6 +10266,7 @@ const INDONESIA_REGIONS = {
       if (document.getElementById('modal-reg-rw')) document.getElementById('modal-reg-rw').value = '';
       document.getElementById('modal-reg-detail').value = '';
       populateRegionDropdowns('modal', getDefaultRegionHierarchy());
+      setModalAddTrack(trackMode || state.customerTabTrack || 'beras');
       document.getElementById('modal-add-customer').classList.remove('hidden');
       safeCreateIcons();
     }
@@ -9440,7 +10287,8 @@ const INDONESIA_REGIONS = {
         showToast(`Akses Ditolak: Peran '${authSession.role || 'tanpa role'}' tidak memiliki wewenang registrasi pelanggan. Hubungi administrator.`, 'error');
         return;
       }
-      const no_kk = document.getElementById('new-kk-number').value.replace(/\D/g, '');
+      const isGasModal = state.modalAddTrack === 'gas';
+      const idVal = document.getElementById('new-kk-number').value.replace(/\D/g, '');
       const nama = document.getElementById('new-kk-name').value.trim().toUpperCase();
       const no_hp = (document.getElementById('new-kk-phone')?.value || '').trim();
       const provinsi = document.getElementById('modal-reg-prov').value.trim().toUpperCase();
@@ -9451,10 +10299,77 @@ const INDONESIA_REGIONS = {
       const rw = (document.getElementById('modal-reg-rw')?.value || '').trim();
       const detail = document.getElementById('modal-reg-detail').value.trim().toUpperCase();
 
-      if (!/^\d{16}$/.test(no_kk)) {
-        showToast('Nomor KK harus tepat 16 digit angka.', 'error');
+      if (!/^\d{16}$/.test(idVal)) {
+        showToast(isGasModal ? 'NIK KTP harus tepat 16 digit angka.' : 'Nomor KK harus tepat 16 digit angka.', 'error');
         return;
       }
+
+      if (isGasModal) {
+        if (!nama) {
+          showToast('Nama pembeli wajib diisi.', 'error');
+          return;
+        }
+        if (!Array.isArray(state.gasCustomers)) state.gasCustomers = [];
+        if (state.gasCustomers.some((c) => c.nik === idVal)) {
+          showToast('NIK KTP tersebut sudah terdaftar di master Gas.', 'error');
+          return;
+        }
+        const rtRwPrefix = (rt || rw) ? `RT ${rt || '-'}/RW ${rw || '-'} ` : '';
+        const waPrefix = no_hp ? `[WA: ${no_hp}] ` : '';
+        const composedDetail = `${waPrefix}${rtRwPrefix}${detail}`.trim();
+
+        const newGasCust = {
+          member_id: 'GAS-NIK-' + idVal.slice(-6) + '-' + String(Math.floor(1000 + Math.random() * 9000)),
+          nik: idVal,
+          nama,
+          no_hp,
+          provinsi,
+          kabupaten,
+          kecamatan,
+          desa,
+          rt,
+          rw,
+          detail: composedDetail,
+          created_at: new Date().toISOString(),
+        };
+
+        const { url, key } = getSupabaseConfig();
+        const isCloud = Boolean(url && key);
+        if (isCloud) {
+          try {
+            const resData = await pushSingleGasCustomerToSupabase(newGasCust);
+            if (!state.gasCustomers.some((c) => c.nik === newGasCust.nik)) {
+              newGasCust.is_dirty = false;
+              if (resData && resData.gas_customer && resData.gas_customer.member_id) {
+                newGasCust.member_id = resData.gas_customer.member_id;
+              }
+              state.gasCustomers.unshift(newGasCust);
+            }
+            try { localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers)); } catch (e) {}
+            state.customerTabTrack = 'gas';
+            persistState();
+            closeAddCustomerModal();
+            refreshAllUI();
+            showToast(`Data NIK Gas atas nama ${nama} berhasil didaftarkan ke cloud.`, 'success');
+          } catch (err) {
+            closeAddCustomerModal();
+            refreshAllUI();
+            showToast(`Gagal mendaftarkan NIK Gas: ${err.message || 'Periksa koneksi'}`, 'error');
+          }
+        } else {
+          newGasCust.is_dirty = true;
+          state.gasCustomers.unshift(newGasCust);
+          try { localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers)); } catch (e) {}
+          state.customerTabTrack = 'gas';
+          persistState();
+          closeAddCustomerModal();
+          refreshAllUI();
+          showToast(`Data NIK Gas atas nama ${nama} disimpan lokal.`, 'info');
+        }
+        return;
+      }
+
+      const no_kk = idVal;
       if (!nama) {
         showToast('Nama Kepala Keluarga wajib diisi.', 'error');
         return;
@@ -9801,10 +10716,14 @@ const INDONESIA_REGIONS = {
         if (cycleFilter === 'expired' && !isExpired) return false;
 
         if (!searchVal) return true;
+        const kkStr = String(l.no_kk || '');
+        const nikStr = String(l.nik || '');
         return (
-          l.nama.includes(searchVal) ||
-          l.no_kk.includes(searchVal) ||
-          l.no_kk.endsWith(searchVal) ||
+          (l.nama && l.nama.includes(searchVal)) ||
+          kkStr.includes(searchVal) ||
+          kkStr.endsWith(searchVal) ||
+          nikStr.includes(searchVal) ||
+          nikStr.endsWith(searchVal) ||
           (l.operator_email && String(l.operator_email).toUpperCase().includes(searchVal)) ||
           (l.operator_role && String(l.operator_role).toUpperCase().includes(searchVal))
         );
@@ -9831,7 +10750,7 @@ const INDONESIA_REGIONS = {
         } else {
           searchBadge.classList.remove('hidden');
           if (filteredLogs.length === 0) {
-            searchBadge.textContent = 'âœ• 0 Cocok';
+            searchBadge.textContent = '✕ 0 Cocok';
             searchBadge.className = 'text-xs font-sans font-bold px-2 py-0.5 rounded-md bg-status-danger-bg text-status-danger-text border border-status-danger-border shrink-0 whitespace-nowrap';
           } else if (/[A-Z]/i.test(searchVal)) {
             searchBadge.textContent = `Nama (${filteredLogs.length})`;
@@ -9841,7 +10760,7 @@ const INDONESIA_REGIONS = {
               searchBadge.textContent = `4 Digit (${filteredLogs.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-info-bg text-status-info-text border border-status-info-border shrink-0 whitespace-nowrap';
             } else if (searchVal.length === 16) {
-              searchBadge.textContent = `âœ“ 16 Digit (${filteredLogs.length})`;
+              searchBadge.textContent = `✓ 16 Digit (${filteredLogs.length})`;
               searchBadge.className = 'text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-status-ok-bg text-status-ok-text border border-status-ok-border shrink-0 whitespace-nowrap';
             } else {
               searchBadge.textContent = `${searchVal.length} Dig (${filteredLogs.length})`;
@@ -9873,8 +10792,13 @@ const INDONESIA_REGIONS = {
       if (tbody) {
         tbody.innerHTML = filteredLogs
           .map((l) => {
-            const nextCycleDate = addDaysISO(l.date, cycleDays);
+            const isGasOnlyLog = (Number(l.qty_gas) || 0) > 0 && !(Number(l.qty_beras) || 0);
+            const effectiveCycleDays = isGasOnlyLog ? 7 : cycleDays;
+            const nextCycleDate = addDaysISO(l.date, effectiveCycleDays);
             const isExpired = state.simDate >= nextCycleDate;
+            const idDisplay = l.nik
+              ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold mr-1">NIK</span>${formatKKMasked(l.nik)}`
+              : formatKKMasked(l.no_kk);
             return `
               <tr class="hover:bg-slate-50 transition">
                 <td class="py-3 px-3.5 whitespace-nowrap font-mono text-xs text-slate-700 font-bold">
@@ -9897,7 +10821,7 @@ const INDONESIA_REGIONS = {
                     <span>${isExpired ? 'Selesai' : `Tunggu s/d ${formatShortDateID(nextCycleDate)}`}</span>
                   </span>
                 </td>
-                <td class="py-3 px-3.5 whitespace-nowrap font-mono text-xs font-bold text-slate-800">${formatKKMasked(l.no_kk)}</td>
+                <td class="py-3 px-3.5 whitespace-nowrap font-mono text-xs font-bold text-slate-800">${idDisplay}</td>
                 <td class="py-3 px-3.5 font-bold text-ink">${escapeHtml(l.nama)}</td>
                 <td class="py-3 px-3.5 whitespace-nowrap">
                   ${
@@ -9970,7 +10894,7 @@ const INDONESIA_REGIONS = {
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <p class="font-mono text-xs font-bold text-ink">${formatShortDateID(l.date)} <span class="text-ink-secondary font-normal">â€¢ ${escapeHtml(l.time)}</span></p>
+                      <p class="font-mono text-xs font-bold text-ink">${formatShortDateID(l.date)} <span class="text-ink-secondary font-normal">• ${escapeHtml(l.time)}</span></p>
                       ${
                         l.is_dirty
                           ? '<span title="Tersimpan lokal (Belum sinkron)" class="inline-flex items-center text-slate-400 shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/><path d="M12 9v3.5l1.5 1" stroke="#94a3b8" stroke-width="1.8"/></svg></span>'
@@ -10123,7 +11047,7 @@ const INDONESIA_REGIONS = {
 
         document.getElementById('edit-log-id-badge').textContent = target.id;
         document.getElementById('edit-log-name').textContent = target.nama;
-        document.getElementById('edit-log-date').textContent = `${formatShortDateID(target.date)} â€¢ ${target.time}`;
+        document.getElementById('edit-log-date').textContent = `${formatShortDateID(target.date)} • ${target.time}`;
         document.getElementById('edit-log-kk').textContent = formatKKMasked(target.no_kk);
         document.getElementById('edit-log-reason').value = target.revisi_note || '';
 
@@ -12207,7 +13131,7 @@ const INDONESIA_REGIONS = {
 
       openConfirmModal(
         'Hapus Mutasi Gudang?',
-        `Transaksi ${target.type} (${target.qty} ${target.item === 'beras' ? 'Beras (5kg)' : 'pcs Gas'} â€” ${target.ref}) akan dihapus dan saldo gudang dihitung ulang.`,
+        `Transaksi ${target.type} (${target.qty} ${target.item === 'beras' ? 'Beras (5kg)' : 'pcs Gas'} — ${target.ref}) akan dihapus dan saldo gudang dihitung ulang.`,
         () => {
           state.warehouseLogs = state.warehouseLogs.filter((w) => w.id !== whId);
           persistState();
@@ -12996,7 +13920,7 @@ const INDONESIA_REGIONS = {
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 16px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('BERAS 5KG â€¢ GAS 3KG', 870, 55);
+        ctx.fillText('BERAS 5KG • GAS 3KG', 870, 55);
         ctx.restore();
 
         // Pita Identitas Utama
@@ -13125,7 +14049,7 @@ const INDONESIA_REGIONS = {
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 16px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('BERAS 5KG â€¢ GAS 3KG', 870, 55);
+        ctx.fillText('BERAS 5KG • GAS 3KG', 870, 55);
         ctx.restore();
 
         // Pita Identitas Utama
@@ -13247,7 +14171,7 @@ const INDONESIA_REGIONS = {
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '900 24px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('â“˜  KETENTUAN PENGGUNAAN KARTU', 505, 57);
+        ctx.fillText('ⓘ  KETENTUAN PENGGUNAAN KARTU', 505, 57);
 
         ctx.textAlign = 'left';
         const points = [
@@ -13290,7 +14214,7 @@ const INDONESIA_REGIONS = {
 
         ctx.fillStyle = '#475569';
         ctx.font = '600 18px system-ui, -apple-system, sans-serif';
-        ctx.fillText('ðŸŒ Cek Kuota Mandiri:', 36, 612);
+        ctx.fillText('🌐 Cek Kuota Mandiri:', 36, 612);
 
         ctx.fillStyle = '#4338CA';
         ctx.font = '800 20px "JetBrains Mono", Consolas, monospace';
@@ -13852,6 +14776,18 @@ const INDONESIA_REGIONS = {
         'p_tx_date',
         'p_operator_id',
         'p_custom_log_id',
+        'p_provinsi',
+        'p_kabupaten',
+        'p_kecamatan',
+        'p_desa',
+        'p_detail',
+        'p_nik',
+      ],
+      register_gas_customer: [
+        'p_request_id',
+        'p_nik',
+        'p_member_id',
+        'p_nama',
         'p_provinsi',
         'p_kabupaten',
         'p_kecamatan',
@@ -15406,6 +16342,7 @@ const INDONESIA_REGIONS = {
             p_kecamatan: cust ? (cust.kecamatan || '') : '',
             p_desa: cust ? (cust.desa || '') : '',
             p_detail: cust ? (cust.detail || '') : '',
+            p_nik: l.nik || null,
           };
           assertRpcPayloadContract('process_quota_dispense', rpcPayload);
           OutboxManager.add('process_quota_dispense', reqId, rpcPayload);
@@ -15505,7 +16442,7 @@ const INDONESIA_REGIONS = {
           if (entry.payload.p_kecamatan === undefined) entry.payload.p_kecamatan = cust ? (cust.kecamatan || '') : '';
           if (entry.payload.p_desa === undefined) entry.payload.p_desa = cust ? (cust.desa || '') : '';
           if (entry.payload.p_detail === undefined) entry.payload.p_detail = cust ? (cust.detail || '') : '';
-          delete entry.payload.p_nik;
+          if (entry.payload.p_nik === undefined) entry.payload.p_nik = null;
           delete entry.payload.p_date;
           delete entry.payload.p_time;
           delete entry.payload.p_ref;
@@ -15696,7 +16633,8 @@ const INDONESIA_REGIONS = {
         date: l.date,
         time: resolveDisplayLogTime(l.time, l.created_at),
         member_id: l.member_id || null,
-        no_kk: l.no_kk,
+        no_kk: l.no_kk || '',
+        nik: l.nik || null,
         nama: l.nama,
         qty_beras: Number(l.qty_beras) || 0,
         qty_gas: Number(l.qty_gas) || 0,
@@ -16162,6 +17100,9 @@ const INDONESIA_REGIONS = {
 
         refreshAllUI();
 
+        // Sinkronkan master pembeli Gas (NIK KTP)
+        await syncGasCustomersFromSupabase();
+
         // Proses antrean Outbox eksplisit (tanpa otomatis mengunggah data legacy/demo lokal)
         const outboxStats = await processOutboxQueue();
         await CatatKuotaIDB.flushNow();
@@ -16320,7 +17261,7 @@ const INDONESIA_REGIONS = {
         case 'P0001':
           return 'Batas kuota Beras terlampaui! Warga telah mencapai batas maksimal 5 (5kg) dalam 30 hari terakhir.';
         case 'P0002':
-          return 'Batas kuota Gas terlampaui! Warga telah mencapai batas maksimal 5 tabung LPG dalam 30 hari terakhir.';
+          return 'Batas kuota Gas terlampaui! NIK KTP ini sudah mengambil 1 tabung Gas LPG 3kg dalam 7 hari terakhir.';
         case 'P0003':
           return 'Stok fisik Beras di gudang tidak mencukupi untuk memenuhi transaksi ini. Silakan catat penerimaan barang (GR) terlebih dahulu.';
         case 'P0004':
@@ -16401,6 +17342,92 @@ const INDONESIA_REGIONS = {
 
         return await res.json();
       });
+    }
+
+    async function callRegisterGasCustomerRPC(payload) {
+      assertRpcPayloadContract('register_gas_customer', payload);
+      const { url, key } = getSupabaseConfig();
+      if (!url || !key) {
+        throw new Error('Supabase URL atau Key belum dikonfigurasi.');
+      }
+      return callRpcWithDeadlockRetry(async () => {
+        const headers = await getSupabaseHeaders(key, true);
+        const res = await fetchWithTimeout(`${url}/rest/v1/rpc/register_gas_customer`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload),
+        }, 15000);
+        if (!res.ok) {
+          let errData = {};
+          try { errData = await res.json(); } catch (e) { errData = { code: String(res.status), message: res.statusText }; }
+          const err = new Error(mapRpcResponseToUserMessage(errData.code || String(res.status), errData.message));
+          err.code = errData.code;
+          err.status = res.status;
+          throw err;
+        }
+        return await res.json();
+      });
+    }
+
+    async function pushSingleGasCustomerToSupabase(gasCustomer) {
+      if (!gasCustomer || !gasCustomer.nik) return;
+      const requestId = gasCustomer.registration_request_id || generateRequestId();
+      gasCustomer.registration_request_id = requestId;
+      const rpcPayload = {
+        p_request_id: requestId,
+        p_nik: gasCustomer.nik,
+        p_member_id: gasCustomer.member_id || ('GAS-NIK-' + gasCustomer.nik.slice(-6)),
+        p_nama: gasCustomer.nama,
+        p_provinsi: gasCustomer.provinsi || '',
+        p_kabupaten: gasCustomer.kabupaten || '',
+        p_kecamatan: gasCustomer.kecamatan || '',
+        p_desa: gasCustomer.desa || '',
+        p_detail: gasCustomer.detail || '',
+      };
+      OutboxManager.add('register_gas_customer', requestId, rpcPayload, { ...gasCustomer });
+      OutboxManager.markInFlight(requestId);
+      try {
+        const resData = await callRegisterGasCustomerRPC(rpcPayload);
+        OutboxManager.remove(requestId);
+        gasCustomer.is_dirty = false;
+        try { localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers)); } catch (e) {}
+        persistState();
+        return resData;
+      } catch (err) {
+        OutboxManager.markFailed(requestId, err, isTerminalRpcError(err));
+        throw err;
+      }
+    }
+
+    async function syncGasCustomersFromSupabase() {
+      try {
+        const { url, key } = getSupabaseConfig();
+        if (!url || !key) return;
+        const headers = await getSupabaseHeaders(key, false);
+        const res = await fetchWithTimeout(`${url}/rest/v1/gas_customers?select=*&order=created_at.desc`, {
+          method: 'GET',
+          headers,
+        }, 8000);
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          const map = new Map();
+          rows.forEach((r) => {
+            if (r && r.nik) map.set(r.nik, { ...r, is_dirty: false });
+          });
+          (state.gasCustomers || []).forEach((localRow) => {
+            if (localRow && localRow.nik && (localRow.is_dirty || !map.has(localRow.nik))) {
+              map.set(localRow.nik, localRow);
+            }
+          });
+          state.gasCustomers = Array.from(map.values());
+          try {
+            localStorage.setItem('catatkuota_gas_customers_v1', JSON.stringify(state.gasCustomers));
+          } catch (e) {}
+        }
+      } catch (e) {
+        console.warn('syncGasCustomersFromSupabase warning:', e.message);
+      }
     }
 
     async function callVerifyCustomerRegistrationRPC(requestId, noKK) {
