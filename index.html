@@ -303,61 +303,6 @@
       window.location.href = '/kuota?kk=' + encodeURIComponent(val);
     }
 
-    <!-- MODAL SCAN QR MANDIRI -->
-    <div id="modal-public-qr" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden animate-fade-in">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <i data-lucide="scan-line" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <h3 class="text-sm font-extrabold text-white">Scan QR Mandiri</h3>
-              <p class="text-[11px] text-slate-400">Arahkan kamera ke QR UID kartu warga</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onclick="closePublicQrModal()"
-            aria-label="Tutup scanner QR"
-            class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-          >
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <div class="p-5 space-y-4">
-          <div id="public-qr-reader" class="w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[240px]"></div>
-
-          <div id="public-qr-status" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 space-y-1">
-            <p id="public-qr-status-title" class="font-bold text-amber-300"></p>
-            <p id="public-qr-status-desc" class="text-amber-200/80"></p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <label class="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
-              <i data-lucide="image" class="w-4 h-4 text-cyan-400"></i>
-              <span>Pilih Gambar QR</span>
-              <input
-                type="file"
-                id="public-qr-file-input"
-                accept="image/*"
-                class="hidden"
-                onchange="handlePublicQrFile(event)"
-              />
-            </label>
-            <button
-              type="button"
-              onclick="closePublicQrModal()"
-              class="py-2.5 px-4 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs transition cursor-pointer"
-            >
-              Tutup
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     let publicQrScanner = null;
     let publicQrModalOpen = false;
 
@@ -460,7 +405,7 @@
       publicQrModalOpen = true;
       hidePublicQrStatus();
       const modal = document.getElementById('modal-public-qr');
-      if (modal) modal.classList.remove('hidden');
+      if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
       safeCreateIcons();
 
       await stopPublicQrScanner();
@@ -499,7 +444,7 @@
     async function closePublicQrModal() {
       publicQrModalOpen = false;
       const modal = document.getElementById('modal-public-qr');
-      if (modal) modal.classList.add('hidden');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       const fileInput = document.getElementById('public-qr-file-input');
       if (fileInput) fileInput.value = '';
       await stopPublicQrScanner();
@@ -529,5 +474,60 @@
       safeCreateIcons();
     });
   </script>
+
+    <!-- MODAL SCAN QR MANDIRI -->
+    <div id="modal-public-qr" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden animate-fade-in">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <i data-lucide="scan-line" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-white">Scan QR Mandiri</h3>
+              <p class="text-[11px] text-slate-400">Arahkan kamera ke QR UID kartu warga</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closePublicQrModal()"
+            aria-label="Tutup scanner QR"
+            class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div id="public-qr-reader" class="w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[240px]"></div>
+
+          <div id="public-qr-status" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 space-y-1">
+            <p id="public-qr-status-title" class="font-bold text-amber-300"></p>
+            <p id="public-qr-status-desc" class="text-amber-200/80"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <label class="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+              <i data-lucide="image" class="w-4 h-4 text-cyan-400"></i>
+              <span>Pilih Gambar QR</span>
+              <input
+                type="file"
+                id="public-qr-file-input"
+                accept="image/*"
+                class="hidden"
+                onchange="handlePublicQrFile(event)"
+              />
+            </label>
+            <button
+              type="button"
+              onclick="closePublicQrModal()"
+              class="py-2.5 px-4 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs transition cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 </body>
 </html>
