@@ -193,6 +193,7 @@
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
             <span id="kiosk-gas-label-text">-</span>
           </div>
+          <div id="kiosk-gas-nik-breakdown" class="hidden mt-2.5 pt-2 border-t border-slate-200/80 space-y-1.5"></div>
         </div>
       </div>
 
@@ -550,6 +551,48 @@
         },
       });
       applyKioskPayload(safePayload);
+
+      const breakdownEl = document.getElementById('kiosk-gas-nik-breakdown');
+      const nikList = Array.isArray(payload && payload.gas_by_nik) ? payload.gas_by_nik : [];
+      if (!breakdownEl) return;
+
+      if (nikList.length > 0) {
+        const rowsHtml = nikList.map((item, idx) => {
+          const masked = String(item.nik_masked || ('NIK #' + (idx + 1)));
+          const used = Number(item.used) || 0;
+          const rem = Math.max(0, Number(item.remaining) || 0);
+          const avail = rem > 0;
+          const badgeCls = avail
+            ? 'bg-emerald-100 text-emerald-700'
+            : 'bg-rose-100 text-rose-700';
+          const statusTxt = avail
+            ? (rem + ' tabung (Tersedia)')
+            : ('Habis • Pulih ' + formatShortDateID(item.recovery_date));
+          return `<div class="flex items-center justify-between gap-2 text-[11px] bg-white/80 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
+            <span class="font-mono font-bold text-slate-700">NIK ${masked} <span class="text-slate-400 font-sans">(${used}/1)</span></span>
+            <span class="px-2 py-0.5 rounded-lg font-extrabold ${badgeCls}">${statusTxt}</span>
+          </div>`;
+        }).join('');
+
+        breakdownEl.innerHTML = `<div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Rincian Kuota Gas per NIK KTP (1 Tabung / 7 Hari)</div>` + rowsHtml;
+        breakdownEl.classList.remove('hidden');
+
+        const gasUsedEl = document.getElementById('kiosk-gas-used');
+        const gasBadgeEl = document.getElementById('kiosk-gas-badge');
+        const gasLabelEl = document.getElementById('kiosk-gas-label-text');
+        const availCount = nikList.filter((x) => Number(x.remaining) > 0).length;
+        if (gasUsedEl) gasUsedEl.textContent = `Tercatat ${nikList.length} NIK KTP (Maks 1 tabung / NIK)`;
+        if (gasBadgeEl) {
+          gasBadgeEl.textContent = availCount > 0 ? `${availCount} NIK Tersedia` : 'Semua NIK Habis';
+          gasBadgeEl.className = availCount > 0
+            ? 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-700'
+            : 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700';
+        }
+        if (gasLabelEl) gasLabelEl.textContent = 'Siklus bergulir 7 hari per NIK KTP';
+      } else {
+        breakdownEl.innerHTML = '';
+        breakdownEl.classList.add('hidden');
+      }
     }
 
     function getTokenFromURL() {
