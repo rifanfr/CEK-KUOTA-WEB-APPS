@@ -5558,15 +5558,20 @@ const INDONESIA_REGIONS = {
       openPrivacyDetailModal(noKK);
     }
 
-    function openPrivacyDetailModal(noKK) {
-      currentViewingKK = noKK;
-      const cust = state.customers.find((c) => c.no_kk === noKK);
+    function openPrivacyDetailModal(idVal, track = 'kk') {
+      currentViewingKK = idVal;
+      const isGas = track === 'gas';
+      const cust = isGas
+        ? (state.gasCustomers || []).find((c) => c.nik === idVal)
+        : state.customers.find((c) => c.no_kk === idVal);
       if (!cust) return;
 
+      const idNumber = isGas ? cust.nik : cust.no_kk;
+      const idLabel = isGas ? 'NIK KTP' : 'Nomor KK';
       const fullAddr = formatCustomerFullAddress(cust);
       document.getElementById('privacy-modal-member-id').textContent = cust.member_id || 'KK-REG-00001-7909';
       document.getElementById('privacy-modal-name').textContent = cust.nama;
-      document.getElementById('privacy-modal-kk').textContent = formatKKFull(cust.no_kk);
+      document.getElementById('privacy-modal-kk').textContent = formatKKFull(idNumber);
       document.getElementById('privacy-modal-address').textContent = fullAddr;
 
       const tagsEl = document.getElementById('privacy-modal-region-tags');
@@ -5577,7 +5582,7 @@ const INDONESIA_REGIONS = {
           .join('');
       }
 
-      document.getElementById('btn-copy-modal-kk').onclick = () => copyTextSafe(cust.no_kk, 'Nomor KK');
+      document.getElementById('btn-copy-modal-kk').onclick = () => copyTextSafe(idNumber, idLabel);
       document.getElementById('btn-copy-modal-addr').onclick = () => copyTextSafe(fullAddr, 'Alamat lengkap');
 
       document.getElementById('modal-privacy-detail').classList.remove('hidden');
@@ -9889,6 +9894,15 @@ const INDONESIA_REGIONS = {
                     <div class="flex items-center gap-1.5">
                       <span class="font-mono text-xs font-bold text-slate-800 truncate">${displayNik}</span>
                       <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">NIK</span>
+                      <button
+                        type="button"
+                        onclick="openPrivacyDetailModal('${c.nik}', 'gas')"
+                        title="Lihat NIK KTP & Alamat Lengkap"
+                        aria-label="Lihat NIK KTP dan alamat lengkap"
+                        class="p-1.5 rounded-md text-slate-500 hover:text-brand-dark hover:bg-emerald-50 transition shrink-0"
+                      >
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                      </button>
                     </div>
                     <p class="text-xs sm:text-sm font-extrabold text-ink mt-0.5 truncate">${escapeHtml(c.nama)}</p>
                   </td>
@@ -9935,7 +9949,18 @@ const INDONESIA_REGIONS = {
                 <div class="rounded-2xl border border-slate-200 bg-white p-3.5 space-y-2.5 shadow-sm">
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <span class="font-mono text-xs font-bold text-slate-700">NIK ${formatKKMasked(c.nik)}</span>
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-mono text-xs font-bold text-slate-700">NIK ${formatKKMasked(c.nik)}</span>
+                        <button
+                          type="button"
+                          onclick="openPrivacyDetailModal('${c.nik}', 'gas')"
+                          title="Lihat NIK KTP & Alamat Lengkap"
+                          aria-label="Lihat NIK KTP dan alamat lengkap"
+                          class="min-w-[32px] min-h-[32px] p-1.5 rounded-md text-slate-500 hover:text-brand-dark hover:bg-emerald-50 flex items-center justify-center transition"
+                        >
+                          <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                      </div>
                       <h4 class="text-sm font-extrabold text-ink mt-0.5 truncate">${escapeHtml(c.nama)}</h4>
                       <p class="font-mono text-xs text-ink-secondary truncate mt-0.5">${escapeHtml(formatCustomerMaskedAddress(c))}</p>
                     </div>
