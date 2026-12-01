@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -215,6 +215,7 @@
 
     let currentToken = '';
     let currentNik = '';
+    let currentKk4 = '';
     let lastQuotaPayload = null;
 
     function getKioskSupabaseConfig() {
@@ -268,7 +269,7 @@
         try { sessionStorage.removeItem('kiosk_active_nik'); window.history.replaceState(null, '', '/kuota'); } catch (e) {}
         return 'INVALID_NIK_PARAM';
       }
-      if (params.get('t') || params.get('token') || params.get('id')) {
+      if (params.get('t') || params.get('token') || params.get('id') || params.get('kk4') || params.get('kk')) {
         try { sessionStorage.removeItem('kiosk_active_nik'); } catch (e) {}
         return '';
       }
@@ -347,6 +348,118 @@
         gasCard.className = 'p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 transition-all';
         gasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
         gasBadge.textContent = '1 tabung (Tersedia)';
+      }
+
+      document.getElementById('view-loading').classList.add('hidden');
+      document.getElementById('view-error').classList.add('hidden');
+      document.getElementById('view-exit').classList.add('hidden');
+      document.getElementById('view-content').classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function getKk4FromURL() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('nik') || params.get('t') || params.get('token')) {
+        try { sessionStorage.removeItem('kiosk_active_kk4'); } catch (e) {}
+        return '';
+      }
+      const directKk4 = params.get('kk4');
+      const fallbackId = params.get('id') || params.get('kk') || params.get('cek');
+      if (directKk4 === null && fallbackId && !/^\d{4}$/.test(fallbackId.trim())) {
+        try { sessionStorage.removeItem('kiosk_active_kk4'); } catch (e) {}
+        return '';
+      }
+      const candidate = directKk4 !== null ? directKk4 : (fallbackId && /^\d{4}$/.test(fallbackId.trim()) ? fallbackId : null);
+      if (candidate !== null) {
+        const cleanKk4 = String(candidate || '').replace(/\D/g, '');
+        if (cleanKk4.length === 4) {
+          try {
+            sessionStorage.setItem('kiosk_active_kk4', cleanKk4);
+            sessionStorage.removeItem('kiosk_active_token');
+            sessionStorage.removeItem('kiosk_active_nik');
+            window.history.replaceState(null, '', '/kuota');
+          } catch (e) {}
+          return cleanKk4;
+        }
+        try { sessionStorage.removeItem('kiosk_active_kk4'); window.history.replaceState(null, '', '/kuota'); } catch (e) {}
+        return 'INVALID_KK4_PARAM';
+      }
+      try {
+        const stored = (sessionStorage.getItem('kiosk_active_kk4') || '').replace(/\D/g, '');
+        return stored.length === 4 ? stored : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function fetchPublicBerasQuotaByKk4(kk4) {
+      const cleanKk4 = String(kk4 || '').replace(/\D/g, '');
+      if (cleanKk4.length !== 4) {
+        return { status: 'ERR_INVALID_KK4', message: 'Masukkan tepat 4 digit terakhir Nomor KK.' };
+      }
+      const { url, key } = getKioskSupabaseConfig();
+      if (!url || !key) {
+        const cfgErr = new Error('Konfigurasi runtime config.js (Supabase URL / Anon Key) belum tersedia.');
+        cfgErr.code = 'CONFIG_MISSING';
+        throw cfgErr;
+      }
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), KIOSK_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(`${url}/rest/v1/rpc/get_public_beras_quota_by_kk4`, {
+          method: 'POST',
+          headers: {
+            'apikey': key,
+            'Authorization': `Bearer ${key}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ p_kk4: cleanKk4 }),
+          signal: controller ? controller.signal : undefined,
+        });
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        return await res.json();
+      } finally {
+        if (timerId) clearTimeout(timerId);
+      }
+    }
+
+    function renderBerasKkQuotaData(payload) {
+      lastQuotaPayload = payload;
+      const revAlert = document.getElementById('kiosk-revoked-alert');
+      if (revAlert) revAlert.classList.add('hidden');
+
+      const titleEl = document.getElementById('kiosk-status-title');
+      if (titleEl) titleEl.textContent = 'Status Kuota Beras 5kg (No. KK)';
+      const limitLabelEl = document.getElementById('kiosk-quota-limit-label');
+      if (limitLabelEl) limitLabelEl.textContent = 'BATAS KUOTA : 5 PACK / 30 HARI';
+
+      const refDateEl = document.getElementById('kiosk-ref-date');
+      if (refDateEl) {
+        const refText = payload.reference_date ? formatShortDateID(payload.reference_date) : 'Hari ini';
+        refDateEl.textContent = `Referensi: ${refText} • Siklus bergulir 30 hari (5 pack/bulan)`;
+      }
+
+      const gasCard = document.getElementById('kiosk-gas-card');
+      if (gasCard) gasCard.classList.add('hidden');
+
+      const beras = payload.beras || { used: 0, remaining: 5, max: 5, days_left: 30, recovery_date: null };
+      const berasCard = document.getElementById('kiosk-beras-card');
+      if (berasCard) berasCard.classList.remove('hidden');
+      const berasUsed = document.getElementById('kiosk-beras-used');
+      const berasBadge = document.getElementById('kiosk-beras-badge');
+      const berasLabelText = document.getElementById('kiosk-beras-label-text');
+
+      berasUsed.textContent = `Terpakai: ${beras.used} / ${beras.max} pack (Siklus 30 Hari)`;
+      berasLabelText.textContent = formatItemLabel(beras);
+
+      if (Number(beras.remaining) === 0) {
+        berasCard.className = 'p-3.5 rounded-2xl border border-rose-200 bg-rose-50/70 transition-all';
+        berasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300';
+        berasBadge.textContent = '0 pack (Habis)';
+      } else {
+        berasCard.className = 'p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 transition-all';
+        berasBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        berasBadge.textContent = `${beras.remaining} pack (Tersedia)`;
       }
 
       document.getElementById('view-loading').classList.add('hidden');
@@ -562,6 +675,32 @@
         return;
       }
 
+      currentKk4 = getKk4FromURL();
+      if (currentKk4 === 'INVALID_KK4_PARAM') {
+        currentKk4 = '';
+        showKioskErrorView('4 Digit No. KK Tidak Valid', 'Parameter pencarian harus berisi tepat 4 digit angka terakhir No. KK.');
+        return;
+      }
+      if (currentKk4) {
+        try {
+          const kkPayload = await fetchPublicBerasQuotaByKk4(currentKk4);
+          if (kkPayload && kkPayload.status === 'OK') {
+            renderBerasKkQuotaData(kkPayload);
+          } else if (kkPayload && kkPayload.status === 'RATE_LIMITED') {
+            showKioskErrorView('Batas Pengecekan Sementara', kkPayload.message || 'Silakan tunggu 1 menit.');
+          } else if (kkPayload && kkPayload.status === 'ERR_AMBIGUOUS_KK4') {
+            showKioskErrorView('Ditemukan Lebih Dari Satu KK', kkPayload.message);
+          } else if (kkPayload && kkPayload.status === 'ERR_NOT_FOUND') {
+            showKioskErrorView('Nomor KK Tidak Ditemukan', kkPayload.message);
+          } else {
+            showKioskErrorView('Nomor KK Tidak Valid', (kkPayload && kkPayload.message) || 'Pastikan 4 digit terakhir No. KK.');
+          }
+        } catch (err) {
+          showKioskErrorView('Kendala Koneksi Server', 'Gagal memeriksa kuota Beras. Periksa koneksi internet Anda.');
+        }
+        return;
+      }
+
       currentToken = getTokenFromURL();
       if (!currentToken) {
         showKioskErrorView(
@@ -601,6 +740,13 @@
           const gasPayload = await fetchPublicGasQuotaByNik(currentNik);
           if (gasPayload && gasPayload.status === 'OK') {
             renderGasNikQuotaData(gasPayload);
+          }
+          return;
+        }
+        if (currentKk4) {
+          const kkPayload = await fetchPublicBerasQuotaByKk4(currentKk4);
+          if (kkPayload && kkPayload.status === 'OK') {
+            renderBerasKkQuotaData(kkPayload);
           }
           return;
         }
