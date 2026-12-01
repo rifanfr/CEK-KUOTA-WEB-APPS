@@ -332,7 +332,7 @@
       if (text.includes('?') || text.startsWith('http://') || text.startsWith('https://') || text.startsWith('/')) {
         try {
           const parsedUrl = new URL(text, window.location.origin);
-          const qToken = parsedUrl.searchParams.get('t') || parsedUrl.searchParams.get('token') || parsedUrl.searchParams.get('id') || parsedUrl.searchParams.get('cek') || parsedUrl.searchParams.get('scan');
+          const qToken = parsedUrl.searchParams.get('t') || parsedUrl.searchParams.get('token');
           if (qToken && /^ktk_[0-9a-f]{32}$/i.test(qToken.trim())) {
             return { kind: 'token', value: qToken.trim().toLowerCase() };
           }
@@ -344,12 +344,28 @@
           if (qKk.length === 16) {
             return { kind: 'kk', value: qKk };
           }
+          const qUid = parsedUrl.searchParams.get('id') || parsedUrl.searchParams.get('cek') || parsedUrl.searchParams.get('scan') || parsedUrl.searchParams.get('uid');
+          if (qUid && qUid.trim()) {
+            const cleanUid = qUid.trim();
+            if (/^ktk_[0-9a-f]{32}$/i.test(cleanUid)) {
+              return { kind: 'token', value: cleanUid.toLowerCase() };
+            }
+            const uidDigits = cleanUid.replace(/\D/g, '');
+            if (uidDigits.length === 16 && uidDigits === cleanUid.replace(/[^\d]/g, '')) {
+              return { kind: 'digits16', value: uidDigits };
+            }
+            return { kind: 'uid', value: cleanUid };
+          }
         } catch (_) {}
       }
 
       const digitsOnly = text.replace(/\D/g, '');
-      if (digitsOnly.length === 16) {
+      if (digitsOnly.length === 16 && digitsOnly === text.replace(/[^\d]/g, '')) {
         return { kind: 'digits16', value: digitsOnly };
+      }
+
+      if (/^[A-Z]{2,6}-[A-Z0-9-]+$/i.test(text)) {
+        return { kind: 'uid', value: text };
       }
 
       return { kind: 'raw', value: text };
@@ -441,9 +457,9 @@
         hintEl.textContent = 'Token kartu terbaca. Anda bisa menyalin UID/token atau membuka halaman kuota.';
         actionsEl.innerHTML =
           '<a href="/kuota?t=' + encodeURIComponent(target.value) + '" class="flex-1 text-center py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition">Buka Kuota</a>';
-      } else {
-        if (badge) badge.textContent = 'UID STATIS';
-        hintEl.textContent = 'Kode QR statis terbaca. Salin UID di atas jika diperlukan, lalu masukkan 16 digit No. KK (Beras) atau NIK KTP (Gas) pada form.';
+      } else if (target.kind === 'uid') {
+        if (badge) badge.textContent = 'UID KARTU';
+        hintEl.textContent = 'UID kartu warga terbaca (tidak memuat No. KK/NIK). Salin UID di atas jika perlu, lalu isi 16 digit No. KK (Beras) atau NIK KTP (Gas) pada form.';
         actionsEl.innerHTML =
           '<button type="button" onclick="closePublicQrModal(); switchPublicTrack(\'beras\');" class="flex-1 py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold text-xs transition cursor-pointer">Form Beras (KK)</button>' +
           '<button type="button" onclick="closePublicQrModal(); switchPublicTrack(\'gas\');" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 font-bold text-xs transition cursor-pointer">Form Gas (NIK)</button>';
