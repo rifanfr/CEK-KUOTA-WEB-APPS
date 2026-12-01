@@ -14302,16 +14302,56 @@ const INDONESIA_REGIONS = {
 
       safeCreateIcons();
 
-      try {
-        if (window.Html5Qrcode) {
-          state.html5QrScanner = new Html5Qrcode('qr-reader');
-    return (err && err.message) ? String(err.message) + ' Gunakan input manual untuk melanjutkan.' : 'Izin kamera ditolak atau perangkat kamera tidak ditemukan. Gunakan input manual untuk melanjutkan.';
-        } else {
-          showCameraFallback('Pustaka Scanner Belum Siap', 'Library pemindai QR belum termuat. Gunakan input manual No. KK atau Nama.');
-        }
-      } catch (e) {
-        showCameraFallback('Gagal Menginisialisasi Kamera', 'Terjadi kendala saat membuka kamera. Silakan gunakan input manual.');
+      if (!window.Html5Qrcode) {
+        showCameraFallback('Pustaka Scanner Belum Siap', 'Library pemindai QR belum termuat. Gunakan input manual No. KK atau Nama.');
+        return;
       }
+
+      const formatCameraError = (err) => {
+        const raw = err && (err.name || err.message) ? `${err.name || ''} ${err.message || err}` : String(err || '');
+        if (/NotAllowedError|PermissionDenied/i.test(raw)) return 'Izin kamera ditolak browser. Klik ikon kamera/gembok di address bar lalu pilih Izinkan, atau gunakan input manual.';
+        if (/NotFoundError|DevicesNotFound/i.test(raw)) return 'Perangkat kamera tidak ditemukan. Pastikan webcam aktif atau gunakan input manual.';
+        if (/NotReadableError|TrackStartError/i.test(raw)) return 'Kamera sedang digunakan aplikasi lain. Tutup aplikasi kamera lain lalu coba lagi.';
+        return (err && err.message) ? `${err.message}. Gunakan input manual untuk melanjutkan.` : 'Kamera gagal diakses. Silakan gunakan input manual.';
+      };
+
+      (async () => {
+        try {
+          if (state.html5QrScanner) {
+            try { await state.html5QrScanner.stop(); } catch (_) {}
+            try { state.html5QrScanner.clear(); } catch (_) {}
+            state.html5QrScanner = null;
+          }
+          const readerEl = document.getElementById('qr-reader');
+          if (readerEl) readerEl.innerHTML = '';
+
+          const scanner = new Html5Qrcode('qr-reader');
+          state.html5QrScanner = scanner;
+          const scanConfig = { fps: 10, qrbox: { width: 220, height: 220 }, aspectRatio: 1.0 };
+
+          try {
+            await scanner.start({ facingMode: 'environment' }, scanConfig, onScanSuccess, () => {});
+          } catch (envErr) {
+            let devices = [];
+            try { devices = await Html5Qrcode.getCameras(); } catch (_) {}
+            if (Array.isArray(devices) && devices.length > 0) {
+              const preferred = devices.find((d) => /back|rear|belakang|environment/i.test(d.label || '')) || devices[0];
+              await scanner.start(preferred.id, scanConfig, onScanSuccess, () => {});
+            } else {
+              await scanner.start({ facingMode: 'user' }, scanConfig, onScanSuccess, () => {});
+            }
+          }
+
+          const modalEl = document.getElementById('modal-qr-scanner');
+          if (modalEl && modalEl.classList.contains('hidden')) {
+            try { await scanner.stop(); scanner.clear(); } catch (_) {}
+            if (state.html5QrScanner === scanner) state.html5QrScanner = null;
+          }
+        } catch (err) {
+          state.html5QrScanner = null;
+          showCameraFallback('Gagal Menginisialisasi Kamera', formatCameraError(err));
+        }
+      })();
     }
 
     let _hasProcessedDeepLink = false;
