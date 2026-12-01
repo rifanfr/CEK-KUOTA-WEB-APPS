@@ -71,7 +71,7 @@
         </button>
       </div>
 
-      <form id="form-cek-kuota" onsubmit="handleCekKuota(event)" class="space-y-4">
+      <form id="form-cek-kuota" onsubmit="handleCekKuota(event)" novalidate class="space-y-4">
         <div id="pub-panel-beras">
           <div class="flex items-center justify-between mb-2">
             <label for="input-token" class="text-xs font-bold text-slate-300 uppercase tracking-wider">
@@ -83,13 +83,11 @@
           </div>
           <div class="relative">
             <input
-              type="tel"
+              type="text"
               id="input-token"
               name="token"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              maxlength="16"
-              placeholder="3201012345670001"
+              maxlength="64"
+              placeholder="3201012345670001 / KK-REG-00001-2131"
               autocomplete="off"
               oninput="handleInputDigits(this)"
               onpaste="handlePasteDigits(event)"
