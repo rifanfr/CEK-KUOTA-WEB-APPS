@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -2415,7 +2415,7 @@
             </div>
           </div>
 
-          <div id="settings-quota-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div id="settings-quota-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div id="set-row-beras" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
               <label for="set-max-beras" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
                 <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2475,12 +2475,30 @@
             <div id="set-row-cycle" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
               <label for="set-cycle-days" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
                 <i data-lucide="calendar-clock" class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0"></i>
-                <span>Masa Siklus (Hari)</span>
+                <span>Siklus Beras (Hari)</span>
               </label>
               <input
                 type="number"
                 id="set-cycle-days"
-                min="0"
+                min="1"
+                max="365"
+                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                required
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            <div id="set-row-gas-cycle" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
+              <label for="set-gas-cycle-days" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+                <span>Siklus Gas (Hari)</span>
+              </label>
+              <input
+                type="number"
+                id="set-gas-cycle-days"
+                min="1"
                 max="365"
                 step="1"
                 inputmode="numeric"
@@ -5366,8 +5384,9 @@ const INDONESIA_REGIONS = {
     const DEFAULT_SETTINGS = {
       appTitle: 'CATAT KUOTA KK',
       maxBerasPerCycle: 5,
-      maxGasPerCycle: 5,
+      maxGasPerCycle: 1,
       cycleDays: 30,
+      gasCycleDays: 7,
       defaultProv: 'JAWA BARAT',
       defaultKab: 'KAB. BOGOR',
       adminPin: '',
@@ -6131,7 +6150,7 @@ const INDONESIA_REGIONS = {
         let hadStaleSettingsConfig = false;
         if (settingsRow && settingsRow.value && typeof settingsRow.value === 'object' && !Array.isArray(settingsRow.value)) {
           state.settings = mergeSettingsWithRuntimeConfig(settingsRow.value);
-          const syncKeys = ['supabaseUrl', 'supabaseKey', 'lowStockThreshold', 'hargaBeras', 'hargaGas', 'defaultProv', 'defaultKab', 'cycleDays', 'maxBerasPerCycle', 'maxGasPerCycle', 'appTitle'];
+          const syncKeys = ['supabaseUrl', 'supabaseKey', 'lowStockThreshold', 'hargaBeras', 'hargaGas', 'defaultProv', 'defaultKab', 'cycleDays', 'gasCycleDays', 'maxBerasPerCycle', 'maxGasPerCycle', 'appTitle'];
           hadStaleSettingsConfig = syncKeys.some((k) => JSON.stringify(settingsRow.value[k]) !== JSON.stringify(state.settings[k]));
         }
         if (isSensitiveDataLoadAllowed()) {
@@ -6971,8 +6990,8 @@ const INDONESIA_REGIONS = {
     // =========================================================================
     function computeItemCycleStatusFromLogs(logsList, identifier, itemType, refDateISO = state.simDate) {
       const isGas = itemType === 'gas';
-      const cycleDays = isGas ? 7 : Math.max(1, Number(state.settings.cycleDays) || 30);
-      const maxQuota = isGas ? 1 : (Number(state.settings.maxBerasPerCycle) || 5);
+      const cycleDays = isGas ? Math.max(1, Number(state.settings.gasCycleDays) || 7) : Math.max(1, Number(state.settings.cycleDays) || 30);
+      const maxQuota = isGas ? Math.max(1, Number(state.settings.maxGasPerCycle) || 1) : Math.max(1, Number(state.settings.maxBerasPerCycle) || 5);
       const qtyKey = isGas ? 'qty_gas' : 'qty_beras';
 
       const customerLogs = (logsList || [])
@@ -7184,9 +7203,11 @@ const INDONESIA_REGIONS = {
       if (headerSubtitle) {
         const bMax = state.settings.maxBerasPerCycle;
         const cDays = state.settings.cycleDays;
+        const gMax = Math.max(1, Number(state.settings.maxGasPerCycle) || 1);
+        const gDays = Math.max(1, Number(state.settings.gasCycleDays) || 7);
         headerSubtitle.textContent = isMobileLayout
-          ? `Beras ${bMax}/${cDays}hr • Gas 1/7hr`
-          : `Kontrol Kuota Beras (${bMax} Pack / ${cDays} Hari • No. KK), Gas LPG (1 Tabung / 7 Hari • NIK) & Stok Gudang`;
+          ? `Beras ${bMax}/${cDays}hr • Gas ${gMax}/${gDays}hr`
+          : `Kontrol Kuota Beras (${bMax} Pack / ${cDays} Hari • No. KK), Gas LPG (${gMax} Tabung / ${gDays} Hari • NIK) & Stok Gudang`;
       }
 
       if (dateRow) {
@@ -7364,6 +7385,7 @@ const INDONESIA_REGIONS = {
         { rowId: 'set-row-beras', inputId: 'set-max-beras', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
         { rowId: 'set-row-gas', inputId: 'set-max-gas', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
         { rowId: 'set-row-cycle', inputId: 'set-cycle-days', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
+        { rowId: 'set-row-gas-cycle', inputId: 'set-gas-cycle-days', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
         { rowId: 'set-row-pin', inputId: 'set-admin-pin', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full min-h-[40px] px-3 py-2 pr-9 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 tracking-wider', mobileInput: 'w-28 min-h-[40px] px-2.5 py-1.5 pr-8 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 tracking-wider shrink-0' },
         { rowId: 'set-row-lowstock', inputId: 'set-low-stock', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
       ];
@@ -8654,7 +8676,7 @@ const INDONESIA_REGIONS = {
       const effectiveBerasMax = isGasTrack ? 0 : berasRemaining;
       const effectiveGasMax = isGasTrack ? gasRemaining : 0;
       const maxBerasCap = Math.max(1, Number(state.settings.maxBerasPerCycle) || 5);
-      const maxGasCap = 1;
+      const maxGasCap = Math.max(1, Number(state.settings.maxGasPerCycle) || 1);
 
       state.record.qtyBeras = Math.min(state.record.qtyBeras, effectiveBerasMax);
       state.record.qtyGas = Math.min(state.record.qtyGas, effectiveGasMax);
@@ -8683,7 +8705,7 @@ const INDONESIA_REGIONS = {
         if (pipsBeras) pipsBeras.innerHTML = idleDot.repeat(maxBerasCap);
         if (pipsGas) pipsGas.innerHTML = idleDot.repeat(maxGasCap);
         if (cycleBeras) { cycleBeras.textContent = `Sisa Kuota: - • Siklus ${state.settings.cycleDays} Hari`; cycleBeras.className = 'text-xs font-semibold text-ink-secondary truncate'; }
-        if (cycleGas) { cycleGas.textContent = 'Sisa Kuota: - • Siklus 7 Hari (Maks. 1 Tabung)'; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
+        if (cycleGas) { cycleGas.textContent = `Sisa Kuota: - • Siklus ${Math.max(1, Number(state.settings.gasCycleDays) || 7)} Hari (Maks. ${maxGasCap} Tabung)`; cycleGas.className = 'text-xs font-semibold text-ink-secondary truncate'; }
         if (cardBeras) cardBeras.className = `${cardBaseCls} border-slate-200 bg-slate-50/80 ${isGasTrack ? 'hidden' : ''}`;
         if (cardGas) cardGas.className = `${cardBaseCls} border-slate-200 bg-slate-50/80 ${isGasTrack ? '' : 'hidden'}`;
       } else {
@@ -10816,7 +10838,7 @@ const INDONESIA_REGIONS = {
         tbody.innerHTML = filteredLogs
           .map((l) => {
             const isGasOnlyLog = (Number(l.qty_gas) || 0) > 0 && !(Number(l.qty_beras) || 0);
-            const effectiveCycleDays = isGasOnlyLog ? 7 : cycleDays;
+            const effectiveCycleDays = isGasOnlyLog ? (Math.max(1, Number(state.settings.gasCycleDays) || 7)) : cycleDays;
             const nextCycleDate = addDaysISO(l.date, effectiveCycleDays);
             const isExpired = state.simDate >= nextCycleDate;
             const idDisplay = l.nik
@@ -10994,7 +11016,7 @@ const INDONESIA_REGIONS = {
     function getCycleQuotaAllowanceForLog(targetLog) {
       const cycleDays = Number(state.settings.cycleDays) || 30;
       const maxBeras = Number(state.settings.maxBerasPerCycle) || 5;
-      const maxGas = Number(state.settings.maxGasPerCycle) || 5;
+      const maxGas = Number(state.settings.maxGasPerCycle) || 1;
       const noKK = targetLog.no_kk;
 
       function calcAllowance(itemKey, maxCap) {
@@ -13447,9 +13469,9 @@ const INDONESIA_REGIONS = {
 
       const gasQuotaEl = document.getElementById('qr-card-gas-quota');
       if (gasQuotaEl) {
-        const gasLimit = (state.settings && state.settings.maxGasPerCycle) || 5;
-        const cycleDays = (state.settings && state.settings.cycleDays) || 30;
-        gasQuotaEl.textContent = `${gasLimit} Tabung / ${cycleDays} Hari`;
+        const gasLimit = (state.settings && state.settings.maxGasPerCycle) || 1;
+        const gasDays = (state.settings && state.settings.gasCycleDays) || 7;
+        gasQuotaEl.textContent = `${gasLimit} Tabung / ${gasDays} Hari`;
       }
 
       const qrContainer = document.getElementById('qr-code-container');
@@ -13992,8 +14014,9 @@ const INDONESIA_REGIONS = {
         ctx.fillText('BATAS KUOTA MAKSIMUM', 60, 338);
 
         const berasLimit = (state.settings && state.settings.maxBerasPerCycle) || 5;
-        const gasLimit = (state.settings && state.settings.maxGasPerCycle) || 5;
+        const gasLimit = (state.settings && state.settings.maxGasPerCycle) || 1;
         const cycleDays = (state.settings && state.settings.cycleDays) || 30;
+        const gasCycleDays = (state.settings && state.settings.gasCycleDays) || 7;
 
         // Row Beras
         ctx.fillStyle = '#475569';
@@ -14121,8 +14144,9 @@ const INDONESIA_REGIONS = {
         ctx.fillText('BATAS KUOTA MAKSIMUM', 60, 338);
 
         const berasLimit = (state.settings && state.settings.maxBerasPerCycle) || 5;
-        const gasLimit = (state.settings && state.settings.maxGasPerCycle) || 5;
+        const gasLimit = (state.settings && state.settings.maxGasPerCycle) || 1;
         const cycleDays = (state.settings && state.settings.cycleDays) || 30;
+        const gasCycleDays = (state.settings && state.settings.gasCycleDays) || 7;
 
         // Row Beras
         ctx.fillStyle = '#475569';
@@ -14142,7 +14166,7 @@ const INDONESIA_REGIONS = {
         ctx.font = '900 20px system-ui, -apple-system, sans-serif';
         ctx.fillText(':', 140, 460);
         ctx.font = '800 21px system-ui, -apple-system, sans-serif';
-        ctx.fillText(`${gasLimit} Tabung / ${cycleDays} Hari`, 165, 460);
+        ctx.fillText(`${gasLimit} Tabung / ${gasCycleDays} Hari`, 165, 460);
 
         // Area Bawah: Kotak QR Code
         roundRect(ctx, 755, 296, 220, 220, 22);
@@ -14421,8 +14445,10 @@ const INDONESIA_REGIONS = {
     function populateSettingsForm() {
       document.getElementById('set-app-title').value = state.settings.appTitle;
       document.getElementById('set-max-beras').value = state.settings.maxBerasPerCycle;
-      document.getElementById('set-max-gas').value = state.settings.maxGasPerCycle;
+      document.getElementById('set-max-gas').value = Math.max(1, Number(state.settings.maxGasPerCycle) || 1);
       document.getElementById('set-cycle-days').value = state.settings.cycleDays;
+      const gasCycleEl = document.getElementById('set-gas-cycle-days');
+      if (gasCycleEl) gasCycleEl.value = Math.max(1, Number(state.settings.gasCycleDays) || 7);
       // Jangan pernah menaruh PIN/hash lama ke nilai input agar tidak terbaca di DOM/DevTools
       const pinInput = document.getElementById('set-admin-pin');
       if (pinInput) {
@@ -14501,6 +14527,8 @@ const INDONESIA_REGIONS = {
       const maxBeras = parseInt(document.getElementById('set-max-beras').value, 10);
       const maxGas = parseInt(document.getElementById('set-max-gas').value, 10);
       const cycleDays = parseInt(document.getElementById('set-cycle-days').value, 10);
+      const gasCycleInput = document.getElementById('set-gas-cycle-days');
+      const gasCycleDays = gasCycleInput ? parseInt(gasCycleInput.value, 10) : (Number(state.settings.gasCycleDays) || 7);
       const newPinInput = document.getElementById('set-admin-pin').value.trim();
       const lowStockThreshold = parseInt(document.getElementById('set-low-stock')?.value, 10);
       const rawBeras = parseInt(document.getElementById('set-harga-beras')?.value, 10);
@@ -14512,7 +14540,7 @@ const INDONESIA_REGIONS = {
       const { url: supabaseUrl, key: supabaseKey } = getSupabaseConfig();
       
       const isPosInt = (v) => Number.isFinite(v) && v >= 1;
-      if (!appTitle || !isPosInt(maxBeras) || !isPosInt(maxGas) || !isPosInt(cycleDays) || !isPosInt(lowStockThreshold) || !Number.isFinite(hargaBeras) || !Number.isFinite(hargaGas)) {
+      if (!appTitle || !isPosInt(maxBeras) || !isPosInt(maxGas) || !isPosInt(cycleDays) || !isPosInt(gasCycleDays) || !isPosInt(lowStockThreshold) || !Number.isFinite(hargaBeras) || !Number.isFinite(hargaGas)) {
         showToast('Periksa kembali isian pengaturan (kuota, siklus, batas stok minimal 1, dan harga tidak boleh kosong).', 'error');
         return;
       }
@@ -14568,6 +14596,7 @@ const INDONESIA_REGIONS = {
         maxBerasPerCycle: maxBeras,
         maxGasPerCycle: maxGas,
         cycleDays,
+        gasCycleDays,
         defaultProv,
         defaultKab,
         adminPin: '',
