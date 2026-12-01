@@ -355,42 +355,111 @@
       return { kind: 'raw', value: text };
     }
 
+    let lastPublicQrUid = '';
+
+    function hidePublicQrUidCard() {
+      const card = document.getElementById('public-qr-uid-card');
+      if (card) card.classList.add('hidden');
+      const actions = document.getElementById('public-qr-uid-actions');
+      if (actions) actions.innerHTML = '';
+      lastPublicQrUid = '';
+    }
+
+    async function copyPublicQrUid() {
+      if (!lastPublicQrUid) return;
+      const btn = document.getElementById('btn-copy-public-qr-uid');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(lastPublicQrUid);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = lastPublicQrUid;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        if (btn) {
+          btn.textContent = 'Tersalin';
+          setTimeout(() => { if (btn) btn.textContent = 'Salin'; }, 1500);
+        }
+      } catch (_) {
+        if (btn) {
+          btn.textContent = 'Pilih Manual';
+          setTimeout(() => { if (btn) btn.textContent = 'Salin'; }, 1500);
+        }
+      }
+    }
+
+    function applyPublicQrValueToForm(mode, digits16, goKuota) {
+      const clean16 = String(digits16 || '').replace(/\D/g, '').slice(0, 16);
+      if (clean16.length !== 16) return;
+      closePublicQrModal();
+      try { sessionStorage.setItem('kiosk_last_check_ts', String(Date.now())); } catch (e) {}
+      if (mode === 'gas') {
+        switchPublicTrack('gas');
+        const nikInput = document.getElementById('input-nik');
+        if (nikInput) nikInput.value = clean16;
+        if (goKuota) window.location.href = '/kuota?nik=' + encodeURIComponent(clean16);
+      } else {
+        switchPublicTrack('beras');
+        const kkInput = document.getElementById('input-token');
+        if (kkInput) kkInput.value = clean16;
+        if (goKuota) window.location.href = '/kuota?kk=' + encodeURIComponent(clean16);
+      }
+    }
+
+    function renderPublicQrUidCard(target) {
+      const card = document.getElementById('public-qr-uid-card');
+      const badge = document.getElementById('public-qr-uid-badge');
+      const valEl = document.getElementById('public-qr-uid-value');
+      const hintEl = document.getElementById('public-qr-uid-hint');
+      const actionsEl = document.getElementById('public-qr-uid-actions');
+      if (!card || !valEl || !hintEl || !actionsEl) return;
+
+      hidePublicQrStatus();
+      stopPublicQrScanner();
+
+      lastPublicQrUid = target.value;
+      valEl.textContent = target.value;
+      actionsEl.innerHTML = '';
+
+      if (target.kind === 'kk' || (target.kind === 'digits16' && publicTrackMode !== 'gas')) {
+        if (badge) badge.textContent = 'NO. KK 16 DIGIT';
+        hintEl.textContent = 'Nomor KK 16 digit terbaca. Anda bisa menyalinnya atau langsung memeriksa kuota Beras 5kg.';
+        actionsEl.innerHTML =
+          '<button type="button" onclick="applyPublicQrValueToForm(\'beras\', \'' + target.value + '\', true)" class="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">Cek Kuota Beras</button>' +
+          '<button type="button" onclick="applyPublicQrValueToForm(\'beras\', \'' + target.value + '\', false)" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer">Isi ke Form</button>';
+      } else if (target.kind === 'nik' || (target.kind === 'digits16' && publicTrackMode === 'gas')) {
+        if (badge) badge.textContent = 'NIK KTP 16 DIGIT';
+        hintEl.textContent = 'NIK KTP 16 digit terbaca. Anda bisa menyalinnya atau langsung memeriksa kuota Gas LPG 3kg.';
+        actionsEl.innerHTML =
+          '<button type="button" onclick="applyPublicQrValueToForm(\'gas\', \'' + target.value + '\', true)" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">Cek Kuota Gas</button>' +
+          '<button type="button" onclick="applyPublicQrValueToForm(\'gas\', \'' + target.value + '\', false)" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer">Isi ke Form</button>';
+      } else if (target.kind === 'token') {
+        if (badge) badge.textContent = 'TOKEN KARTU';
+        hintEl.textContent = 'Token kartu terbaca. Anda bisa menyalin UID/token atau membuka halaman kuota.';
+        actionsEl.innerHTML =
+          '<a href="/kuota?t=' + encodeURIComponent(target.value) + '" class="flex-1 text-center py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition">Buka Kuota</a>';
+      } else {
+        if (badge) badge.textContent = 'UID STATIS';
+        hintEl.textContent = 'Kode QR statis terbaca. Salin UID di atas jika diperlukan, lalu masukkan 16 digit No. KK (Beras) atau NIK KTP (Gas) pada form.';
+        actionsEl.innerHTML =
+          '<button type="button" onclick="closePublicQrModal(); switchPublicTrack(\'beras\');" class="flex-1 py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold text-xs transition cursor-pointer">Form Beras (KK)</button>' +
+          '<button type="button" onclick="closePublicQrModal(); switchPublicTrack(\'gas\');" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 font-bold text-xs transition cursor-pointer">Form Gas (NIK)</button>';
+      }
+
+      card.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
     function handleDecodedPublicQr(decodedText) {
       const target = extractPublicQrTarget(decodedText);
       if (!target) {
         showPublicQrStatus('QR Tidak Terbaca', 'Pastikan kode QR berasal dari kartu kuota resmi.');
         return;
       }
-
-      closePublicQrModal();
-      try { sessionStorage.setItem('kiosk_last_check_ts', String(Date.now())); } catch (e) {}
-
-      if (target.kind === 'token') {
-        window.location.href = '/kuota?t=' + encodeURIComponent(target.value);
-        return;
-      }
-      if (target.kind === 'nik') {
-        window.location.href = '/kuota?nik=' + encodeURIComponent(target.value);
-        return;
-      }
-      if (target.kind === 'kk') {
-        window.location.href = '/kuota?kk=' + encodeURIComponent(target.value);
-        return;
-      }
-      if (target.kind === 'digits16') {
-        if (publicTrackMode === 'gas') {
-          const nikInput = document.getElementById('input-nik');
-          if (nikInput) nikInput.value = target.value;
-          window.location.href = '/kuota?nik=' + encodeURIComponent(target.value);
-        } else {
-          const kkInput = document.getElementById('input-token');
-          if (kkInput) kkInput.value = target.value;
-          window.location.href = '/kuota?kk=' + encodeURIComponent(target.value);
-        }
-        return;
-      }
-
-      window.location.href = '/kuota?t=' + encodeURIComponent(target.value);
+      renderPublicQrUidCard(target);
     }
 
     async function stopPublicQrScanner() {
@@ -404,6 +473,7 @@
     async function openPublicQrModal() {
       publicQrModalOpen = true;
       hidePublicQrStatus();
+      hidePublicQrUidCard();
       const modal = document.getElementById('modal-public-qr');
       if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
       safeCreateIcons();
@@ -443,6 +513,7 @@
 
     async function closePublicQrModal() {
       publicQrModalOpen = false;
+      hidePublicQrUidCard();
       const modal = document.getElementById('modal-public-qr');
       if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       const fileInput = document.getElementById('public-qr-file-input');
@@ -500,6 +571,26 @@
 
         <div class="p-5 space-y-4">
           <div id="public-qr-reader" class="w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[240px]"></div>
+
+          <div id="public-qr-uid-card" class="hidden p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/30 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Kartu UID Terbaca</span>
+              <span id="public-qr-uid-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">QR STATIS</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+              <code id="public-qr-uid-value" class="font-mono text-xs sm:text-sm font-bold text-white break-all select-all"></code>
+              <button
+                type="button"
+                id="btn-copy-public-qr-uid"
+                onclick="copyPublicQrUid()"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-200 font-bold text-[11px] transition cursor-pointer"
+              >
+                Salin
+              </button>
+            </div>
+            <p id="public-qr-uid-hint" class="text-[11px] text-slate-400 leading-relaxed"></p>
+            <div id="public-qr-uid-actions" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
 
           <div id="public-qr-status" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 space-y-1">
             <p id="public-qr-status-title" class="font-bold text-amber-300"></p>
