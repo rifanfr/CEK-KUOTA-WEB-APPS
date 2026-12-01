@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -468,6 +468,16 @@
         color: #ffffff !important;
       }
 
+      html.dark span[class*="bg-amber-100"] {
+        background-color: rgba(69, 26, 3, 0.92) !important;
+        color: #fde68a !important;
+        border-color: rgba(217, 119, 6, 0.55) !important;
+      }
+      html.dark span[class*="bg-lime-100"] {
+        background-color: rgba(26, 46, 5, 0.92) !important;
+        color: #d9f99d !important;
+        border-color: rgba(101, 163, 13, 0.55) !important;
+      }
       /* Tabel (Data KK, Riwayat, Stok Gudang): Hover Baris & Aksi di Dark Mode */
       html.dark .hover\:bg-slate-50\/90:hover,
       html.dark .hover\:bg-slate-50\/80:hover,
@@ -1249,7 +1259,7 @@
           class="tab-btn w-full inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-700 border-slate-300/80 hover:bg-slate-200 hover:text-ink"
         >
           <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
-          <span>Data KK</span>
+          <span>Data</span>
           <span id="nav-customer-count" aria-label="Jumlah KK terdaftar" class="ml-auto px-2 py-0.5 rounded-full text-xs font-bold bg-white text-slate-800 border border-slate-300">0</span>
         </button>
 
@@ -1304,7 +1314,6 @@
               <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                 <div class="min-w-0 space-y-1">
                   <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-ink">Dashboard Operasional</h2>
-                  <p class="text-xs text-ink-secondary">Ringkasan penjualan harian, item terlaris &amp; saldo stok gudang</p>
                   <div class="pt-0.5">
                     <span id="dash-price-banner" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/90 text-[11px] font-bold text-slate-700">
                       HARGA JUAL: Beras Rp 58.000 &bull; Gas Rp 16.000
@@ -2789,7 +2798,7 @@
         </button>
         <button type="button" id="mob-btn-customers" onclick="switchTab('customers')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative">
           <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
-          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Data KK</span>
+          <span class="text-[10px] leading-tight truncate w-full text-center mt-0.5">Data</span>
           <span id="mob-customer-badge" class="absolute top-1 right-1 px-1 rounded-full text-[10px] font-bold bg-brand-light text-brand-dark">0</span>
         </button>
         <button type="button" id="mob-btn-history" onclick="switchTab('history')" class="mob-tab-btn min-w-0 min-h-[48px] flex flex-col items-center justify-center px-0.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition relative">
@@ -7685,8 +7694,8 @@ const INDONESIA_REGIONS = {
                 recentEl.innerHTML = sortedLogs.map((l) => {
                   const qB = Number(l.qty_beras) || 0;
                   const qG = Number(l.qty_gas) || 0;
-                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 whitespace-nowrap">Gas LPG 3kg • ${qG}</span>` : '';
-                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 whitespace-nowrap">Beras 5kg • ${qB}</span>` : '';
+                  const gasPill = qG > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100/80 text-lime-900 border border-lime-300/80 dark:bg-lime-950/85 dark:text-lime-200 dark:border-lime-700/70 whitespace-nowrap">Gas LPG 3kg • ${qG}</span>` : '';
+                  const berasPill = qB > 0 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-300/80 dark:bg-amber-950/85 dark:text-amber-200 dark:border-amber-700/70 whitespace-nowrap">Beras 5kg • ${qB}</span>` : '';
                   const syncHtml = l.is_dirty
                     ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 whitespace-nowrap">Lokal</span>'
                     : '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 whitespace-nowrap">Tersinkron</span>';
@@ -17649,14 +17658,16 @@ const INDONESIA_REGIONS = {
       const requestId = logEntry.request_id || generateRequestId();
       logEntry.request_id = requestId;
 
-      const cust = state.customers.find((c) => c.no_kk === logEntry.no_kk);
+      const cleanNik = String(logEntry.nik || '').replace(/\D/g, '');
+      const gasCust = cleanNik ? (state.gasCustomers || []).find((g) => String(g.nik || '').replace(/\D/g, '') === cleanNik) : null;
+      const cust = state.customers.find((c) => c.no_kk === logEntry.no_kk) || gasCust;
       const memberId = logEntry.member_id ||
         (cust?.member_id) ||
-        generateNextMemberId(logEntry.no_kk);
+        generateNextMemberId(cleanNik || logEntry.no_kk);
 
       const rpcPayload = {
         p_request_id: requestId,
-        p_no_kk: logEntry.no_kk,
+        p_no_kk: logEntry.no_kk || '',
         p_nama: logEntry.nama,
         p_member_id: memberId,
         p_qty_beras: Number(logEntry.qty_beras) || 0,
@@ -17669,6 +17680,7 @@ const INDONESIA_REGIONS = {
         p_kecamatan: cust ? (cust.kecamatan || '') : '',
         p_desa: cust ? (cust.desa || '') : '',
         p_detail: cust ? (cust.detail || '') : '',
+        p_nik: cleanNik || null,
       };
 
       OutboxManager.add('process_quota_dispense', requestId, rpcPayload);

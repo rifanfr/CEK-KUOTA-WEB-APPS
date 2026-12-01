@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -148,7 +148,7 @@
       <div class="space-y-2.5">
         <p class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-          <span>BATAS KUOTA : 5 PCS / 30 HARI</span>
+          <span id="kiosk-quota-limit-label">BATAS KUOTA : 5 PACK / 30 HARI</span>
         </p>
 
         <!-- Card Beras 5kg -->
@@ -255,14 +255,18 @@
 
     function getNikFromURL() {
       const params = new URLSearchParams(window.location.search);
-      const rawNik = (params.get('nik') || '').replace(/\D/g, '');
-      if (rawNik.length === 16) {
+      if (params.has('nik')) {
+        const rawNik = (params.get('nik') || '').replace(/\D/g, '');
+        if (rawNik.length === 16) {
         try {
           sessionStorage.setItem('kiosk_active_nik', rawNik);
           sessionStorage.removeItem('kiosk_active_token');
           window.history.replaceState(null, '', '/kuota');
         } catch (e) {}
         return rawNik;
+      }
+        try { sessionStorage.removeItem('kiosk_active_nik'); window.history.replaceState(null, '', '/kuota'); } catch (e) {}
+        return 'INVALID_NIK_PARAM';
       }
       if (params.get('t') || params.get('token') || params.get('id')) {
         try { sessionStorage.removeItem('kiosk_active_nik'); } catch (e) {}
@@ -314,6 +318,8 @@
 
       const titleEl = document.getElementById('kiosk-status-title');
       if (titleEl) titleEl.textContent = 'Status Kuota Gas LPG 3kg (NIK KTP)';
+      const limitLabelEl = document.getElementById('kiosk-quota-limit-label');
+      if (limitLabelEl) limitLabelEl.textContent = 'BATAS KUOTA : 1 TABUNG / 7 HARI';
 
       const refDateEl = document.getElementById('kiosk-ref-date');
       if (refDateEl) {
@@ -535,6 +541,11 @@
 
     async function init() {
       currentNik = getNikFromURL();
+      if (currentNik === 'INVALID_NIK_PARAM') {
+        currentNik = '';
+        showKioskErrorView('NIK KTP Tidak Valid', 'Parameter NIK pada tautan harus berisi tepat 16 digit angka.');
+        return;
+      }
       if (currentNik) {
         try {
           const gasPayload = await fetchPublicGasQuotaByNik(currentNik);

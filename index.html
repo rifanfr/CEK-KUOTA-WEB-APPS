@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -210,7 +210,7 @@
     (function checkQueryParam() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const token = params.get('id') || params.get('cek') || params.get('scan') || params.get('kk');
+        const rawNik = (params.get('nik') || '').replace(/\D/g, ''); if (rawNik.length === 16) { window.location.replace('/kuota?nik=' + encodeURIComponent(rawNik)); return; } const token = params.get('id') || params.get('cek') || params.get('scan') || params.get('kk');
         if (token && token.trim()) {
           window.location.replace('/kuota?id=' + encodeURIComponent(token.trim()));
         }
@@ -260,7 +260,7 @@
 
     function handleCekKuota(e) {
       e.preventDefault();
-      const lastTs = Number(sessionStorage.getItem('kiosk_last_check_ts')) || 0;
+      let lastTs = 0; try { lastTs = Number(sessionStorage.getItem('kiosk_last_check_ts')) || 0; } catch (e) {}
       if (Date.now() - lastTs < 3000) {
         alert('Mohon tunggu 3 detik sebelum melakukan pengecekan ulang.');
         return;
@@ -274,7 +274,7 @@
           if (nikInput) nikInput.focus();
           return;
         }
-        sessionStorage.setItem('kiosk_last_check_ts', String(Date.now()));
+        try { sessionStorage.setItem('kiosk_last_check_ts', String(Date.now())); } catch (e) {}
         window.location.href = '/kuota?nik=' + encodeURIComponent(nikVal);
         return;
       }
@@ -294,7 +294,7 @@
         return;
       }
 
-      sessionStorage.setItem('kiosk_last_check_ts', String(Date.now()));
+      try { sessionStorage.setItem('kiosk_last_check_ts', String(Date.now())); } catch (e) {}
       window.location.href = '/kuota?id=' + encodeURIComponent(val);
     }
 
