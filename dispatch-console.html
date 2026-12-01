@@ -2377,12 +2377,139 @@
             </p>
           </div>
 
-          <div id="settings-top-row" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-            <div class="lg:col-span-4 p-3 rounded-xl bg-surface-inset border border-slate-200 flex flex-col justify-between">
-              <label for="set-app-title" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5"><i data-lucide="store" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>Nama Gerai/Toko</span></label>
-              <input type="text" id="set-app-title" required oninput="this.value = this.value.toUpperCase()" placeholder="CATAT KUOTA KK" class="auto-uppercase w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <div>
+            <label for="set-app-title" class="block text-xs font-bold text-slate-700 mb-1">
+              Nama Gerai/Toko
+            </label>
+            <input
+              type="text"
+              id="set-app-title"
+              required
+              oninput="this.value = this.value.toUpperCase()"
+              placeholder="CATAT KUOTA KK"
+              class="auto-uppercase w-full min-h-[42px] px-3.5 py-2 bg-surface-inset border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            />
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-surface-inset border border-slate-200 space-y-2.5">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+              <span>Wilayah Default Pendaftaran KK</span>
             </div>
-            <div id="settings-security-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="settings-region-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="set-default-prov" class="block text-[11px] font-semibold text-slate-600 mb-1">Provinsi Default</label>
+                <select
+                  id="set-default-prov"
+                  onchange="handleSettingsProvChange()"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                ></select>
+              </div>
+              <div>
+                <label for="set-default-kab" class="block text-[11px] font-semibold text-slate-600 mb-1">Kabupaten / Kota Default</label>
+                <select
+                  id="set-default-kab"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                ></select>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings-quota-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div id="set-row-beras" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
+              <label for="set-max-beras" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
+                <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 3c-.6 1.2-.6 2.2 0 3.2.8 3.6.8 8 0 11.6-.6 1-.6 2 0 3.2h14c.6-1.2.6-2.2 0-3.2-.8-3.6-.8-8 0-11.6.6-1 .6-2 0-3.2H5z"/>
+                    <path d="M5.5 6.2h13"/><path d="M5.5 17.8h13"/>
+                    <g transform="rotate(35 12 12)" stroke-width="1.35">
+                      <path d="M12 16.5V8"/>
+                      <ellipse cx="10.3" cy="13.8" rx="1.1" ry="1.8" transform="rotate(-35 10.3 13.8)"/>
+                      <ellipse cx="13.7" cy="13.8" rx="1.1" ry="1.8" transform="rotate(35 13.7 13.8)"/>
+                      <ellipse cx="10.3" cy="11.1" rx="1.1" ry="1.8" transform="rotate(-35 10.3 11.1)"/>
+                      <ellipse cx="13.7" cy="11.1" rx="1.1" ry="1.8" transform="rotate(35 13.7 11.1)"/>
+                      <ellipse cx="12" cy="8.4" rx="1.05" ry="1.7"/>
+                    </g>
+                  </g>
+                </svg>
+                <span>Maks. Beras (pcs)</span>
+              </label>
+              <input
+                type="number"
+                id="set-max-beras"
+                min="0"
+                max="50"
+                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                required
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            <div id="set-row-gas" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
+              <label for="set-max-gas" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 7V4.2A1.7 1.7 0 0 1 10.2 2.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/>
+                    <path d="M12 4.8V7"/><path d="M10.5 4.8h3"/>
+                    <rect x="4" y="7" width="16" height="11.5" rx="5.75"/>
+                    <path d="M4 12.75h16"/><path d="M7.5 18.5l-.7 3h10.4l-.7-3"/>
+                  </g>
+                </svg>
+                <span>Maks. Gas LPG (pcs)</span>
+              </label>
+              <input
+                type="number"
+                id="set-max-gas"
+                min="0"
+                max="50"
+                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                required
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            <div id="set-row-cycle" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
+              <label for="set-cycle-days" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0"></i>
+                <span>Siklus Beras (Hari)</span>
+              </label>
+              <input
+                type="number"
+                id="set-cycle-days"
+                min="1"
+                max="365"
+                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                required
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            <div id="set-row-gas-cycle" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
+              <label for="set-gas-cycle-days" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+                <span>Siklus Gas (Hari)</span>
+              </label>
+              <input
+                type="number"
+                id="set-gas-cycle-days"
+                min="1"
+                max="365"
+                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                required
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+          </div>
+
+          <div id="settings-security-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div id="set-row-pin" class="p-3.5 rounded-xl bg-surface-inset border border-slate-200">
               <label for="set-admin-pin" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
@@ -7255,6 +7382,10 @@ const INDONESIA_REGIONS = {
       }
 
       const compactSettingRows = [
+        { rowId: 'set-row-beras', inputId: 'set-max-beras', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
+        { rowId: 'set-row-gas', inputId: 'set-max-gas', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
+        { rowId: 'set-row-cycle', inputId: 'set-cycle-days', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
+        { rowId: 'set-row-gas-cycle', inputId: 'set-gas-cycle-days', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
         { rowId: 'set-row-pin', inputId: 'set-admin-pin', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full min-h-[40px] px-3 py-2 pr-9 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 tracking-wider', mobileInput: 'w-28 min-h-[40px] px-2.5 py-1.5 pr-8 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 tracking-wider shrink-0' },
         { rowId: 'set-row-lowstock', inputId: 'set-low-stock', desktopRow: 'p-3.5 rounded-xl bg-surface-inset border border-slate-200', mobileRow: 'px-3 py-2 rounded-xl bg-surface-inset border border-slate-200 flex items-center justify-between gap-3', desktopInput: 'w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500', mobileInput: 'w-20 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-mono text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0' },
       ];
