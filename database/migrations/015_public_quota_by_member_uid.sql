@@ -82,7 +82,7 @@ BEGIN
   END IF;
 
   v_clean_uid := pg_catalog.upper(pg_catalog.btrim(COALESCE(p_uid, '')));
-  IF v_clean_uid = '' OR pg_catalog.length(v_clean_uid) > 64 OR NOT (v_clean_uid ~ '^[A-Z0-9]+(-[A-Z0-9]+)+$') THEN
+  IF v_clean_uid = '' OR pg_catalog.length(v_clean_uid) < 5 OR pg_catalog.length(v_clean_uid) > 64 OR NOT (v_clean_uid ~ '^[A-Z0-9]+(-[A-Z0-9]+)+$') THEN
     RETURN pg_catalog.jsonb_build_object(
       'status', 'ERR_INVALID_UID',
       'message', 'UID kartu tidak valid.'
@@ -141,6 +141,18 @@ BEGIN
     AND (
       (v_cust_kk <> '' AND pg_catalog.regexp_replace(COALESCE(l.no_kk, ''), '\D', '', 'g') = v_cust_kk)
       OR pg_catalog.upper(pg_catalog.btrim(COALESCE(l.member_id, ''))) = v_clean_uid
+      OR (
+        pg_catalog.regexp_replace(COALESCE(l.nik, ''), '\D', '', 'g') <> ''
+        AND pg_catalog.regexp_replace(COALESCE(l.nik, ''), '\D', '', 'g') IN (
+          SELECT DISTINCT pg_catalog.regexp_replace(COALESCE(ref_l.nik, ''), '\D', '', 'g')
+          FROM public.logs ref_l
+          WHERE pg_catalog.regexp_replace(COALESCE(ref_l.nik, ''), '\D', '', 'g') <> ''
+            AND (
+              (v_cust_kk <> '' AND pg_catalog.regexp_replace(COALESCE(ref_l.no_kk, ''), '\D', '', 'g') = v_cust_kk)
+              OR pg_catalog.upper(pg_catalog.btrim(COALESCE(ref_l.member_id, ''))) = v_clean_uid
+            )
+        )
+      )
     );
 
   v_rem_gas := GREATEST(0, 1 - v_used_gas);
