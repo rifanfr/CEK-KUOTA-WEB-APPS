@@ -363,39 +363,40 @@
         try { sessionStorage.removeItem('kiosk_active_kk4'); } catch (e) {}
         return '';
       }
-      const directKk4 = params.get('kk4');
-      const fallbackId = params.get('id') || params.get('kk') || params.get('cek');
-      if (directKk4 === null && fallbackId && !/^\d{4}$/.test(fallbackId.trim())) {
-        try { sessionStorage.removeItem('kiosk_active_kk4'); } catch (e) {}
+      const directKk = params.get('kk') || params.get('kk16');
+      const fallbackId = params.get('id') || params.get('cek');
+      if (directKk === null && fallbackId && !/^\d{16}$/.test(fallbackId.trim())) {
+        try { sessionStorage.removeItem('kiosk_active_kk'); } catch (e) {}
         return '';
       }
-      const candidate = directKk4 !== null ? directKk4 : (fallbackId && /^\d{4}$/.test(fallbackId.trim()) ? fallbackId : null);
+      const candidate = directKk !== null ? directKk : (fallbackId && /^\d{16}$/.test(fallbackId.trim()) ? fallbackId : null);
       if (candidate !== null) {
-        const cleanKk4 = String(candidate || '').replace(/\D/g, '');
-        if (cleanKk4.length === 4) {
+        const cleanKk = String(candidate || '').replace(/\D/g, '');
+        if (cleanKk.length === 16) {
           try {
-            sessionStorage.setItem('kiosk_active_kk4', cleanKk4);
+            sessionStorage.setItem('kiosk_active_kk', cleanKk);
+            sessionStorage.removeItem('kiosk_active_kk4');
             sessionStorage.removeItem('kiosk_active_token');
             sessionStorage.removeItem('kiosk_active_nik');
             window.history.replaceState(null, '', '/kuota');
           } catch (e) {}
-          return cleanKk4;
+          return cleanKk;
         }
-        try { sessionStorage.removeItem('kiosk_active_kk4'); window.history.replaceState(null, '', '/kuota'); } catch (e) {}
-        return 'INVALID_KK4_PARAM';
+        try { sessionStorage.removeItem('kiosk_active_kk'); window.history.replaceState(null, '', '/kuota'); } catch (e) {}
+        return 'INVALID_KK16_PARAM';
       }
       try {
-        const stored = (sessionStorage.getItem('kiosk_active_kk4') || '').replace(/\D/g, '');
-        return stored.length === 4 ? stored : '';
+        const stored = (sessionStorage.getItem('kiosk_active_kk') || '').replace(/\D/g, '');
+        return stored.length === 16 ? stored : '';
       } catch (e) {
         return '';
       }
     }
 
-    async function fetchPublicBerasQuotaByKk4(kk4) {
-      const cleanKk4 = String(kk4 || '').replace(/\D/g, '');
-      if (cleanKk4.length !== 4) {
-        return { status: 'ERR_INVALID_KK4', message: 'Masukkan tepat 4 digit terakhir Nomor KK.' };
+    async function fetchPublicBerasQuotaByKk16(noKk) {
+      const cleanKk = String(noKk || '').replace(/\D/g, '');
+      if (cleanKk.length !== 16) {
+        return { status: 'ERR_INVALID_KK', message: 'Masukkan tepat 16 digit Nomor Kartu Keluarga.' };
       }
       const { url, key } = getKioskSupabaseConfig();
       if (!url || !key) {
@@ -406,14 +407,14 @@
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timerId = controller ? setTimeout(() => controller.abort(), KIOSK_TIMEOUT_MS) : null;
       try {
-        const res = await fetch(`${url}/rest/v1/rpc/get_public_beras_quota_by_kk4`, {
+        const res = await fetch(`${url}/rest/v1/rpc/get_public_beras_quota_by_kk`, {
           method: 'POST',
           headers: {
             'apikey': key,
             'Authorization': `Bearer ${key}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ p_kk4: cleanKk4 }),
+          body: JSON.stringify({ p_no_kk: cleanKk }),
           signal: controller ? controller.signal : undefined,
         });
         if (!res.ok) throw new Error(`HTTP_${res.status}`);
@@ -675,25 +676,22 @@
         return;
       }
 
-      currentKk4 = getKk4FromURL();
-      if (currentKk4 === 'INVALID_KK4_PARAM') {
-        currentKk4 = '';
-        showKioskErrorView('4 Digit No. KK Tidak Valid', 'Parameter pencarian harus berisi tepat 4 digit angka terakhir No. KK.');
+      const currentKk16 = getKk4FromURL();
+      if (currentKk16 === 'INVALID_KK16_PARAM') {
+        showKioskErrorView('16 Digit No. KK Tidak Valid', 'Parameter pencarian harus berisi tepat 16 digit angka Nomor KK.');
         return;
       }
-      if (currentKk4) {
+      if (currentKk16) {
         try {
-          const kkPayload = await fetchPublicBerasQuotaByKk4(currentKk4);
+          const kkPayload = await fetchPublicBerasQuotaByKk16(currentKk16);
           if (kkPayload && kkPayload.status === 'OK') {
             renderBerasKkQuotaData(kkPayload);
           } else if (kkPayload && kkPayload.status === 'RATE_LIMITED') {
             showKioskErrorView('Batas Pengecekan Sementara', kkPayload.message || 'Silakan tunggu 1 menit.');
-          } else if (kkPayload && kkPayload.status === 'ERR_AMBIGUOUS_KK4') {
-            showKioskErrorView('Ditemukan Lebih Dari Satu KK', kkPayload.message);
           } else if (kkPayload && kkPayload.status === 'ERR_NOT_FOUND') {
             showKioskErrorView('Nomor KK Tidak Ditemukan', kkPayload.message);
           } else {
-            showKioskErrorView('Nomor KK Tidak Valid', (kkPayload && kkPayload.message) || 'Pastikan 4 digit terakhir No. KK.');
+            showKioskErrorView('Nomor KK Tidak Valid', (kkPayload && kkPayload.message) || 'Pastikan 16 digit Nomor KK benar.');
           }
         } catch (err) {
           showKioskErrorView('Kendala Koneksi Server', 'Gagal memeriksa kuota Beras. Periksa koneksi internet Anda.');
