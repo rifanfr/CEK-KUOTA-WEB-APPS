@@ -470,6 +470,88 @@
       safeCreateIcons();
     }
 
+    const CARD_UID_REGEX = /^[A-Z0-9]+(-[A-Z0-9]+)+$/;
+
+    function normalizeCardUid(raw) {
+      return String(raw || '').trim().toUpperCase();
+    }
+
+    function getCardUidFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const rawUid = params.get('uid') || params.get('id');
+      if (rawUid && rawUid.trim()) {
+        const clean = normalizeCardUid(rawUid);
+        if (clean.length >= 5 && clean.length <= 64 && CARD_UID_REGEX.test(clean)) {
+          try {
+            sessionStorage.setItem('kiosk_active_uid', clean);
+            sessionStorage.removeItem('kiosk_active_token');
+            sessionStorage.removeItem('kiosk_active_kk');
+            sessionStorage.removeItem('kiosk_active_nik');
+            window.history.replaceState(null, '', '/kuota');
+          } catch (e) {}
+          return clean;
+        }
+      }
+      try {
+        const stored = normalizeCardUid(sessionStorage.getItem('kiosk_active_uid') || '');
+        return (stored.length >= 5 && stored.length <= 64 && CARD_UID_REGEX.test(stored)) ? stored : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function fetchPublicQuotaByUid(uid) {
+      const cleanUid = normalizeCardUid(uid);
+      if (!cleanUid || cleanUid.length < 5 || cleanUid.length > 64 || !CARD_UID_REGEX.test(cleanUid)) {
+        return { status: 'ERR_INVALID_UID', message: 'UID kartu tidak valid.' };
+      }
+      const { url, key } = getKioskSupabaseConfig();
+      if (!url || !key) {
+        const cfgErr = new Error('Konfigurasi runtime config.js (Supabase URL / Anon Key) belum tersedia.');
+        cfgErr.code = 'CONFIG_MISSING';
+        throw cfgErr;
+      }
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), KIOSK_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(`${url}/rest/v1/rpc/get_public_quota_by_member_uid`, {
+          method: 'POST',
+          headers: {
+            'apikey': key,
+            'Authorization': `Bearer ${key}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ p_uid: cleanUid }),
+          signal: controller ? controller.signal : undefined,
+        });
+        if (res.status === 429) {
+          const rlJson = await res.json().catch(() => ({}));
+          return {
+            status: 'RATE_LIMITED',
+            retry_after_seconds: Number(rlJson.retry_after_seconds) || 60,
+            message: rlJson.message || 'Terlalu banyak permintaan pengecekan. Silakan tunggu 1 menit sebelum mencoba kembali.',
+          };
+        }
+        if (!res.ok) {
+          throw new Error('RPC_HTTP_' + res.status);
+        }
+        return await res.json();
+      } finally {
+        if (timerId) clearTimeout(timerId);
+      }
+    }
+
+    function renderUidQuotaData(payload) {
+      const safePayload = Object.assign({}, payload, {
+        customer: {
+          nama: 'Pelanggan Terdaftar',
+          no_kk: payload && payload.card_uid ? ('UID: ' + payload.card_uid) : 'UID KARTU',
+          member_id: (payload && payload.card_uid) || '',
+        },
+      });
+      applyKioskPayload(safePayload);
+    }
+
     function getTokenFromURL() {
       const params = new URLSearchParams(window.location.search);
       let rawVal = params.get('t') || params.get('token') || params.get('id') || params.get('cek') || params.get('scan') || params.get('kk');
@@ -699,6 +781,25 @@
         return;
       }
 
+      const currentUid = getCardUidFromURL();
+      if (currentUid) {
+        try {
+          const uidPayload = await fetchPublicQuotaByUid(currentUid);
+          if (uidPayload && uidPayload.status === 'OK') {
+            renderUidQuotaData(uidPayload);
+          } else if (uidPayload && uidPayload.status === 'RATE_LIMITED') {
+            showKioskErrorView('Batas Pengecekan Sementara', uidPayload.message || 'Silakan tunggu 1 menit.');
+          } else if (uidPayload && uidPayload.status === 'ERR_NOT_FOUND') {
+            showKioskErrorView('UID Kartu Tidak Ditemukan', uidPayload.message || 'UID kartu tidak terdaftar.');
+          } else {
+            showKioskErrorView('UID Kartu Tidak Valid', (uidPayload && uidPayload.message) || 'Periksa kembali UID kartu Anda.');
+          }
+        } catch (err) {
+          showKioskErrorView('Kendala Koneksi Server', 'Gagal memeriksa kuota berdasarkan UID kartu.');
+        }
+        return;
+      }
+
       currentToken = getTokenFromURL();
       if (!currentToken) {
         showKioskErrorView(
@@ -734,6 +835,14 @@
       safeCreateIcons();
 
       try {
+        const activeUid = getCardUidFromURL();
+        if (activeUid) {
+          const uidPayload = await fetchPublicQuotaByUid(activeUid);
+          if (uidPayload && uidPayload.status === 'OK') {
+            renderUidQuotaData(uidPayload);
+          }
+          return;
+        }
         if (currentNik) {
           const gasPayload = await fetchPublicGasQuotaByNik(currentNik);
           if (gasPayload && gasPayload.status === 'OK') {

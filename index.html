@@ -231,20 +231,36 @@
       } catch (e) {}
     })();
 
+    const STRICT_UID_REGEX = /^[A-Z0-9]+(-[A-Z0-9]+)+$/;
+
+    function normalizeStrictUid(raw) {
+      return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 64);
+    }
+
     function handleInputDigits(input) {
       if (!input) return;
-      input.value = input.value.replace(/\D/g, '').slice(0, 16);
+      const raw = String(input.value || '').trim();
+      if (/[A-Za-z-]/.test(raw)) {
+        input.value = normalizeStrictUid(raw);
+        return;
+      }
+      input.value = raw.replace(/\D/g, '').slice(0, 16);
     }
 
     function handlePasteDigits(e) {
       e.preventDefault();
       const paste = (e.clipboardData || window.clipboardData).getData('text') || '';
+      const input = document.getElementById('input-token');
+      if (!input) return;
+      if (/[A-Za-z-]/.test(paste)) {
+        const uid = normalizeStrictUid(paste);
+        if (!uid) return;
+        input.value = uid;
+        return;
+      }
       const digits = paste.replace(/\D/g, '').slice(0, 16);
       if (!digits) return;
-      const input = document.getElementById('input-token');
-      if (input) {
-        input.value = digits;
-      }
+      input.value = digits;
     }
 
     let publicTrackMode = 'beras';
@@ -292,9 +308,15 @@
       }
 
       const input = document.getElementById('input-token');
-      const val = (input ? input.value : '').replace(/\D/g, '').trim();
+      const rawVal = normalizeStrictUid(input ? input.value : '');
+      if (rawVal.length >= 5 && rawVal.length <= 64 && STRICT_UID_REGEX.test(rawVal)) {
+        try { sessionStorage.setItem('kiosk_last_check_ts', String(Date.now())); } catch (e) {}
+        window.location.href = '/kuota?uid=' + encodeURIComponent(rawVal);
+        return;
+      }
+      const val = rawVal.replace(/\D/g, '').trim();
       if (val.length !== 16) {
-        alert('Mohon masukkan lengkap 16 digit Nomor KK Anda.');
+        alert('Mohon masukkan lengkap 16 digit Nomor KK Anda atau UID kartu berstrip (contoh: KK-REG-00001-2131).');
         if (input) input.focus();
         return;
       }
